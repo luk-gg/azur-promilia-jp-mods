@@ -90,6 +90,14 @@ changes; its CSV files when `prepare()` fetches them. So the entry file must not
 mod's other files when it loads, only inside the functions that run once the mod is on (as
 `mods/wiki/wiki.js` does). Update checks cover the shell and the files already downloaded.
 
+**Local mods.** A mod does not have to be in this repository. Put its folder (`mod.json` + entry
+file, folder name = its `id`) into `%LOCALAPPDATA%\luk-mods\azur-promilia-jp\mods\` and restart
+the launcher: it shows up in the Mods popup like the others, works offline, and updates never
+change or remove it. Use an `id` no repository mod uses (a folder with a repository mod's name
+gets that mod's updates). A local mod runs with the same access as the launcher, so only add
+mods from people you trust. **Remove all mods** deletes the whole mod folder, local mods
+included: keep your own copy.
+
 Game files and their editors (add a new one in `core/game-files/build-game-files.js`):
 
 - `string-pool`: all game text. `count`, `bytes(id)`, `text(id)`, `set(id, text)`.

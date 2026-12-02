@@ -343,11 +343,16 @@ async function fetchModFile(mod, rel, { online, label }) {
   if (missing || online) {
     try {
       const m = lastManifest || (await manifest());
-      setStatus({ phase: 'download', text: `Checking ${name}`, frac: 0 });
-      const changed = await updates.sync(source(), m, repoRel, file, (got, total) =>
-        setStatus({ phase: 'download', text: `Downloading ${name}`, frac: total ? got / total : 0 }),
-      );
-      if (changed) log(`Downloaded ${repoRel}`);
+      if (!m.files[repoRel]) {
+        // a local file (a mod or translation added on this PC): nothing to download or update
+        if (missing) throw new Error(`${repoRel} is missing, and it is not in the repository either.`);
+      } else {
+        setStatus({ phase: 'download', text: `Checking ${name}`, frac: 0 });
+        const changed = await updates.sync(source(), m, repoRel, file, (got, total) =>
+          setStatus({ phase: 'download', text: `Downloading ${name}`, frac: total ? got / total : 0 }),
+        );
+        if (changed) log(`Downloaded ${repoRel}`);
+      }
     } catch (e) {
       if (missing) throw e;
       log(`Could not check for a newer ${repoRel} (${e.message}); using the copy already downloaded.`);
@@ -378,8 +383,10 @@ async function downloadMod(mod, { required }) {
     if (want.length) log(`Downloaded ${mod.id}: ${want.join(', ')}`);
     downloaded.add(mod.id);
   } catch (e) {
-    if (required) throw new Error(`${mod.meta.name || mod.id} could not be downloaded: ${e.message}`);
-    log(`Could not check ${mod.id} against the release (${e.message}); using the files it has.`);
+    // A mod that is only on this PC (dropped into mods\ by hand) has nothing to download: it runs
+    // with the files it has even when the repository cannot be reached.
+    if (required && !fs.existsSync(mod.entry)) throw new Error(`${mod.meta.name || mod.id} could not be downloaded: ${e.message}`);
+    log(`Could not check ${mod.id} against the repository (${e.message}); using the files it has.`);
   }
 }
 

@@ -3,7 +3,9 @@
 //
 // Installed files keep the same paths as in the repository:
 //   core\...                     the shared code (downloaded)
-//   mods\<id>\...                each mod (downloaded; translation CSVs only when picked)
+//   mods\<id>\...                each mod (downloaded; translation CSVs only when picked). Any
+//                                folder here with a mod.json loads, also one that is not in the
+//                                repository (added by hand); updates never touch those.
 //   *.bat, *.sh                  the starter and revert scripts
 // Created on this PC, never downloaded:
 //   data\settings.json           enabled mods, their settings, the game folder
