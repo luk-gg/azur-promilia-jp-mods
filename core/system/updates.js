@@ -8,7 +8,7 @@
 // (branch protection; .github/CODEOWNERS: code needs the publisher's review, translations do not).
 // `source` is either a URL (https://raw.githubusercontent.com/<user>/<repo>/<branch>) or, for
 // development, a local folder holding a checkout of the repository.
-const fs = require('fs');
+const fs = require('fs');  
 const path = require('path');
 const crypto = require('crypto');
 
