@@ -28,8 +28,8 @@ set "REPO=luk-gg/azur-promilia-jp-mods"
 set "BRANCH=main"
 set "SOURCE=https://raw.githubusercontent.com/%REPO%/%BRANCH%"
 set "FROM=github.com/%REPO%"
-rem Run from a checkout of the repository (it has release\manifest.json): install from that folder.
-if not defined LUKMODS_SOURCE if exist "%ORIGIN%\release\manifest.json" if exist "%ORIGIN%\core\install\initialize.js" set "LUKMODS_SOURCE=%ORIGIN%"
+rem Run from a checkout of the repository (it has maintainer-tools\): install from that folder.
+if not defined LUKMODS_SOURCE if exist "%ORIGIN%\maintainer-tools\" if exist "%ORIGIN%\core\install\initialize.js" set "LUKMODS_SOURCE=%ORIGIN%"
 if defined LUKMODS_SOURCE set "SOURCE=%LUKMODS_SOURCE%"
 if defined LUKMODS_SOURCE set "FROM=%LUKMODS_SOURCE%"
 set "MODDIR=%LOCALAPPDATA%\luk-mods\azur-promilia-jp"
@@ -49,7 +49,7 @@ echo.
 echo  This sets up mods for the official launcher and the game files they change:
 echo    - It downloads the mods' code from %FROM% into
 echo      %MODDIR%
-echo      (every file is checked against the publisher's signature).
+echo      (every file is checked against the repository's file list).
 echo    - It adds a Mods button to the launcher. To do that it renames
 echo      resources\app.asar to resources\launcher.asar and adds resources\app\.
 echo    - Game files change only when you pick a mod setting in the launcher (for example a

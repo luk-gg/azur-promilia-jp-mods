@@ -4,7 +4,7 @@
 //
 // Steps (each one is printed as it happens):
 //   1. wait until the launcher is closed
-//   2. download the core and each mod's shell into the mod folder (signature checked; a mod's
+//   2. download the core and each mod's shell into the mod folder (checked against the repository's file list; a mod's
 //      other files download when it is turned on)
 //   3. find the game folder
 //   4. add the Mods button to the launcher: rename resources\app.asar to
@@ -110,7 +110,6 @@ function fetchRel(source, rel, bust) {
   return get(`${source.replace(/\/+$/, '')}/${rel.split('/').map(encodeURIComponent).join('/')}?v=${bust || Date.now().toString(36)}`);
 }
 
-const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
 // Same rules as core\system\mod-folder.js (this file cannot use it before it is downloaded).
 const isScript = (rel) => !rel.includes('/') && /\.(bat|sh)$/i.test(rel);
@@ -128,39 +127,57 @@ function isShellFile(rel, modDir) {
   return !!meta && (m[2] === meta.entry || (meta.always || []).includes(m[2]));
 }
 
-// The signed release, checked like coresystemsigned-updates.js verifyRelease (this file cannot use
-// it before it is downloaded): code with the publisher's key; translations with the publisher's key
-// or a translator key from the release's verified core/config.json; else the older manifest.json.
-const isTranslation = (rel) => rel.startsWith('mods/localization/translations/');
-const signedBy = (body, sig, key) => crypto.verify(null, body, key, Buffer.from(sig.toString('utf8').trim(), 'base64'));
+// The release, as core\system\signed-updates.js fetchManifest (this file cannot use it before it is
+// downloaded): from GitHub, the branch's commit and its file list (path, size, git hash), files
+// downloaded from that commit; from a local folder (development), its files. No signatures.
+const gitSha = (buf) => crypto.createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
 
-async function verifiedRelease(source, key, bust) {
-  const read = (rel) => Promise.resolve().then(() => fetchRel(source, rel, bust));
-  const [codeBody, codeSig] = await Promise.all([read('release/code.json').catch(() => null), read('release/code.sig').catch(() => null)]);
-  if (!codeBody || !codeSig) {
-    const [body, sig] = await Promise.all([read('release/manifest.json'), read('release/manifest.sig')]);
-    if (!signedBy(body, sig, key)) fail('The release signature is not valid. Nothing was downloaded.');
-    return JSON.parse(body.toString('utf8'));
+function isPublished(rel) {
+  if (/^[^/]+\.(bat|sh)$/i.test(rel)) return true;
+  if (!/^(core|mods)\//.test(rel)) return false;
+  const parts = rel.split('/');
+  const name = parts[parts.length - 1];
+  return !parts.includes('todo') && name !== 'master.csv' && !name.endsWith('.tmp');
+}
+
+async function apiJson(url) {
+  try {
+    return JSON.parse((await get(url)).toString('utf8'));
+  } catch (e) {
+    fail(`Could not read the mods' file list from GitHub (${e.message}). Nothing was downloaded.`);
   }
-  if (!signedBy(codeBody, codeSig, key)) fail('The release signature (code) is not valid. Nothing was downloaded.');
-  const code = JSON.parse(codeBody.toString('utf8'));
-  if (code.format !== 2 || code.part !== 'code' || !code.files || Object.keys(code.files).some(isTranslation)) fail('Unsupported release manifest. Nothing was downloaded.');
-  const cfgEntry = code.files['core/config.json'];
-  const cfgBody = cfgEntry && (await read('core/config.json'));
-  if (!cfgBody || sha256(cfgBody) !== cfgEntry.sha256) fail('core/config.json does not match the signed release. Nothing was downloaded.');
-  const translators = (JSON.parse(cfgBody.toString('utf8')).translationKeys || []).filter((k) => k && k.key);
-  const [trBody, trSig] = await Promise.all([read('release/translations.json'), read('release/translations.sig')]);
-  let ok = signedBy(trBody, trSig, key);
-  for (const k of translators) {
-    if (ok) break;
-    try {
-      ok = signedBy(trBody, trSig, crypto.createPublicKey({ key: Buffer.from(k.key, 'base64'), format: 'der', type: 'spki' }));
-    } catch {}
+}
+
+async function fetchRelease(source) {
+  if (!/^https?:\/\//i.test(source)) {
+    const files = {};
+    const walk = (rel) => {
+      for (const e of fs.readdirSync(path.join(source, ...rel.split('/')), { withFileTypes: true })) {
+        const r = rel ? `${rel}/${e.name}` : e.name;
+        if (e.isDirectory()) {
+          if (rel || r === 'core' || r === 'mods') walk(r);
+        } else if (isPublished(r)) {
+          const data = fs.readFileSync(path.join(source, ...r.split('/')));
+          files[r] = { sha: gitSha(data), size: data.length };
+        }
+      }
+    };
+    walk('');
+    const cfg = JSON.parse(fs.readFileSync(path.join(source, 'core', 'config.json'), 'utf8'));
+    return { version: cfg.version, created: new Date().toISOString(), base: source, files };
   }
-  if (!ok) fail('The release signature (translations) is not valid. Nothing was downloaded.');
-  const tr = JSON.parse(trBody.toString('utf8'));
-  if (tr.format !== 2 || tr.part !== 'translations' || !tr.files || !Object.keys(tr.files).every(isTranslation)) fail('Unsupported release manifest. Nothing was downloaded.');
-  return { format: 2, name: code.name, version: code.version, created: code.created > tr.created ? code.created : tr.created, files: { ...code.files, ...tr.files } };
+  const m = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^?#]+?)\/*$/.exec(source);
+  if (!m) fail(`Updates can only come from a GitHub repository or a local folder, not ${source}.`);
+  const repoApi = `https://api.github.com/repos/${m[1]}/${m[2]}`;
+  const commit = (await apiJson(`${repoApi}/branches/${encodeURIComponent(m[3])}`)).commit;
+  const tree = await apiJson(`${repoApi}/git/trees/${commit.commit.tree.sha}?recursive=1`);
+  if (tree.truncated) fail('The repository file list is too long for one request. Nothing was downloaded.');
+  const files = {};
+  for (const e of tree.tree) if (e.type === 'blob' && isPublished(e.path)) files[e.path] = { sha: e.sha, size: e.size };
+  const base = `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${commit.sha}`;
+  const cfgBody = await fetchRel(base, 'core/config.json');
+  if (!files['core/config.json'] || gitSha(cfgBody) !== files['core/config.json'].sha) fail('core/config.json did not download intact. Nothing was downloaded.');
+  return { version: JSON.parse(cfgBody.toString('utf8')).version, created: commit.commit.committer.date, base, files };
 }
 
 function writeAtomic(file, data) {
@@ -171,23 +188,9 @@ function writeAtomic(file, data) {
 }
 
 async function download(modDir, source) {
-  // The publisher key: the one this folder was first set up with, if any (so a later download
-  // can only come from the same publisher); otherwise the one published in the repository.
-  const localConfig = path.join(modDir, 'core', 'config.json');
-  const remoteConfig = JSON.parse((await fetchRel(source, 'core/config.json')).toString('utf8'));
-  let publicKey = remoteConfig.publicKey;
-  if (fs.existsSync(localConfig)) {
-    const known = JSON.parse(fs.readFileSync(localConfig, 'utf8')).publicKey;
-    if (known && known !== publicKey) {
-      fail('The publisher key in the repository is different from the one this folder was set up with. Nothing was downloaded. If the publisher announced a new key, delete the "core" folder here and run this again.');
-    }
-    publicKey = known || publicKey;
-  }
-  if (!publicKey || /PASTE/.test(publicKey)) fail('This repository has no publisher key yet (core/config.json). Nothing was downloaded.');
-  const key = crypto.createPublicKey({ key: Buffer.from(publicKey, 'base64'), format: 'der', type: 'spki' });
   const bust = Date.now().toString(36);
-  const manifest = await verifiedRelease(source, key, bust);
-  say(`Release ${manifest.version} (${manifest.created.slice(0, 10)}), signature OK.`);
+  const manifest = await fetchRelease(source);
+  say(`Release ${manifest.version} (${String(manifest.created).slice(0, 10)}).`);
   let fetched = 0;
   // two passes: a mod's entry and "always" files are known once its mod.json is here
   for (let pass = 0; pass < 2; pass++) {
@@ -195,11 +198,11 @@ async function download(modDir, source) {
       const entry = manifest.files[rel];
       const dest = path.join(modDir, ...rel.split('/'));
       try {
-        if (fs.statSync(dest).size === entry.size && sha256(fs.readFileSync(dest)) === entry.sha256) continue;
+        if (fs.statSync(dest).size === entry.size && gitSha(fs.readFileSync(dest)) === entry.sha) continue;
       } catch {}
-      let data = await fetchRel(source, rel, entry.sha256.slice(0, 12));
-      if (sha256(data) !== entry.sha256) data = await fetchRel(source, rel, entry.sha256.slice(0, 12) + bust);
-      if (sha256(data) !== entry.sha256) fail(`${rel} does not match the signed release. Nothing more was changed.`);
+      let data = await fetchRel(manifest.base, rel, entry.sha.slice(0, 12));
+      if (gitSha(data) !== entry.sha) data = await fetchRel(manifest.base, rel, entry.sha.slice(0, 12) + bust);
+      if (gitSha(data) !== entry.sha) fail(`${rel} did not download intact. Nothing more was changed.`);
       writeAtomic(dest, data);
       fetched++;
     }
@@ -424,4 +427,4 @@ async function main({ modDir, source }) {
   }
 }
 
-module.exports = { main, verifiedRelease, processes, waitClosed, startLauncher, ask, doneAsking, say, sleep, MARKER };
+module.exports = { main, fetchRelease, processes, waitClosed, startLauncher, ask, doneAsking, say, sleep, MARKER };

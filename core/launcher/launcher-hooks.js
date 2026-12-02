@@ -4,7 +4,7 @@
 // Loaded by resources\app\main.js (entry-point.js) before the launcher's own code. It:
 //   - adds the Mods button and popup to the launcher window (mods-window.js, via page-bridge.js),
 //   - checks for mod updates on start and every hour, and downloads them when the user clicks
-//     Update (signature checked),
+//     Update (each file checked against the repository's file list),
 //   - builds the game files for the enabled mods in a worker thread,
 //   - makes sure those files are current right before the launcher starts the game.
 // Nothing here touches login, accounts or the launcher's own network traffic.

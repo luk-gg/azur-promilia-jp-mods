@@ -1,12 +1,12 @@
 {
  "format": 1,
  "name": "Azur Promilia (JP) mods by LUK.GG",
- "version": "0.5.0",
- "serial": 1796095581890,
- "created": "2026-12-01T03:26:21.890Z",
+ "version": "0.6.0",
+ "serial": 1796212811032,
+ "created": "2026-12-02T12:00:11.032Z",
  "files": {
   "core/config.json": {
-   "sha256": "a3208990ea7679573782f1a3652fa684fb65e95076f95ff2165d1df06a1a6442",
+   "sha256": "6393e1dbcffcb1aa0f1c8e7db53ca7f0236bd195ab72c7c07f4739d82e382a4f",
    "size": 687
   },
   "core/formats/camera-config.js": {
@@ -70,20 +70,20 @@
    "size": 9649
   },
   "core/install/initialize.js": {
-   "sha256": "0949a57f8b930fc8bb05fceac8cf2c138fba6bac7235bbb024fd1362566a1426",
-   "size": 20346
+   "sha256": "a8c75d261b993afbe50a8de08ac361a22f76d029b209a1ba68d8e815eed9d6ea",
+   "size": 19382
   },
   "core/install/revert-all.js": {
-   "sha256": "f1e837c6beb9028e19e6d6994b8e67db451062f3b6c85b3505ef4e001ad6e3c5",
-   "size": 5878
+   "sha256": "998ee67ed4ffaa850936bd4586ccdf2959869c67df6964d434a6b1996e5098ec",
+   "size": 5870
   },
   "core/launcher/entry-point.js": {
    "sha256": "23ab09c6d381c17d0b9dc7d2621274b35d76f5071675bbe5d1725b1b523f9f28",
    "size": 1941
   },
   "core/launcher/launcher-hooks.js": {
-   "sha256": "f13ceaa0f6ada5216582e16ce5ee8422afd5c2770f762710efcef62073efbfa7",
-   "size": 30415
+   "sha256": "da92537bdc80db1272201ba8887f43990fa9c79b43dbcdb828c28d55e5a8d12d",
+   "size": 30450
   },
   "core/launcher/mod-window.js": {
    "sha256": "11753010fc5d5bd1ce60ed6f98c6574828e7f01559b3da7a70af076f647d1861",
@@ -106,8 +106,8 @@
    "size": 4037
   },
   "core/system/signed-updates.js": {
-   "sha256": "b7c56d128d22f92547790ab7bdd4075e7e459e2b0f9f252229df49ebfc5082bc",
-   "size": 9302
+   "sha256": "2f582ca5c17cce4ed7bb867b6fd0a140053ab5f56d2af5970aa6e9fbf00ab47e",
+   "size": 10130
   },
   "linux-install-azuprojp-mods.sh": {
    "sha256": "6dc38118ed770524090548d0b229d3425f2e5b3d20e2adedf2ed6e67f3226b43",
@@ -134,8 +134,8 @@
    "size": 6433
   },
   "mods/localization/translations/en.csv": {
-   "sha256": "eae1e7859d4ea9426adb06e239a47a8af21bbdb6ea2da3aa2368b71085b28cd6",
-   "size": 13126383
+   "sha256": "1c306165740eab14670f351f6ce7b12522ee7e8331d04d749fcb79ac111ed5a3",
+   "size": 13341363
   },
   "mods/localization/translations/languages.json": {
    "sha256": "600ee676688822eef00bfaf8e91abdb763ce93272d99e999854c866488822d0d",
@@ -174,8 +174,8 @@
    "size": 9206
   },
   "windows-install-azuprojp-mods.bat": {
-   "sha256": "92fa67cd0d87f4f514a09bbdb2932824e468557008dbec11f21116d679f726ee",
-   "size": 7195
+   "sha256": "ac80480c892f0eac78eb30af940d938326fc5b227c92371dfebf929525d1133f",
+   "size": 7188
   },
   "windows-remove-azuprojp-mods.bat": {
    "sha256": "39931dcb2ebb8972ec2fb33345227c6a28f48e08f8ff90222e6d6623a57f709e",

@@ -32,7 +32,7 @@ function installedModDir(launcherDir, folder, given) {
 }
 
 /** A copy of the repository (never cleaned up or written to by this script). */
-const isCheckout = (dir) => fs.existsSync(path.join(dir, 'release', 'manifest.json'));
+const isCheckout = (dir) => fs.existsSync(path.join(dir, 'maintainer-tools'));
 
 async function run({ modDir, fromLauncherPid }) {
   const codeDir = path.resolve(modDir); // where this script's code is
