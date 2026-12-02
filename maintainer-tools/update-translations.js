@@ -9,10 +9,9 @@
 //   3. todo      translations/todo/<code>.csv is rewritten for every language with the lines that
 //                are still untranslated (the unfinished ones from step 1, plus new game text), and
 //                the progress of each language is shown
-//   4. sign      when the translation files differ from the signed release and this computer has
-//                a signing key the release trusts (the publisher's, or a translator key in
-//                core/config.json), the release is signed. Without one (e.g. in a fork) nothing is
-//                signed: open a pull request and a maintainer signs after merging.
+//
+// To publish, commit translations/<code>.csv and open a pull request; changes that only touch
+// translation CSV files need no review (see .github/CODEOWNERS).
 //
 // Run it again after translating: step 1 picks up your work before step 3 makes the new todo files,
 // so nothing you typed is lost. The todo folder is never committed or published.
@@ -22,12 +21,8 @@
 //   --data <folder>   where saved original game files are, if the mods changed the game
 //                     (default: %LOCALAPPDATA%\luk-mods\azur-promilia-jp\data)
 //   --no-game         skip step 2 and keep the current master.csv
-//   --no-sign         never sign
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
-const childProcess = require('child_process');
-const { keyFile } = require('./signing-key-path');
 const csv = require('../core/formats/csv');
 const folder = require('../core/system/mod-folder');
 
@@ -142,41 +137,6 @@ function todoAndReport(lang, master) {
   return missing.length;
 }
 
-/** 'publisher', a translator's name, or null: whose signing key is on this computer. */
-function signer() {
-  try {
-    const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'core', 'config.json'), 'utf8'));
-    const pub = crypto.createPublicKey(crypto.createPrivateKey(fs.readFileSync(keyFile))).export({ format: 'der', type: 'spki' }).toString('base64');
-    if (pub === cfg.publicKey) return 'publisher';
-    const k = (cfg.translationKeys || []).find((x) => x.key === pub);
-    return k ? k.name || 'translator' : null;
-  } catch {
-    return null;
-  }
-}
-
-/** True when a published translation file differs from release/translations.json. */
-function translationsUnsigned() {
-  let signed = {};
-  try {
-    signed = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'release', 'translations.json'), 'utf8')).files || {};
-  } catch {}
-  const prefix = 'mods/localization/translations/';
-  const now = {};
-  const walk = (dir, rel) => {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (e.isDirectory()) {
-        if (e.name !== 'todo') walk(path.join(dir, e.name), `${rel}${e.name}/`);
-      } else if (e.name !== 'master.csv' && !e.name.endsWith('.tmp')) {
-        now[rel + e.name] = crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, e.name))).digest('hex');
-      }
-    }
-  };
-  walk(T, prefix);
-  const keys = new Set([...Object.keys(now), ...Object.keys(signed)]);
-  return [...keys].some((rel) => !signed[rel] || signed[rel].sha256 !== now[rel]);
-}
-
 async function main() {
   const only = args.filter((a, i) => !a.startsWith('--') && !['--game', '--data'].includes(args[i - 1]))[0];
   const langs = languages.filter((l) => !only || l.code === only);
@@ -217,18 +177,7 @@ async function main() {
 
   console.log('');
   if (left) console.log('Translate lines in translations/todo/<code>.csv (fill the translation column), then run this again.');
-  if (!translationsUnsigned()) return;
-  console.log('\nSigning the translations');
-  const who = flag('--no-sign') ? null : signer();
-  if (who) {
-    childProcess.execFileSync(process.execPath, [path.join(__dirname, 'sign-release.js')], { stdio: 'inherit' });
-    console.log(`  Signed as ${who}. To publish: git add mods/localization/translations release && git commit && git push`);
-  } else if (flag('--no-sign')) {
-    console.log('  Skipped (--no-sign).');
-  } else {
-    console.log('  Not signed: this computer has no signing key the release trusts (normal in a fork).');
-    console.log('  Commit your translations and open a pull request; a maintainer signs after merging.');
-  }
+  console.log('To publish: commit mods/localization/translations/<code>.csv and open a pull request.');
 }
 
 main().catch((e) => {

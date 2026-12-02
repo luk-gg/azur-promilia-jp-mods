@@ -19,6 +19,9 @@ Linux / Steam Deck (untested): run `sh linux-install-azuprojp-mods.sh` (or `linu
 ### Mods button disappeared after a launcher update
 If the Mods button disappears after a launcher update, re-run the installation .bat file.
 
+### "Couldn't check" for updates (installs older than v0.6.0)
+Installs from before v0.6.0 can no longer update themselves. Download and run [`windows-install-azuprojp-mods.bat`](windows-install-azuprojp-mods.bat) again; your settings are kept.
+
 ### Mods stopped working or the launcher UI shows a warning/error
 Try checking for updates, otherwise try removing all mods with [`windows-remove-azuprojp-mods.bat`](windows-remove-azuprojp-mods.bat) and then reinstalling them. If that doesn't work, contact us on [discord](https://discord.gg/luk-gg) and include `log.txt` from `%LOCALAPPDATA%\luk-mods\azur-promilia-jp` (Open mods folder in the Mods window).
 
@@ -27,7 +30,7 @@ Try checking for updates, otherwise try removing all mods with [`windows-remove-
 - Mods only edit files in the game's download cache (`AzurPromiliaJP_Data\.res`). Every build starts
   from the originals, saved in `data\backups` (or downloaded from the game's servers if a file was
   changed elsewhere), so the original game is always one click away.
-- Every published file is checked against `release/manifest.json`, signed with the publisher's key. Translators use a translator key that can only update static text files, no code.
+- Updates come straight from this repository's `main` branch, and every file is checked against git's hash of it. `main` is protected: translation CSV changes can be merged by any collaborator, everything else (code) needs the publisher's review.
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -127,7 +127,7 @@ function isShellFile(rel, modDir) {
   return !!meta && (m[2] === meta.entry || (meta.always || []).includes(m[2]));
 }
 
-// The release, as core\system\signed-updates.js fetchManifest (this file cannot use it before it is
+// The release, as core\system\updates.js fetchManifest (this file cannot use it before it is
 // downloaded): from GitHub, the branch's commit and its file list (path, size, git hash), files
 // downloaded from that commit; from a local folder (development), its files. No signatures.
 const gitSha = (buf) => crypto.createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');

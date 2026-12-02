@@ -15,7 +15,7 @@ const crypto = require('crypto');
 const USER_AGENT = 'luk-mods';
 
 /**
- * A message when the signed release is older than the installed core (its version x.y.z in
+ * A message when the release is older than the installed core (its version x.y.z in
  * core\config.json), so an update never downgrades the code; null otherwise, and also when either
  * version cannot be read (then updates work as before).
  */
@@ -25,7 +25,7 @@ function olderReleaseMessage(installed, offered) {
   const b = parse(offered);
   if (a.length !== 3 || b.length !== 3) return null;
   for (let i = 0; i < 3; i++) {
-    if (b[i] !== a[i]) return b[i] < a[i] ? `Keeping installed v${installed}; the signed release v${offered} is older.` : null;
+    if (b[i] !== a[i]) return b[i] < a[i] ? `Keeping installed v${installed}; the release v${offered} is older.` : null;
   }
   return null;
 }

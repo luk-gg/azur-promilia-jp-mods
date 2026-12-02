@@ -1,8 +1,6 @@
 node_modules/
 mods/*/translations/todo/
 *.tmp
-# never commit the signing key (it lives outside the repository by default)
-*.pem
 # created when a script is run from the project folder by mistake
 /data/
 /log.txt

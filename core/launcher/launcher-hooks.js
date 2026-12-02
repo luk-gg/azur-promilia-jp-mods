@@ -16,7 +16,7 @@ const electron = require('electron');
 
 const CORE = path.join(__dirname, '..');
 const folder = require(path.join(CORE, 'system', 'mod-folder'));
-const updates = require(path.join(CORE, 'system', 'signed-updates'));
+const updates = require(path.join(CORE, 'system', 'updates'));
 const discover = require(path.join(CORE, 'system', 'find-launcher-and-game'));
 const builder = require(path.join(CORE, 'game-files', 'build-game-files'));
 const { isGameDir } = require(path.join(CORE, 'game-files', 'locate-game-files'));
@@ -33,7 +33,7 @@ let config;
 let mods = [];
 // activity / activityMod: what started the current (or last) work; see applyAll()
 let status = { busy: false, phase: 'idle', text: '', frac: 0, error: null, warnings: [], activity: null, activityMod: null };
-// files of the newest signed release that differ from this install
+// files of the newest release that differ from this install
 let available = { files: [], checked: null, error: null, version: null, held: null };
 let needsRestart = false;
 let lastManifest = null;
@@ -231,7 +231,7 @@ async function manifest() {
 const needsRestartFor = (rel) => rel.startsWith('core/');
 
 /**
- * Compare this install with the newest signed release (nothing is downloaded): the shell every
+ * Compare this install with the newest release (nothing is downloaded): the shell every
  * install has, plus the files downloaded here (mods that were turned on, picked translations).
  * Mods never turned on are not tracked; they download when they are.
  */

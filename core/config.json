@@ -13,12 +13,5 @@
   "website": "https://luk.gg",
   "discord": "https://discord.gg/luk-gg",
   "github": "https://github.com/luk-gg/azur-promilia-jp-mods"
- },
- "publicKey": "MCowBQYDK2VwAyEAJmrQZh8DJ9LPdO39iE206YXKc31VjuJk2cMS7cIkBVo=",
- "translationKeys": [
-  {
-   "name": "aruraune",
-   "key": "MCowBQYDK2VwAyEAJqit3i/EhjWGYQzMfhqLabYm7OKgBvgbREJhYymen2c="
-  }
- ]
+ }
 }

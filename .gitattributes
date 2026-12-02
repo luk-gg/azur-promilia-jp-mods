@@ -1,3 +1,3 @@
-# Store every file exactly as it is: release/manifest.json records each file's SHA-256, and
-# GitHub must serve the same bytes (including the .bat files' Windows line endings).
+# Store every file exactly as it is: installs check each download against git's hash of the file,
+# so GitHub must serve the same bytes (including the .bat files' Windows line endings).
 * -text

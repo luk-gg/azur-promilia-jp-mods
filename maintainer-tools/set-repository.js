@@ -26,4 +26,4 @@ edit('core/config.json', (t) => {
   cfg.branch = branch;
   return JSON.stringify(cfg, null, 1) + '\n';
 });
-console.log('Now run: node maintainer-tools/sign-release.js');
+console.log('Commit these files; installs update from the repository and branch set here.');
