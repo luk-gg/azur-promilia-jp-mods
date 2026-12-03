@@ -168,8 +168,25 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
   };
   put(T.file, tableOriginal, packed);
   put(manifestFile, manifestOriginal, manifestNew);
+  // the skill and battle lines of a character that took another character's voice (voices.js)
+  const notes = [...shown.notes];
+  let lines = 0;
+  try {
+    const v = require('./voices').patch(A, shown.voices || []);
+    if (v) {
+      const baseFile = manifest.manifestFile(A.files.resDir(A.gameDir), 'raw_base_package');
+      const baseOriginal = A.original(baseFile);
+      const vcrc = crc32(v.data);
+      put(v.file, v.original, v.data);
+      put(baseFile, baseOriginal, manifest.withBundle(manifest.parse(baseOriginal), v.bundle.id, { size: v.data.length, crc: vcrc, offset: 0 }, v.data.length, vcrc));
+      lines = v.lines;
+      if (v.missing.length) notes.push(`${v.missing.length} voice lines have no counterpart and stay: ${v.missing.map((n) => n.replace(/^(Play|Stop)_VO_/, '')).join(', ')}.`);
+    }
+  } catch (e) {
+    notes.push(`Skill voices stay the character's own (${e.message})`);
+  }
   fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify(plan, null, 1));
-  return { stage: outDir, changed, cells: shown.cells, strings: strings.length, notes: shown.notes };
+  return { stage: outDir, changed, cells: shown.cells, strings: strings.length, lines, notes };
 }
 
 // A character's ultimate cut-in: Effect/Battle/Skill/Characters/<id><suffix>/pre_<id><suffix>_skill1_cutin

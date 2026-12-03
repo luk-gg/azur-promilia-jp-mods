@@ -35,11 +35,12 @@ function idOf(variant) {
  * pairs: [{ source, target (catalog appearances), animatorConfig, sourceUnits, donorUnits }].
  * Writes cells into `data` (the table data, a copy of `original`); `touched` (offset -> bytes)
  * catches two reskins that set one cell differently; newString(text) gives the id of a string
- * added to the pool. Returns { strings: Map<id, text>, cells, notes }.
+ * added to the pool. Returns { strings: Map<id, text>, cells, notes, voices }.
  */
 function apply(A, T, pairs, data, original, touched, { newString = null } = {}) {
   const notes = [];
   const strings = new Map();
+  const voices = []; // [{ from, to }]: voice ids whose lines become another character's (voices.js)
   let cells = 0;
   const layout = (name) => {
     try {
@@ -278,6 +279,8 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
       if (voiceId === undefined) notes.push(`${who}: the game has no voice set ${voice}; the voice stays.`);
       else {
         const b = idCell(hero, 'voice', voiceId);
+        const was = new Set([textOf(hero, mine, 'voice'), ...targets.map((row) => textOf(clothing, row, 'voice'))].filter(Boolean));
+        for (const from of was) if (from !== voice) voices.push({ from, to: voice });
         if (has(hero, 'voice')) set(hero, mine, 'voice', b, who);
         if (has(clothing, 'voice')) for (const row of targets) if (textOf(clothing, row, 'voice')) set(clothing, row, 'voice', idCell(clothing, 'voice', voiceId), who);
       }
@@ -323,7 +326,7 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
       }
     }
   }
-  return { strings, cells, notes };
+  return { strings, cells, notes, voices };
 }
 
 module.exports = { apply, idOf, CLOTHING_PATHS, CLOTHING_OTHER, HERO_PATHS };

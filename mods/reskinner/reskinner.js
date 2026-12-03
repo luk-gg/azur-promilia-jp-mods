@@ -192,7 +192,7 @@ async function prepare({ settings, dir, log, progress = () => {} }) {
     fs.writeFileSync(lastFile, JSON.stringify({ key, plan: stage.dir && planOf(out), fieldPlan: stage.field && planOf(fieldStage), cutinPlan: stage.cutin && planOf(cutinStage) }));
     if (stage.cutin) log(`Reskinner: ultimate cut-ins of the new characters for ${r.cutins.join(', ')}.`);
     if (stage.field) log(`Reskinner: built ${[...fieldOutfits.keys()].join(' + ')} into the game files in ${((Date.now() - started) / 1000).toFixed(1)} s.`);
-    log(`Reskinner: ${list.length} reskin${list.length > 1 ? 's' : ''} staged (${r.changed} unit table cells; menus, icons and weapon: ${r.cells || 0} outfit cells, ${r.strings || 0} paths).`);
+    log(`Reskinner: ${list.length} reskin${list.length > 1 ? 's' : ''} staged (${r.changed} unit table cells; menus, icons and weapon: ${r.cells || 0} outfit cells, ${r.strings || 0} paths${r.lines ? `; ${r.lines} voice lines` : ''}).`);
     for (const note of r.notes || []) log(`Reskinner: ${note}`);
   }
   // the outfits' names for the progress bar (the custom versions' export folders -> 'to' labels)
@@ -241,7 +241,7 @@ async function prepare({ settings, dir, log, progress = () => {} }) {
   return result(stage.dir, [field, stage.cutin, ...custom].filter(Boolean));
 }
 
-const STAGE_VERSION = 18; // 18: the new character's ultimate cut-in; its weapon without the pieces only its skills move
+const STAGE_VERSION = 19; // 19: the new character's skill and battle voice lines (voices.js)
 const MODBUILD_VERSION = 4; // bump when modbuild.js changes what it builds
 
 const planOf = (d) => {
