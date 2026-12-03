@@ -113,10 +113,10 @@ function fetchRel(source, rel, bust) {
 
 // Same rules as core\system\mod-folder.js (this file cannot use it before it is downloaded).
 const isScript = (rel) => !rel.includes('/') && /\.(bat|sh)$/i.test(rel);
-// The shell (as isShellFile there): core, the scripts, and each mod's mod.json, entry file and
-// "always" files. A mod's other files download when it is turned on.
+// The shell (as isShellFile there): core, dll (the hotfix DLL), the scripts, and each mod's
+// mod.json, entry file and "always" files. A mod's other files download when it is turned on.
 function isShellFile(rel, modDir) {
-  if (rel.startsWith('core/') || isScript(rel)) return true;
+  if (rel.startsWith('core/') || rel.startsWith('dll/') || isScript(rel)) return true;
   const m = /^mods\/([^/]+)\/(.+)$/.exec(rel);
   if (!m) return false;
   if (m[2] === 'mod.json') return true;
@@ -134,7 +134,7 @@ const gitSha = (buf) => crypto.createHash('sha1').update(`blob ${buf.length}\0`)
 
 function isPublished(rel) {
   if (/^[^/]+\.(bat|sh)$/i.test(rel)) return true;
-  if (!/^(core|mods)\//.test(rel)) return false;
+  if (!/^(core|dll|mods)\//.test(rel)) return false;
   const parts = rel.split('/');
   const name = parts[parts.length - 1];
   return !parts.includes('todo') && name !== 'master.csv' && !name.endsWith('.tmp');
@@ -155,7 +155,7 @@ async function fetchRelease(source) {
       for (const e of fs.readdirSync(path.join(source, ...rel.split('/')), { withFileTypes: true })) {
         const r = rel ? `${rel}/${e.name}` : e.name;
         if (e.isDirectory()) {
-          if (rel || r === 'core' || r === 'mods') walk(r);
+          if (rel || r === 'core' || r === 'dll' || r === 'mods') walk(r);
         } else if (isPublished(r)) {
           const data = fs.readFileSync(path.join(source, ...r.split('/')));
           files[r] = { sha: gitSha(data), size: data.length };

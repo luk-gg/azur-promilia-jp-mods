@@ -6,6 +6,7 @@
 //   mods\<id>\...                each mod (downloaded; translation CSVs only when picked). Any
 //                                folder here with a mod.json loads, also one that is not in the
 //                                repository (added by hand); updates never touch those.
+//   dll\                         the hotfix DLL: source + the prebuilt copy the game loads
 //   *.bat, *.sh                  the starter and revert scripts
 // Created on this PC, never downloaded:
 //   data\settings.json           enabled mods, their settings, the game folder
@@ -33,13 +34,14 @@ function modFileOf(rel) {
 }
 
 /**
- * The shell every install gets: core, the scripts, and for each mod what its settings need before
- * it is turned on: mod.json, its entry file and the files mod.json lists in "always". The rest of a
- * mod downloads when it is turned on (Apply changes); its CSV files (translations) when they are
- * picked. `metaOf(id)` is the mod's mod.json as downloaded here (null when it is not yet).
+ * The shell every install gets: core, dll (the hotfix DLL and its source), the scripts, and for
+ * each mod what its settings need before it is turned on: mod.json, its entry file and the files
+ * mod.json lists in "always". The rest of a mod downloads when it is turned on (Apply changes);
+ * its CSV files (translations) when they are picked. `metaOf(id)` is the mod's mod.json as
+ * downloaded here (null when it is not yet).
  */
 function isShellFile(rel, metaOf) {
-  if (rel.startsWith('core/') || isScript(rel)) return true;
+  if (rel.startsWith('core/') || rel.startsWith('dll/') || isScript(rel)) return true;
   const f = modFileOf(rel);
   if (!f) return false;
   if (f.sub === 'mod.json') return true;
@@ -52,7 +54,7 @@ const isModBody = (rel, id) => rel.startsWith(`mods/${id}/`) && !rel.toLowerCase
 
 /** Where a published file goes in the mod folder (null: not part of an install). */
 function localPath(modDir, rel) {
-  if (rel.startsWith('core/') || rel.startsWith('mods/') || isScript(rel)) return path.join(modDir, ...rel.split('/'));
+  if (rel.startsWith('core/') || rel.startsWith('mods/') || rel.startsWith('dll/') || isScript(rel)) return path.join(modDir, ...rel.split('/'));
   return null;
 }
 

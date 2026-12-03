@@ -315,6 +315,9 @@ function deleteOldBackups({ dataDir, current, state, log = () => {} }) {
   let bytes = 0;
   for (const file of walkFiles(root)) {
     if (keep.has(path.resolve(file).toLowerCase())) continue;
+    // the hotfix package's backups (data\backups\HotfixDlls) are not "old" pack backups: they
+    // are put back when the DLL mod is turned off, not when the game stops using a pack
+    if (file.toLowerCase().startsWith(path.join(root, 'hotfixdlls') + path.sep)) continue;
     let size = 0;
     try {
       size = fs.statSync(file).size;

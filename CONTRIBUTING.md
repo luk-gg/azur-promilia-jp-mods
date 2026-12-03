@@ -20,10 +20,17 @@ core/launcher/     inside the launcher: entry point, Mods button and popup, game
 core/game-files/   build: originals -> every mod's edits -> each game file written once; backups
 core/formats/      the game's file formats (string pool, tables, bundles, manifests, labels, camera)
 core/install/      what the install / remove scripts run
-core/system/       finding the launcher and game, updates, the mod folder
+core/system/       finding the launcher and game, signed updates, the mod folder
+dll/               the mods' hotfix DLL: C# sources in dll\src, the prebuilt copy that ships next to them
 mods/<id>/         one folder per mod: mod.json + one .js
 maintainer-tools/  update-translations, set-repository
 ```
+
+`dll\Assembly-CSharp.dll` is a build artifact, committed and shipped as-is (players never compile
+anything). Change the sources in `dll\src\`, rebuild with `node maintainer-tools/build-dll.js
+<DummyDll folder>` (the game's dumped reference assemblies, from an Il2CppDumper run — every
+developer keeps a copy, it is never committed) and commit both together. The DLL image must stay
+minimal: one type, one method, everything inline.
 
 | Change | File |
 |---|---|
@@ -69,6 +76,10 @@ the grouped checkboxes and hide the switch. The Mods popup draws the settings in
 collapsible `section` (sections sorted by `order`), so a mod has no UI code. A setting alone
 in its section shows no label (the section title says it) unless it has `"labelled": true`.
 A setting's `"hint"` is the tooltip over its row (`\n` starts a new line).
+A setting's own `"section"` draws it in another section than its mod's (`"General"` too).
+A toggle with `"confirm"` shows that warning before it turns on (`"confirmLabel"` names the
+button). A setting with `"dll": true` runs in the hotfix DLL: it is tagged DLL and stays
+greyed out until **Enable DLL injection mods** (General, `mods/dll/`) is on.
 Changes are staged and built together when the player clicks Apply changes. The entry file exports:
 
 | Export | Does |
@@ -115,6 +126,8 @@ Game files and their editors (add a new one in `core/game-files/build-game-files
   and those files, as the Reskinner stages them. Each pack replaces its original; the staged
   manifests' bundle and asset records are merged into the core's. Every file must have been
   built from the originals the core keeps, or the build stops without changing anything.
+- `dll-loader-config`: the hotfix trigger. `patch(cameraName)` adds the calls that make the game load the hotfix package (`dll\`) on that camera's camera-live event. The core writes the package itself; the image there stays minimal (see *dll/* above).
+- `hud-controls-config`: the key-hint prefabs (a fixed asset list, `core/game-files/locate-game-files.js`: `HUD_ASSETS`). `patch()` zeroes every text / image graphic's `m_Color` alpha in them, so the translucent key circles render nothing wherever the game instantiates the widgets — a data patch because those prefabs are unloaded by the time the hotfix DLL runs.
 - `game.tables()` gives the decoded table file (read only); `core/formats/table-data.js`
   `table()` reads any table in it, `texts()` its Japanese text keys.
 

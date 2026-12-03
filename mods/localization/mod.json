@@ -9,6 +9,6 @@
  "always": ["translations/languages.json"],
  "edits": ["string-pool", "static-text-config"],
  "settings": [
-  { "key": "language", "type": "choice", "label": "Language", "default": "ja" }
+  { "key": "language", "type": "choice", "label": "Language", "default": "en" }
  ]
 }

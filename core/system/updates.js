@@ -81,10 +81,10 @@ async function fetchFile(source, rel, { bust, onProgress } = {}) {
 const TRANSLATIONS = 'mods/localization/translations/';
 const isTranslation = (rel) => rel.startsWith(TRANSLATIONS);
 
-/** Files players get: core/**, mods/** (not master.csv, todo/ or *.tmp), the top-level .bat/.sh scripts. */
+/** Files players get: core/**, dll/**, mods/** (not master.csv, todo/ or *.tmp), the top-level .bat/.sh scripts. */
 function isPublished(rel) {
   if (/^[^/]+\.(bat|sh)$/i.test(rel)) return true;
-  if (!/^(core|mods)\//.test(rel)) return false;
+  if (!/^(core|dll|mods)\//.test(rel)) return false;
   const parts = rel.split('/');
   const name = parts[parts.length - 1];
   return !parts.includes('todo') && name !== 'master.csv' && !name.endsWith('.tmp');
@@ -135,7 +135,7 @@ function localFiles(dir) {
     for (const e of fs.readdirSync(path.join(dir, ...rel.split('/')), { withFileTypes: true })) {
       const r = rel ? `${rel}/${e.name}` : e.name;
       if (e.isDirectory()) {
-        if (!rel && r !== 'core' && r !== 'mods') continue;
+        if (!rel && r !== 'core' && r !== 'dll' && r !== 'mods') continue;
         walk(r);
       } else if (isPublished(r)) {
         const data = fs.readFileSync(path.join(dir, ...r.split('/')));

@@ -17,7 +17,6 @@ function checkValue(name, value) {
   // angle fields carry 'angle' in their name (void_start_angle, void_start_angle_mount, ...)
   const angle = name === 'm_MinValue' || name === 'm_MaxValue' || /angle/i.test(name);
   if (angle && (value < -180 || value > 180)) throw new Error(`The camera field ${name} must be between -180 and 180.`);
-  if (!angle && value < 0) throw new Error(`The camera field ${name} cannot be negative.`);
 }
 
 function controller(cab) {

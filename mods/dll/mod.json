@@ -1,0 +1,38 @@
+{
+ "id": "dll",
+ "name": "DLL",
+ "section": "Graphics",
+ "order": 50,
+ "description": "Run the mods' own compiled C# code inside the game. \"Enable DLL injection mods\" in General loads the hotfix package (a hook in the world camera makes the game read it from its LocalLow folder); each feature marked DLL switches on part of what the DLL does.",
+ "version": "0.6.1",
+ "entry": "dll.js",
+ "edits": ["dll-loader-config"],
+ "settings": [
+  {
+   "key": "enabled",
+   "type": "toggle",
+   "section": "General",
+   "label": "Enable DLL injection mods",
+   "default": false,
+   "confirm": "This feature uses HybridCLR for DLL injection.\nProceed at your own risk.",
+   "confirmLabel": "Enable",
+   "hint": "Ticked, the game loads the mods' C# DLL when you enter the world; unticked, none of the DLL features load at all.\nOnly one hotfix package fits the game's CodeRes folder: whatever is there now is backed up and put back when this is turned off."
+  },
+  {
+   "key": "hideUid",
+   "type": "toggle",
+   "label": "Hide UID",
+   "dll": true,
+   "default": false,
+   "hint": "Hides the UID text at the bottom left of the screen."
+  },
+  {
+   "key": "hidePing",
+   "type": "toggle",
+   "label": "Hide ping",
+   "dll": true,
+   "default": false,
+   "hint": "Hides the ping icon and number at the bottom left of the screen."
+  }
+ ]
+}
