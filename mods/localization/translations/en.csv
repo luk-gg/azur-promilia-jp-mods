@@ -7489,7 +7489,7 @@ Break ​Efficiency ​+8%."
 建設可能数：3,Can build: 3
 建設可能数：4,Can build: 4
 生産効率が{0}上昇する,Production efficiency +{0}.
-キボ牧場,Kibo Pasture
+キボ牧場,Kibo Ranch
 塗山小玉・春還る花亭,Xiaoyu: Springbloom Pavilion
 源千代・観月宮,Chiyo: Moonview Palace
 わわっ！,Eek!
@@ -103290,7 +103290,7 @@ Password: {1}"
 「{0}」の解放後、{1}つの恒常★5アニマから任意の1つを「{0}」に追加できます。選択後、観測で★5アニマを獲得した場合、必ず選択したアニマが出現します。,"After unlocking ""{0}"", you can add one of {1} permanent ★5 Anima to ""{0}"". Once selected, any ★5 Anima you pull is guaranteed to be that Anima."
 仕掛けを投げました。魚がかかるのを待っています。,Line cast. Waiting for a bite.
 過去の戦績に基づき、今回は<color=#3452a3>{0}</color>を自動で★3クリアしました。挑戦を続けてください。,"Based on your past results, <color=#3452a3>{0}</color> was cleared automatically with 3★. Continue the challenge."
-~牧場の派遣~,～Pasture Dispatch～
+~牧場の派遣~,～Ranch Dispatch～
 百兆,100 Trillion
 ミュートとブロックリスト,Mute and Blocklist
 {0}はまだ建設されていません。,{0} hasn't been built yet.
@@ -103381,7 +103381,7 @@ The resulting Factor will be lower quality."
 現在のマップはアクティブではありません。,This map is inactive.
 荒れ果てた遺跡の部屋を調査する,Investigate the ruined chamber
 トーテムの上限：{0}/{1},Totem limit: {0}/{1}
-このキボは牧場に放牧されています。切り替えますか？,This Kibo is grazing in the pasture. Swap it?
+このキボは牧場に放牧されています。切り替えますか？,This Kibo is grazing at the ranch. Swap it?
 キャラクター満腹度+,Character Fullness +
 挑戦目標,Challenge Goal
 ふ化の状況に応じて農園へ移動するか判断されます.gif,Hatch status determines whether to go to the farm.gif
@@ -104943,7 +104943,7 @@ ProximaInspectorを終了しました。,ProximaInspector closed.
 Star Vessel Activity doesn't affect enemy levels or drops in dungeons or quests."
 戦闘から退出すると、この挑戦は失敗とみなされます。本当に退出しますか？,Leaving the battle will fail the challenge. Leave anyway?
 現在は休憩モード中のため、操作キャラを切り替えられません。,You can't switch characters while resting.
-農園牧場の派遣枠が上限に達しました。,Farm Pasture assignment limit reached.
+農園牧場の派遣枠が上限に達しました。,Farm Ranch assignment limit reached.
 小屋をロックすると、新しく獲得したキボは当該小屋に入居しません。ロックしますか？,Locking this hut keeps newly acquired Kibo from moving in. Lock it?
 精密派遣待機中……,Awaiting Targeted Dispatch...
 ハーチャたちとの競争で1位を獲得,Place first in the race against Harcha and the others
@@ -105062,7 +105062,7 @@ Uses left today: {4}"
 同じ料理効果がすでに有効です。再使用しますか？（延長はされず、持続時間が更新されます。）,This food effect is already active. Use it again? (This resets the timer without adding to it.)
 成長後、ステータスが上昇し、キボのスキルや特性が変化する場合があります。,Growth increases stats and may change the Kibo's skills or Traits.
 マウントの満腹度が最大のため、料理を使用できません。,Your mount's Fullness is maxed out. You can't use food.
-牧場でキボを放牧しないと、産物を収穫できません。,Assign Kibo to graze in the pasture before collecting produce.
+牧場でキボを放牧しないと、産物を収穫できません。,Assign Kibo to graze at the ranch before collecting produce.
 目的地に向かい、クエストを続行する,Go to the destination to continue the quest
 worldId={0}がTDWorldCityテーブルに存在しません。,worldId={0} is missing from the TDWorldCity table.
 この機能は現在未解放です。,This feature is still locked.
@@ -105334,7 +105334,7 @@ Lv.2ノード,Lv. 2 Node
 農園収益,Farm Earnings
 切り替えキャンセル,Cancel Switch
 星響スキルを発動する {0}/{1},Use a Star Echo Skill. {0}/{1}
-農園牧場のキボ上限,Farm Pasture Kibo Limit
+農園牧場のキボ上限,Farm Ranch Kibo Limit
 変更後のニックネームは元のニックネームと異なる必要があります。,Choose a different nickname.
 キャバードに返事をする,Answer Cabbird
 現在のチーム編成をすべて解除しますか？,Clear the current party?
