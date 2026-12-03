@@ -6803,7 +6803,7 @@ Urgent Requests have a <color={highlight}>time limit</color>. Share them with fr
 チームメンバー全員が星極連撃に呼応するか、カウントダウン終了時に2名以上のメンバーが星極連撃に呼応した場合、呼応した人数に応じてそれぞれ<color={highlight}>星輝の審判</color>または<color={highlight}>星界の共鳴</color>が発動します。","During a Star Apex Combo, <color={highlight}>the boss's Posture Gauge doesn't recover over time</color>.
 If every team member joins the combo, or at least two have joined when the countdown ends, you trigger <color={highlight}>Starglow Judgment</color> or <color={highlight}>Astral Resonance</color> depending on how many joined."
 <color={highlight}>農園の産物</color>をティティに売却することは、<color={highlight}>輝くコイン</color>を獲得する重要な手段です。,Selling <color={highlight}>farm goods</color> to Tiffy is a major source of <color={highlight}>Shining Coins</color>.
-商品を売却するタイミングによって、<color={highlight}>価格が変動します</color>。行商手記からその日の商品の価格相場を確認できます。,<color={highlight}>Prices vary</color> depending on when you sell. Check Peddler's Notes for current prices.
+商品を売却するタイミングによって、<color={highlight}>価格が変動します</color>。行商手記からその日の商品の価格相場を確認できます。,<color={highlight}>Prices vary</color> depending on when you sell. Check Merchant Notes for current prices.
 巣に帰るドゥル,Herd the Dur Home
 "じっとしていられないドゥルたちは、いつもこっそり抜け出してうろついています。
 ドゥルに近づくと<color={highlight}>反対方向に逃げていく</color>ので、近くのドゥルを見つけて、囲いの中に追い戻しましょう。","Restless Dur often sneak out and wander off.
@@ -126803,7 +126803,7 @@ Lv.06/20,Lv.06/20
 録画をキャンセル,Cancel Recording
 プラン名,Plan Name
 整理,Sort
-行商ノート,Peddling Log
+行商ノート,Merchant Log
 Browse,Browse
 おすすめ：,Recommended:
 ウミィの流動性は、どんな隙間にも入り込めることを証明している。空の壺や瓶を長く放置しておくと、いつの間にかウミィが湧いていることもあるらしい。,"Fluid enough to slip through any gap, Umi sometimes appear inside jars or bottles left empty for too long."
@@ -127229,7 +127229,7 @@ x50,x50
 一緒にプレイする相手がいません,No one to play with.
 原石,Rough Gem
 電光一閃,Lightning Flash
-行商バッグ,Peddling Bag
+行商バッグ,Merchant Bag
 トークン獲得：,Tokens Earned:
 フレンド申請：100/100,Friend Requests: 100/100
 Lv.2,Lv.2
@@ -128167,7 +128167,7 @@ NEW!!,NEW!!
 満員,Full
 セット効果（2）：装備者の防御力+15%。装備者の効果命中が1,2-Piece: Wearer DEF +15%. Wearer's Effect Hit Rate is 1...
 無敵の子グマ,Invincible Bear Cub
-行商の手記,Peddler's Notes
+行商の手記,Merchant Notes
 録画を開始,Start Recording
 解釈レベルがLv.5の決闘者,Duelist with Interpretation Lv. 5
 "ポール少年は言った。「出場したのは僕じゃなくてピーチィだよ。この子はただ、くしゃみをしただけだけど……この子が焼いた低木を気に入ってくれた？僕にはよくわからなかったけど、審査員さんは喜んでくれたみたいだよ！」 
