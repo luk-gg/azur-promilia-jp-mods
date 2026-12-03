@@ -248,7 +248,7 @@
 
   /** Replace with: the outfit itself (no change), every compatible outfit, and their custom
    *  versions right below them ("Custom 1"). A custom version can be previewed, edited and
-   *  deleted; showing it in the game comes later, so it cannot be chosen yet. */
+   *  deleted, and chosen once its edit is saved: its edits are then built into the game. */
   function outfitChoices(character) {
     const source = S.byVariant.get(character);
     if (!source) return [];
@@ -256,8 +256,13 @@
     const out = [];
     for (const r of rows.sort(byName)) {
       out.push({ value: `v:${r.variant}`, row: r, name: r.name, label: r.label, sub: r.variant === source.variant ? `${subOf(r)} · no change` : subOf(r) });
-      for (const c of r.customs || []) {
-        out.push({ value: `e:${r.variant}#${c.n}`, row: r, name: r.name, label: `${r.label} · Custom ${c.n}`, sub: `${subOf(r)} · Custom ${c.n} · preview only`, custom: true, off: true, editStamp: c.stamp });
+      // shown by position (Custom 1, 2, …), so deleting one renumbers the rest; the value keeps the
+      // custom version's own number (its files, the saved reskins and builds stay valid)
+      for (const [i, c] of [...(r.customs || [])].sort((a, b) => a.n - b.n).entries()) {
+        const k = i + 1;
+        // a custom version can be chosen once its edit is saved (Save edit): it is then built into the game
+        const note = c.kept ? ' · unsaved work kept' : c.saved ? '' : ' · not saved yet';
+        out.push({ value: `e:${r.variant}#${c.n}`, row: r, name: r.name, label: `${r.label} · Custom ${k}`, sub: `${subOf(r)} · Custom ${k}${note}`, custom: true, off: !c.saved, editStamp: c.stamp });
       }
     }
     return out;

@@ -178,8 +178,11 @@ function payload(bundle, cipher) {
 /**
  * A new bundle with the template's header and key blob, holding `files` [{ path, flags, data }].
  * Blocks whose content is unchanged from `templatePayload` keep the template's stored bytes.
+ * { fast: true } compresses changed blocks with the fast LZ4 compressor (larger, much quicker),
+ * for a bundle that need not fit back into its old slot.
  */
-function build(template, cipher, files, templatePayload = null) {
+function build(template, cipher, files, templatePayload = null, { fast = false } = {}) {
+  const pack = fast ? lz4.compressFast : lz4.compress;
   const parts = [];
   const nodes = [];
   let size = 0;
@@ -207,7 +210,7 @@ function build(template, cipher, files, templatePayload = null) {
       raw.push(Buffer.from(template.raw[i]));
       continue;
     }
-    const packed = comp === 2 || comp === 3 ? lz4.compress(chunk) : null;
+    const packed = comp === 2 || comp === 3 ? pack(chunk) : null;
     if (packed && packed.length < chunk.length) {
       blocks.push({ usize: chunk.length, csize: packed.length, flags: blockFlags });
       raw.push(blockFlags & ENCRYPTED_BLOCK ? cipher.encrypt(packed, i) : packed);

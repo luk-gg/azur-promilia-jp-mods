@@ -7,7 +7,8 @@
 //   2. put the original game files back (from data\backups)
 //   3. remove the Mods button: delete resources\app\ and rename resources\launcher.asar back
 //      to resources\app.asar
-//   4. delete the mod folder (the downloaded mods, settings, log and backups)
+//   4. delete the mod folder (the downloaded mods, settings, log and backups); work the player
+//      made with a mod (the Reskinner's custom outfits) is moved next to it first and kept
 const fs = require('fs');
 const path = require('path');
 const { processes, waitClosed, doneAsking, say, sleep, MARKER } = require('./initialize');
@@ -21,6 +22,27 @@ const step = (n, msg) => console.log(`\n  [${n}/4] ${msg}`);
  * default one. The script may be run from elsewhere (a downloaded copy, a project checkout); the
  * saved original game files are only in the installed folder.
  */
+// Folders in the mod folder that hold the player's own work, kept by Remove all mods: moved to
+// <mod folder>-kept\<same path> next to it. A reinstalled mod takes them back (reskinner.js).
+const PLAYER_WORK = [['data', 'reskinner', 'customs']];
+function keepPlayerWork(modDir) {
+  const kept = `${modDir}-kept`;
+  for (const rel of PLAYER_WORK) {
+    const from = path.join(modDir, ...rel);
+    let names = [];
+    try {
+      names = fs.readdirSync(from);
+    } catch {}
+    if (!names.length) continue;
+    let to = path.join(kept, ...rel);
+    // never over earlier kept work
+    if (fs.existsSync(to)) to = path.join(kept, `${rel.join('-')}-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.renameSync(from, to);
+    say(`Kept your custom outfits: ${to}`);
+  }
+}
+
 function installedModDir(launcherDir, folder, given) {
   const isInstall = (dir) => dir && fs.existsSync(path.join(dir, 'data')) && !isCheckout(dir);
   try {
@@ -101,6 +123,8 @@ async function run({ modDir, fromLauncherPid }) {
     say('No mod folder to delete.');
   } else {
     // Only this game's folder: luk-mods\ itself stays, for other games' mods.
+    // The player's own work is kept (moved out of the folder first): the Reskinner's custom outfits.
+    keepPlayerWork(modDir);
     say(`Deleting ${modDir}`);
     fs.rmSync(modDir, { recursive: true, force: true });
   }

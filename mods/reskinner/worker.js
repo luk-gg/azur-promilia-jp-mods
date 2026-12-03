@@ -134,8 +134,124 @@ if (workerData.job === 'previews') {
     fs.writeFileSync(`${d.out}.writing`, glb);
     fs.renameSync(`${d.out}.writing`, d.out);
     result = { file: d.out, bytes: glb.length };
+  } else if (d.job === 'editor-data') {
+    // a custom version for the AP editor window: the outfit as LUK.GG Studio exports it, the
+    // original weights its proportion preview restores, and the outfit's test animations
+    const E = require('./editor-data');
+    const glb = require('./models').exportGlb(A, d.parts, { rigged: true, studio: true });
+    fs.mkdirSync(path.dirname(d.glb), { recursive: true });
+    fs.writeFileSync(`${d.glb}.writing`, glb);
+    fs.renameSync(`${d.glb}.writing`, d.glb);
+    // records of this game build only (an update can change the meshes)
+    const build = path.basename(A.manifestFile, '.bytes');
+    const store = path.join(d.bindingsStore, build);
+    try {
+      for (const old of fs.readdirSync(d.bindingsStore)) if (old !== build) fs.rmSync(path.join(d.bindingsStore, old), { recursive: true, force: true });
+    } catch {}
+    const records = E.bindings(A, d.parts, glb, store);
+    E.writeBindings(store, d.bindingsFile, { build });
+    // the test animations: made in a staging folder and published whole, marked with the game
+    // build (a failure part-way leaves no folder that looks complete)
+    let motions = 'none';
+    if (d.motionsDir) {
+      const marker = path.join(d.motionsDir, '.complete');
+      let have = false;
+      try {
+        have = fs.readFileSync(marker, 'utf8') === build;
+      } catch {}
+      if (have) motions = 'kept';
+      else {
+        const staging = `${d.motionsDir}.writing`;
+        fs.rmSync(staging, { recursive: true, force: true });
+        motions = E.motions(A, d.parts, d.ids, staging).length;
+        fs.writeFileSync(path.join(staging, '.complete'), build);
+        fs.rmSync(d.motionsDir, { recursive: true, force: true });
+        fs.renameSync(staging, d.motionsDir);
+      }
+    }
+    // the outfit's height for the editor when Studio's list does not have it (measured as Studio
+    // measures a previously unlisted appearance)
+    let height = 'listed';
+    if (d.heights) height = E.ensureHeight(A, d.parts, d.heights, { ...d.heightRow, build });
+    result = { glb: d.glb, bytes: glb.length, bindings: records, motions, height };
+  } else if (d.job === 'build-custom') {
+    // the saved custom outfits' edits built into the game's files (LUK.GG Studio's builder, modbuild.js)
+    // built in a staging folder that replaces the last build only when complete (a failed build
+    // leaves no folder that looks like one)
+    const staging = `${d.out}.writing`;
+    fs.rmSync(staging, { recursive: true, force: true });
+    try {
+      result = await require('./modbuild').build(A, d.modDirs, { outDir: staging, log });
+    } catch (e) {
+      fs.rmSync(staging, { recursive: true, force: true });
+      throw e;
+    }
+    fs.rmSync(d.out, { recursive: true, force: true });
+    if (result.stage) {
+      fs.renameSync(staging, d.out);
+      result.stage = d.out;
+    } else fs.rmSync(staging, { recursive: true, force: true });
+  } else if (d.job === 'merge-custom') {
+    // single custom outfit builds put together (modbuild-merge.js); { stage: null } when they
+    // change the same bundles and must be built together
+    const staging = `${d.out}.writing`;
+    fs.rmSync(staging, { recursive: true, force: true });
+    let merged;
+    try {
+      merged = require('./modbuild-merge').merge(A, d.stages, staging);
+    } catch (e) {
+      fs.rmSync(staging, { recursive: true, force: true });
+      throw e;
+    }
+    fs.rmSync(d.out, { recursive: true, force: true });
+    if (merged) {
+      fs.renameSync(staging, d.out);
+      result = { ...merged, stage: d.out };
+    } else {
+      fs.rmSync(staging, { recursive: true, force: true });
+      result = { stage: null };
+    }
   } else if (d.job === 'stage') {
-    result = require('./build').stage(A, { reskins: d.reskins, rows: d.rows, outDir: d.out });
+    const build = require('./build');
+    const clonePaths = new Map();
+    const clones = [];
+    const chosen = new Set();
+    for (const [variant, dir] of d.fieldOutfits) {
+      const target = d.rows.find(row => row.variant === variant);
+      const field = build.fieldDefault(d.rows, target);
+      if (!field) throw new Error('No compatible field rig for ' + target.label);
+      const changed = dir ? require('./modbuild').build(A, [dir], { objectsOnly: true, log }).changed : new Map();
+      const { fieldPose, validateFieldClone } = require('./modbuild-height');
+      // In place: the pajama's own prefab and part bundles get the field fix (its stock names
+      // keep the game's part LOD registry working; new addresses are not registered there).
+      const copy = fieldPose(A, target, field, changed, chosen, log, { rebind: d.fieldLevel !== 'copy', inPlace: true });
+      if (d.fieldLevel === 'jiggle' || d.fieldLevel === 'full') {
+        require('./modbuild-physics').fieldPhysics(A, copy, target, field, dir, log, { full: d.fieldLevel === 'full' });
+      }
+      validateFieldClone(A, copy, target.variant, log);
+      clones.push(copy.prefab, ...copy.parts);
+    }
+    result = build.stage(A, { reskins: d.reskins, rows: d.rows, outDir: d.out, clonePaths });
+    if (clones.length) {
+      const staging = d.fieldStage + '.writing';
+      fs.rmSync(staging, { recursive: true, force: true });
+      try {
+        const inPlace = new Map();
+        for (const c of clones) {
+          const id = A.at(c.original).id;
+          if (inPlace.has(id)) throw new Error('Two pajama field assets share bundle ' + id);
+          inPlace.set(id, { main: c.b.main, objects: new Map(), added: [] });
+        }
+        const report = { meshes: [], bundles: 0, packs: [], notes: [] };
+        require('./modbuild-pack').stage(A, inPlace, staging, report);
+        fs.rmSync(d.fieldStage, { recursive: true, force: true });
+        fs.renameSync(staging, d.fieldStage);
+      } catch (error) {
+        fs.rmSync(staging, { recursive: true, force: true });
+        throw error;
+      }
+      result.fieldStage = d.fieldStage;
+    }
   } else {
     throw new Error(`Unknown job ${d.job}`);
   }

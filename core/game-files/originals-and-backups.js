@@ -94,7 +94,9 @@ async function originalOf(target, dataDir, state, log) {
   const cur = fs.readFileSync(target.file);
   const backup = path.join(dataDir, backupRel(target));
   const rec = state.files[target.file];
-  const ours = rec && rec.builtSha === files.sha256(cur);
+  const ours = isOurs(rec, files.sha256(cur));
+  // a build that stopped part-way may have put the original back already (its manifest still the built one)
+  if (rec && rec.originalSha && files.sha256(cur) === rec.originalSha) return cur;
   if (!ours && target.isOriginal(cur)) {
     saveBackup(target, dataDir, cur, log);
     return cur;
@@ -128,12 +130,13 @@ async function originalOf(target, dataDir, state, log) {
 async function readOnlyOriginal(target, buf, log, { dataDir, state } = {}) {
   // first: a replaced file also matches the manifest the same build rewrote
   const rec = state && state.files[target.file];
-  if (rec && rec.builtSha === files.sha256(buf)) {
+  if (isOurs(rec, files.sha256(buf))) {
     try {
       const saved = fs.readFileSync(path.join(dataDir, rec.backup));
       if (files.sha256(saved) === rec.originalSha) return saved;
     } catch {}
   }
+  if (rec && rec.originalSha && files.sha256(buf) === rec.originalSha) return buf; // put back by a build that stopped part-way
   if (files.isOriginal(buf, target)) return buf;
   const downloaded = await require('./game-server').downloadOriginal(target, log);
   if (downloaded) return downloaded;
@@ -143,23 +146,54 @@ async function readOnlyOriginal(target, buf, log, { dataDir, state } = {}) {
   );
 }
 
-/** Record a file a build wrote, so the next build recognises it and can restore its original. */
-function recordBuilt(state, target, data, original) {
-  const st = fs.statSync(target.file);
+/**
+ * Whether a file's bytes (sha) are a build's: its record's, or, while a build is being written
+ * (rec.pendingFrom), the earlier build's bytes it replaces.
+ */
+const isOurs = (rec, sha) => Boolean(rec) && (rec.builtSha === sha || (rec.pendingFrom != null && rec.pendingFrom === sha));
+
+/**
+ * Record a file a build writes, so the next build recognises it and can restore its original.
+ * A build first records every file as pending (saved before any game file is written, so a build
+ * that stops part-way is still recognised), then again once the file is written.
+ */
+function recordBuilt(state, target, builtSha, originalSha, { pending = false } = {}) {
+  const prev = state.files[target.file];
+  let size = null;
+  let mtimeMs = null;
+  if (!pending) {
+    const st = fs.statSync(target.file);
+    size = st.size;
+    mtimeMs = st.mtimeMs;
+  }
+  // while pending: the bytes an earlier build left there are still ours
+  const pendingFrom = pending && prev && prev.builtSha !== builtSha ? (prev.pendingFrom != null ? prev.pendingFrom : prev.builtSha) : null;
+  if (target.added) {
+    // a file the game did not have: no original, deleted to restore (removeAdded)
+    state.files[target.file] = { role: target.role, added: true, replaces: target.replaces || null, backup: null, builtSha, originalSha: null, size, mtimeMs, ...(pendingFrom ? { pendingFrom } : {}) };
+    return;
+  }
   state.files[target.file] = {
     role: target.role,
     backup: backupRel(target),
     hashFile: target.hashFile || null,
-    builtSha: files.sha256(data),
-    originalSha: files.sha256(original),
-    size: st.size,
-    mtimeMs: st.mtimeMs,
+    builtSha,
+    originalSha,
+    size,
+    mtimeMs,
+    ...(pendingFrom ? { pendingFrom } : {}),
   };
 }
 
 /** Write a game file (and its .hash file, for a manifest) unless it already has these bytes. */
 function writeGameFile(target, data, log, gameDir) {
-  if (fs.readFileSync(target.file).equals(data)) return false;
+  let unchanged = false;
+  try {
+    unchanged = Buffer.isBuffer(data) ? fs.readFileSync(target.file).equals(data) : files.sha256File(target.file) === data.sha256;
+  } catch (e) {
+    if (!target.added) throw e; // only an added pack may be new
+  }
+  if (unchanged) return false;
   log(`Writing ${path.relative(gameDir, target.file)}`);
   files.writeAtomic(target.file, data);
   if (target.hashFile) files.writeAtomic(target.hashFile, md5(data));
@@ -168,11 +202,41 @@ function writeGameFile(target, data, log, gameDir) {
 
 // ---------------------------------------------------------------- restore and clean up
 
+/** Delete a pack a build added (its record: rec.added), unless it changed since. Returns true when deleted. */
+function removeAdded(file, rec, log = () => {}, gameDir = null) {
+  let cur;
+  try {
+    cur = fs.readFileSync(file);
+  } catch {
+    return false;
+  }
+  if (!isOurs(rec, files.sha256(cur))) {
+    log(`${path.basename(file)} has changed since it was built; leaving it as it is.`);
+    return false;
+  }
+  log(`Deleting ${gameDir ? path.relative(gameDir, file) : path.basename(file)} (added by an earlier build)`);
+  fs.unlinkSync(file);
+  return true;
+}
+
 /** Put every file a build wrote back to its original (Remove all mods). Returns how many. */
 function restoreAll({ dataDir, log = () => {} }) {
   const state = loadState(dataDir);
   let restored = 0;
-  for (const [file, rec] of Object.entries(state.files)) {
+  // the originals first (the manifests then no longer name the added packs), then the added packs
+  const entries = Object.entries(state.files).sort(([, a], [, b]) => Boolean(a.added) - Boolean(b.added));
+  let manifestKept = false; // a manifest changed since it was built may still name an added pack
+  for (const [file, rec] of entries) {
+    if (rec.added) {
+      if (manifestKept) {
+        log(`Keeping ${path.basename(file)}: a manifest that may name it was changed by something else (repair the game files with the official launcher to clean up).`);
+        delete state.files[file];
+        continue;
+      }
+      if (removeAdded(file, rec, log)) restored++;
+      delete state.files[file];
+      continue;
+    }
     let cur;
     try {
       cur = fs.readFileSync(file);
@@ -180,7 +244,8 @@ function restoreAll({ dataDir, log = () => {} }) {
       delete state.files[file];
       continue;
     }
-    if (files.sha256(cur) !== rec.builtSha) {
+    if (!isOurs(rec, files.sha256(cur))) {
+      if (rec.role === 'manifest') manifestKept = true;
       log(`${path.basename(file)} has changed since it was built (probably a game update); leaving it as it is.`);
       delete state.files[file];
       continue;
@@ -206,15 +271,16 @@ function restoreAll({ dataDir, log = () => {} }) {
  * (a game update replaced it; its record is then dropped).
  */
 function earlierBuilt(dataDir, file, rec) {
-  let cur;
+  let curSha;
   try {
-    cur = fs.readFileSync(file);
+    curSha = files.sha256File(file);
   } catch {
     return null;
   }
-  if (files.sha256(cur) !== rec.builtSha) return null;
-  const saved = fs.readFileSync(path.join(dataDir, rec.backup));
-  if (files.sha256(saved) !== rec.originalSha) throw new Error(`The saved original of ${path.basename(file)} is damaged. To get it back, ${REPAIR_HINT}.`);
+  if (!isOurs(rec, curSha)) return null;
+  const source = path.join(dataDir, rec.backup);
+  const saved = rec.hashFile ? fs.readFileSync(source) : { source, sha256: rec.originalSha };
+  if ((rec.hashFile ? files.sha256(saved) : files.sha256File(source)) !== rec.originalSha) throw new Error(`The saved original of ${path.basename(file)} is damaged. To get it back, ${REPAIR_HINT}.`);
   const target = { file, hashFile: rec.hashFile || null, role: rec.role, pkg: path.basename(path.dirname(rec.backup)), name: path.basename(file), backupName: path.basename(rec.backup) };
   return [target, saved];
 }
@@ -243,8 +309,8 @@ function walkFiles(dir) {
  */
 function deleteOldBackups({ dataDir, current, state, log = () => {} }) {
   const root = path.join(dataDir, BACKUPS);
-  const keep = new Set(current.map((t) => path.resolve(dataDir, backupRel(t)).toLowerCase()));
-  for (const rec of Object.values(state.files)) keep.add(path.resolve(dataDir, rec.backup).toLowerCase());
+  const keep = new Set(current.filter((t) => !t.added).map((t) => path.resolve(dataDir, backupRel(t)).toLowerCase()));
+  for (const rec of Object.values(state.files)) if (rec.backup) keep.add(path.resolve(dataDir, rec.backup).toLowerCase());
   let deleted = 0;
   let bytes = 0;
   for (const file of walkFiles(root)) {
@@ -282,8 +348,10 @@ module.exports = {
   originalOf,
   readOnlyOriginal,
   recordBuilt,
+  isOurs,
   writeGameFile,
   restoreAll,
+  removeAdded,
   earlierBuilt,
   deleteOldBackups,
 };

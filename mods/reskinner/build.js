@@ -14,6 +14,7 @@ const { relative } = require('./catalog');
 const UNIT_FIELDS = ['model', 'animatorConfig', 'animatorTimelinePreload', 'animBakeConfig', 'modelScale', 'photoPose', 'photoExpr',
   'colliderId', 'colliderParm', 'bloodBarNode', 'bloodBarPos', 'fallowCamShift', 'swimmingFollowCamShift', 'focusCamShift',
   'focusMountCamShift', 'CatchfollowCamShift'];
+const ANIMATION_FIELDS = ['animatorConfig', 'animatorTimelinePreload', 'animBakeConfig'];
 const SIZE = { int: 4, float: 4, bool: 4, string: 4, long: 8 };
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
@@ -21,12 +22,16 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
  * Stage the reskins into `outDir`. reskins: [{ character, outfit }] (appearance ids, outfit 'v:<id>');
  * rows: the catalog's appearances. Returns { stage, changed } (stage null when nothing changes).
  */
-function stage(A, { reskins, rows, outDir }) {
+const fieldDefault = (rows, target) => rows.find(row =>
+  row.kind === 'default' && row.id === target.id && row.targets.includes(target.variant));
+
+function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
   const byVariant = new Map(rows.map((r) => [r.variant, r]));
   const T = A.tables();
   const t = T.layout('unit');
   const col = new Map(t.names.map((n, i) => [n, i]));
   const fields = UNIT_FIELDS.filter((f) => col.has(f));
+  const animationFields = ANIMATION_FIELDS.filter((f) => col.has(f));
   if (!col.has('id') || !col.has('model')) throw new Error('The game\'s unit table has an unexpected layout.');
   const models = t.rows.map((r) => String(A.text(r[col.get('model')]) || '').split(','));
   const unitsUsing = (prefab) => {
@@ -37,13 +42,31 @@ function stage(A, { reskins, rows, outDir }) {
   const data = Buffer.from(original);
   const touched = new Map();
   let changed = 0;
-  const donorsUsed = new Map();
+  const modelStrings = new Map();
+  const pairs = []; // for presentation.js: icons, character screen, cosmetics, weapon
+  const unitId = (i) => t.rows[i][col.get('id')];
+  const firstUnit = (indices) => indices.reduce((a, b) => (unitId(b) < unitId(a) ? b : a));
+  const cell = (i, f) => t.base + t.width * i + t.offsets[col.get(f)];
+  const snapshot = (i, names) => names.map((f) => original.subarray(cell(i, f),
+    cell(i, f) + SIZE[t.types[col.get(f)]]).toString('hex')).join();
+  const configOf = (i) => col.has('animatorConfig') ? A.text(t.rows[i][col.get('animatorConfig')]) : '';
+  const fieldAnimation = (target, donor) => {
+    if (target.kind !== 'dorm-special') return donor;
+    const field = fieldDefault(rows, target);
+    const candidates = field ? unitsUsing(field.prefab) : [];
+    if (!candidates.length || new Set(candidates.map((i) => snapshot(i, animationFields))).size !== 1) return donor;
+    const reference = firstUnit(candidates);
+    const world = String(configOf(reference) || '').split(',').find((p) => p.startsWith('Config/PlayableConfig/World/'));
+    return world && A.paths.has('Assets/ResourcesAssets/' + world) ? reference : donor;
+  };
   for (const r of reskins) {
     const source = byVariant.get(r.character);
-    const [kind, variant] = String(r.outfit).split(':');
+    // 'v:<outfit>' or a custom version 'e:<outfit>#<n>': the unit rows take <outfit>'s model; a
+    // custom version's edits are built into that outfit's own files (modbuild.js, reskinner.js)
+    const [kind, rest] = String(r.outfit).split(':');
+    const variant = kind === 'e' ? String(rest).split('#')[0] : rest;
     const target = byVariant.get(variant);
-    if (!source || !target) throw new Error(`${r.from || r.character} → ${r.to || r.outfit}: that outfit is no longer in the game. Choose it again.`);
-    if (kind !== 'v') throw new Error(`${target.label}: custom versions are not supported yet.`);
+    if (!source || !target || (kind !== 'v' && kind !== 'e')) throw new Error(`${r.from || r.character} → ${r.to || r.outfit}: that outfit is no longer in the game. Choose it again.`);
     if (target.variant === source.variant) continue;
     if (!source.targets.includes(target.variant)) throw new Error(`${target.label} cannot replace ${source.label}: their rigs or animations do not match.`);
     if (byVariant.get(target.variant) && reskins.some((x) => x.character === target.variant && x.outfit !== `v:${target.variant}`)) {
@@ -52,17 +75,28 @@ function stage(A, { reskins, rows, outDir }) {
     const sources = unitsUsing(source.prefab);
     const donors = unitsUsing(target.prefab);
     if (!sources.length || !donors.length) throw new Error(`${target.label} cannot replace ${source.label}: one of them has no unit row in the game.`);
-    const snapshot = (i) => fields.map((f) => original.subarray(t.base + t.width * i + t.offsets[col.get(f)], t.base + t.width * i + t.offsets[col.get(f)] + SIZE[t.types[col.get(f)]]).toString('hex')).join();
-    if (new Set(donors.map(snapshot)).size !== 1) throw new Error(`${target.label} has several different setups in the unit table; it cannot be used yet.`);
-    const donor = donors.reduce((a, b) => (t.rows[b][col.get('id')] < t.rows[a][col.get('id')] ? b : a));
-    donorsUsed.set(target.variant, true);
+    if (new Set(donors.map((i) => snapshot(i, fields))).size !== 1) throw new Error(`${target.label} has several different setups in the unit table; it cannot be used yet.`);
+    const donor = firstUnit(donors);
+    // Dorm-only state lists can omit locomotion, combat and the character-screen setup.
+    const animation = fieldAnimation(target, donor);
+    const clonePath = clonePaths.get(target.variant);
+    if (clonePath && animation === donor) throw new Error('No field animation setup for ' + target.variant);
+    let modelCell;
+    if (clonePath) {
+      const paths = models[donor].map(model => model === relative(target.prefab) ? relative(clonePath) : model).join(',');
+      if (!modelStrings.has(paths)) modelStrings.set(paths, A.stringCount + modelStrings.size);
+      modelCell = Buffer.alloc(4);
+      modelCell.writeUInt32LE(modelStrings.get(paths));
+    }
+    const animatorConfig = configOf(animation);
+    pairs.push({ source, target, animatorConfig, sourceUnits: new Set(sources.map(unitId)), donorUnits: new Set(donors.map(unitId)) });
     for (const s of sources) {
       for (const f of fields) {
         const c = col.get(f);
         const n = SIZE[t.types[c]];
-        const at = t.base + t.width * s + t.offsets[c];
-        const from = t.base + t.width * donor + t.offsets[c];
-        const value = original.subarray(from, from + n);
+        const at = cell(s, f);
+        const from = cell(animationFields.includes(f) ? animation : donor, f);
+        const value = f === 'model' && modelCell ? modelCell : original.subarray(from, from + n);
         if (touched.has(at) && !touched.get(at).equals(value)) throw new Error(`Two reskins change the same unit row (${source.label}).`);
         touched.set(at, Buffer.from(value));
         value.copy(data, at);
@@ -70,7 +104,18 @@ function stage(A, { reskins, rows, outDir }) {
       }
     }
   }
-  if (!changed || data.equals(original)) return { stage: null, changed: 0 };
+  // how the outfits are shown in menus: their hero_clothing (and hero) rows take the donor's
+  const shown = require('./presentation').apply(A, T, pairs, data, original, touched);
+  if ((!changed || data.equals(original)) && !shown.strings.size) return { stage: null, changed: 0, notes: shown.notes };
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  // the texts of changed paths: given to the core's string-pool editor (reskinner.js edits())
+  const strings = [...shown.strings].map(([id, text]) => ({ id, text }));
+  if (data.equals(original)) {
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify({ files: [], strings }, null, 1));
+    return { stage: outDir, changed: 0, cells: shown.cells, strings: strings.length, notes: shown.notes };
+  }
 
   // the encrypted table file (same seed, so same size) and its manifest entry
   const mmap = A.core('formats/mmap-cipher');
@@ -89,8 +134,12 @@ function stage(A, { reskins, rows, outDir }) {
   const crc = crc32(packed);
   const manifestNew = manifest.withBundle(m, bundles[0].id, { size: packed.length, crc, offset: 0 }, packed.length, crc);
 
-  fs.rmSync(outDir, { recursive: true, force: true });
-  const plan = { files: [] };
+  const plan = { files: [], strings };
+  // The mmap table embeds these IDs and hashes its model strings with their original casing.
+  if (modelStrings.size) {
+    const { nativeHash } = A.core('formats/string-pool');
+    plan.stringAppends = [...modelStrings].map(([text, id]) => ({ id, text, hash: String(nativeHash(text)), fixed: true }));
+  }
   const put = (file, before, after) => {
     const rel = path.relative(A.gameDir, file).split(path.sep).join('/');
     const to = path.join(outDir, ...rel.split('/'));
@@ -101,7 +150,7 @@ function stage(A, { reskins, rows, outDir }) {
   put(T.file, tableOriginal, packed);
   put(manifestFile, manifestOriginal, manifestNew);
   fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify(plan, null, 1));
-  return { stage: outDir, changed };
+  return { stage: outDir, changed, cells: shown.cells, strings: strings.length, notes: shown.notes };
 }
 
-module.exports = { stage, UNIT_FIELDS };
+module.exports = { stage, UNIT_FIELDS, fieldDefault };

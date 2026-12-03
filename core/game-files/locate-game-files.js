@@ -23,6 +23,29 @@ const resDir = (gameDir) => path.join(gameDir, 'AzurPromiliaJP_Data', '.res');
 const cachePath = (gameDir, pkg, name) => path.join(resDir(gameDir), pkg, 'BundleFiles', name + '.r');
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
+// Both preflight and the atomic copy use the same bounded buffer.
+const fileChunk = Buffer.allocUnsafe(256 * 1024);
+function sha256File(file, copyTo) {
+  const hash = crypto.createHash('sha256');
+  const source = fs.openSync(file, 'r');
+  let dest;
+  try {
+    if (copyTo) dest = fs.openSync(copyTo, 'w');
+    for (let bytes; (bytes = fs.readSync(source, fileChunk, 0, fileChunk.length, null));) {
+      const chunk = fileChunk.subarray(0, bytes);
+      hash.update(chunk);
+      if (dest !== undefined) fs.writeFileSync(dest, chunk);
+    }
+  } finally {
+    try {
+      if (dest !== undefined) fs.closeSync(dest);
+    } finally {
+      fs.closeSync(source);
+    }
+  }
+  return hash.digest('hex');
+}
+
 function readHead(file, len) {
   const fd = fs.openSync(file, 'r');
   try {
@@ -127,11 +150,15 @@ function isGameDir(dir) {
   }
 }
 
-/** Write a file by renaming a complete temporary copy over it. */
+/** Write bytes or a verified copy of { source, sha256 } by renaming a complete temporary file. */
 function writeAtomic(file, data) {
   const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, data);
   try {
+    if (typeof data === 'string' || Buffer.isBuffer(data)) {
+      fs.writeFileSync(tmp, data);
+    } else if (sha256File(data.source, tmp) !== data.sha256) {
+      throw new Error(`The source of ${path.basename(file)} is damaged or changed during the build. Apply changes again.`);
+    }
     fs.renameSync(tmp, file);
   } catch (e) {
     try {
@@ -147,6 +174,7 @@ module.exports = {
   resDir,
   cachePath,
   sha256,
+  sha256File,
   findPool,
   findTables,
   findLabels,

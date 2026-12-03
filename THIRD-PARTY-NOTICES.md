@@ -17,11 +17,23 @@ notes. No code from those notes is included.
 `mods/reskinner/` is ported from [MostIce/lukgg-studio](https://github.com/MostIce/lukgg-studio)
 (MIT, copyright LUK.GG), whose editing tools are a fork of ph1-st/ap-mod-launcher (MIT, below):
 `catalog.js` from `studio_roster.py` and `studio_outfits.py`, `build.js` from
-`studio_appearance_runtime.py`, `models.js` from `export_gltf.py` and `preview_materials.py`.
+`studio_appearance_runtime.py`, `models.js` from `export_gltf.py` and `preview_materials.py`,
+`editor-data.js` from `anim.py`, `preview_bindings.py` and `proportions.py`.
 `core/formats/serialized-file.js` follows UnityPy's (MIT) `SerializedFile.py`, `TypeTreeNode.py`
 and `CommonString.py` layouts; `mods/reskinner/textures.js` decodes BC7 as the format
 specification describes, with partition tables read back from a reference decoder. No Python
-runtime, UnityPy or Studio code is bundled.
+runtime or UnityPy is bundled.
+
+`mods/reskinner/editor/` is AP-Modding's editor window as LUK.GG Studio ships it (component
+ap-0.9.16-rc22, from ph1-st/ap-mod-launcher v0.9.16 with Studio's changes; MIT, licenses in
+`editor/AP-EDITOR-LICENSE.txt` (AP-Modding contributors, also below) and
+`editor/LUKGG-STUDIO-LICENSE.txt` (LUK.GG)): the Blender scripts `ap_editor.py`, `ap_mod_tools.py`,
+`ap_shal_torso.py`, `ap_body_repair.py`, `open_character.py`, `prepare_character.py`,
+`bake_walk.py` and `ap_model_preview.py`, and the `ap_modding` modules they import in Blender
+(`character_height`, `proportions`, `shape_engine`, `preset_store`, `preview_bindings`, `version`)
+with `data/character_heights.json` and `data/preview_binding_meshes.json`. They are run by the
+player's own Blender. Lines changed for the Reskinner are marked "LUK.GG Reskinner";
+`reskinner_ready.py` and `ap_modding/reskinner_edits.py` are the Reskinner's own.
 
 The SerializedFile v22 and blob type-tree layouts used by `camera-config.js` were checked
 against [UnityPy](https://github.com/K0lb3/UnityPy) (`SerializedFile.py`, `TypeTreeNode.py`, MIT).

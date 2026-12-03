@@ -182,6 +182,41 @@ function compress(src, depth = 1024) {
   return out.subarray(0, o);
 }
 
+// Fast compressor: one hash probe per position and greedy matches (as LZ4's default level).
+// Larger output than compress(), many times faster; for blocks that need not fit an old slot.
+const FAST_HASH_LOG = 16;
+function compressFast(src) {
+  const n = src.length;
+  const out = Buffer.alloc(n + Math.ceil(n / 255) + 16);
+  if (n < MF_LIMIT + 1) return out.subarray(0, writeToken(out, 0, src, 0, n, 0, 0));
+  const table = new Int32Array(1 << FAST_HASH_LOG).fill(-1);
+  const limit = n - MF_LIMIT;
+  const matchLimit = n - LAST_LITERALS;
+  let o = 0;
+  let anchor = 0;
+  let p = 0;
+  while (p < limit) {
+    const v = src.readUInt32LE(p);
+    const h = Math.imul(v, 2654435761) >>> (32 - FAST_HASH_LOG);
+    const cand = table[h];
+    table[h] = p;
+    if (cand < 0 || p - cand > MAX_OFFSET || src.readUInt32LE(cand) !== v) {
+      p++;
+      continue;
+    }
+    let len = 4;
+    while (p + len < matchLimit && src[cand + len] === src[p + len]) len++;
+    o = writeToken(out, o, src, anchor, p, len, p - cand);
+    // index a position near the match's end, as LZ4 does, so the next match is found
+    const q = p + len - 2;
+    if (q < limit) table[Math.imul(src.readUInt32LE(q), 2654435761) >>> (32 - FAST_HASH_LOG)] = q;
+    p += len;
+    anchor = p;
+  }
+  o = writeToken(out, o, src, anchor, n, 0, 0);
+  return out.subarray(0, o);
+}
+
 function writeToken(out, o, src, litStart, litEnd, matchLen, offset) {
   const lit = litEnd - litStart;
   const tokenPos = o++;
@@ -200,4 +235,4 @@ function writeToken(out, o, src, litStart, litEnd, matchLen, offset) {
   return o;
 }
 
-module.exports = { decompress, compress };
+module.exports = { decompress, compress, compressFast };

@@ -32,7 +32,7 @@ let dataDir;
 let config;
 let mods = [];
 // activity / activityMod: what started the current (or last) work; see applyAll()
-let status = { busy: false, phase: 'idle', text: '', frac: 0, error: null, warnings: [], activity: null, activityMod: null };
+let status = { busy: false, phase: 'idle', text: '', frac: 0, error: null, warnings: [], activity: null, activityMod: null, gameLog: null };
 // files of the newest release that differ from this install
 let available = { files: [], checked: null, error: null, version: null, held: null };
 let needsRestart = false;
@@ -392,12 +392,14 @@ async function downloadMod(mod, { required }) {
 
 // ---------------------------------------------------------------- building
 
+// the share of the progress bar the build worker fills (the rest went to the mods' preparation)
+let buildRange = [0, 1];
 function runWorker(data) {
   return new Promise((resolve, reject) => {
     const w = new Worker(path.join(CORE, 'game-files', 'build-worker.js'), { workerData: data });
     w.on('message', (m) => {
       if (m.log) log(m.log);
-      if (m.progress) setStatus({ phase: 'build', text: m.progress.text, frac: m.progress.frac });
+      if (m.progress) setStatus({ phase: 'build', text: m.progress.text, frac: buildRange[0] + (buildRange[1] - buildRange[0]) * m.progress.frac });
       if (m.done) resolve(m.done);
       if (m.error) reject(Object.assign(new Error(m.error), { foreign: m.foreign }));
     });
@@ -423,10 +425,16 @@ async function buildNow({ online = false, reason = '', changes = [] } = {}) {
   for (const c of changes) s.mods[c.modId] = { ...(s.mods[c.modId] || {}), [c.key]: c.value };
   for (const mod of mods) if (isOn(mod, s)) await downloadMod(mod, { required: changes.some((c) => c.modId === mod.id) });
   const list = [];
+  let prepared = false; // a mod reported progress: its preparation fills the first 80% of the bar
   for (const mod of mods) {
     if (!(mod.meta.edits || []).length) continue; // edits no game files (e.g. a mod with only a window)
     const values = settingsOf(mod, s);
-    const prep =(await mod.module.prepare({ settings: values, dir: mod.dir, fetch: (rel, o = {}) => fetchModFile(mod, rel, { online, ...o }), log })) || {};
+    // a mod's long preparation (the Reskinner building custom outfits) shows in the progress bar
+    const progress = (text, frac) => {
+      prepared = true;
+      setStatus({ phase: 'prepare', text: `${mod.meta.name || mod.id}: ${text}`, frac: 0.8 * Math.max(0, Math.min(1, Number(frac) || 0)) });
+    };
+    const prep =(await mod.module.prepare({ settings: values, dir: mod.dir, fetch: (rel, o = {}) => fetchModFile(mod, rel, { online, ...o }), log, progress })) || {};
     list.push({ id: mod.id, version: mod.meta.version || null, settings: values, inputs: prep.inputs || null, fingerprint: prep.fingerprint || null, entry: mod.entry });
   }
   const nothingToDo = list.every((m) => !m.fingerprint) && !Object.keys(builder.loadState(dataDir).files).length;
@@ -439,6 +447,7 @@ async function buildNow({ online = false, reason = '', changes = [] } = {}) {
     } else {
       if (gameRunning()) throw new Error('Close the game first. Its files cannot be changed while it is running.');
       log(`Building the game files${reason ? ` (${reason})` : ''}: ${list.map((m) => `${m.id} ${JSON.stringify(m.settings)}`).join(', ')}`);
+      buildRange = prepared ? [0.8, 1] : [0, 1];
       const result = await runWorker({ op: 'build', gameDir: dir, dataDir, fingerprint, mods: list });
       setStatus({ warnings: result.warnings || [] });
     }
@@ -451,8 +460,31 @@ async function buildNow({ online = false, reason = '', changes = [] } = {}) {
  * 'apply' (the popup's Apply changes), 'update' (installing updates) or 'background' (launcher
  * start or game start: on the line above the game version).
  */
+/**
+ * The game's own log since the last build: files the game could not load. Checked at launcher start
+ * (also when the launcher closed itself after starting the game). Files the mods changed among
+ * them are shown in the popup and above the game version until the next applied change; every
+ * failure is written to log.txt.
+ */
+function checkGameLog() {
+  try {
+    const state = builder.loadState(dataDir);
+    const r = require('../game-files/game-log').check({ home: electron.app.getPath('home'), since: Date.parse(state.updated) || 0, state });
+    if (!r) return;
+    const ours = r.failed.filter((f) => f.mods);
+    log(`Game log (${r.file}, ${r.at}): the game could not load ${r.failed.length} file(s); ${ours.length} of them changed by the mods: ${r.failed.slice(0, 40).map((f) => `${f.name}${f.mods ? ' (mods)' : ''} x${f.count}`).join(', ')}`);
+    for (const line of r.examples) log(`  game: ${line}`);
+    if (ours.length) {
+      setStatus({ gameLog: { at: r.at, count: ours.length, text: `In its last session (${new Date(r.at).toLocaleString()}) the game could not load ${ours.length} file${ours.length > 1 ? 's' : ''} the mods changed, so it may have stopped on a loading screen. Switch off your latest change (for example a custom outfit) and apply. Details are in log.txt.` } });
+    }
+  } catch (e) {
+    log(`The game log could not be checked: ${e.message}`);
+  }
+}
+
 function applyAll(opts = {}) {
   const activity = opts.changes && opts.changes.length ? 'apply' : 'background';
+  if (activity === 'apply') setStatus({ gameLog: null }); // a new change: the old session's problem may be gone
   const activityMod = null;
   return exclusive(async () => {
     setStatus({ busy: true, error: null, warnings: [], phase: 'start', text: 'Starting', frac: 0, activity, activityMod });
@@ -717,6 +749,7 @@ function injectWindow(win) {
  * opens) install mod-only updates with Auto-update on, and only notify about core updates.
  */
 async function startupCheck() {
+  checkGameLog(); // before a build moves state.updated past the session it ran with
   try {
     await applyAll({ reason: 'launcher start' });
   } catch {}

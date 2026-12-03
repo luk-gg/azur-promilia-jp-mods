@@ -317,8 +317,12 @@ function invert(m) {
 /**
  * The rigged .glb of an appearance (Buffer). `maxTexture`: largest texture side (a mip level up to
  * it). Its asset extras list the parts; each mesh node names its part, mesh and vertex count.
+ * `studio`: exactly as LUK.GG Studio's exporter writes it for the AP editor: a mesh is skinned only
+ * when it has bone weights (single-bone meshes such as eyes stay in place, unskinned: the editor
+ * restores their game weights from the preview bindings), mesh nodes are named
+ * "<part>:<mesh>", and each mesh names the CAB file it comes from (for the game builder).
  */
-function exportRigged(A, parts, { maxTexture = 2048 } = {}) {
+function exportRigged(A, parts, { maxTexture = 2048, studio = false } = {}) {
   const { bones, meshes, world, byPath } = collect(A, parts);
   const out = { images: [], materials: [], textureOf: new Map(), maxTexture, topDown: true };
   const nodes = [];
@@ -414,7 +418,7 @@ function exportRigged(A, parts, { maxTexture = 2048 } = {}) {
     const meshName = md.meshName || mesh.m_Name;
     // skinned: bind poses and joints, with weights (or one implicit joint per vertex, weight 1);
     // joints without weights for several slots are not a skin (raw, as the preview shows it)
-    if (binds.length && joints && (wn > 0 || jn === 1)) {
+    if (binds.length && joints && (wn > 0 || (jn === 1 && !studio))) {
       const hashes = mesh.m_BoneNameHashes || [];
       if (hashes.length < binds.length) throw new Error(`${meshName}: its bind poses and bone names do not match.`);
       const jointNodes = binds.map((bind, i) => {
@@ -459,9 +463,14 @@ function exportRigged(A, parts, { maxTexture = 2048 } = {}) {
       binds.forEach((bind, i) => ibm.set(gltfMatrix(bind), i * 16));
       skin = { joints: jointNodes, ibm };
     }
+    const extras = { ap_part: asset, ap_mesh_name: meshName, ap_mesh_path_id: String(ref.obj.pathId), ap_vertex_count: n };
+    if (studio) {
+      const file = (ref.b.nodes || []).find((x) => x.data === ref.b.main); // the serialized file the mesh is in
+      if (file) extras.ap_mesh_cab = file.path.split('/').pop();
+    }
     const group = {
-      name: md.meshName || mesh.m_Name,
-      extras: { ap_part: asset, ap_mesh_name: md.meshName || mesh.m_Name, ap_mesh_path_id: String(ref.obj.pathId), ap_vertex_count: n },
+      name: studio ? `${asset.split('/').pop().replace(/\.[^.]+$/, '')}:${meshName}` : meshName,
+      extras,
       P, N, U, J, W, skin, prims: [],
     };
     const ib = mesh.m_IndexBuffer;
@@ -529,7 +538,7 @@ function exportRigged(A, parts, { maxTexture = 2048 } = {}) {
       skins.push({ joints: g.skin.joints, inverseBindMatrices: accessor(g.skin.ibm, 'MAT4', 5126, g.skin.joints.length) });
       skinIndex = skins.length - 1;
     }
-    gltfMeshes.push({ name: g.name, primitives: g.prims.map((p) => ({ attributes, indices: accessor(p.idx, 'SCALAR', 5125, p.idx.length, 34963), material: p.material })), extras: g.extras });
+    gltfMeshes.push({ name: g.extras.ap_mesh_name, primitives: g.prims.map((p) => ({ attributes, indices: accessor(p.idx, 'SCALAR', 5125, p.idx.length, 34963), material: p.material })), extras: g.extras });
     nodes.push({ name: g.name, mesh: gltfMeshes.length - 1, ...(skinIndex !== undefined ? { skin: skinIndex } : {}), extras: g.extras });
     meshNodes.push(nodes.length - 1);
   }
@@ -774,4 +783,4 @@ function crcTable(buf) {
   return (c ^ -1) >>> 0;
 }
 
-module.exports = { exportGlb };
+module.exports = { exportGlb, collect, vertexData, euler, trs, crc32 };

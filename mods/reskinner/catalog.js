@@ -15,7 +15,7 @@
 // their own can be chosen (see build.js).
 const fs = require('fs');
 const path = require('path');
-const { partAsset } = require('./game-assets');
+const { partAsset, clothPhysicsAsset } = require('./game-assets');
 
 const SCHEMA = 1;
 const PREFAB = /pre_1_(\d{2})_(1\d{5})(?:_[a-zA-Z0-9]+)*\.prefab$/;
@@ -121,6 +121,7 @@ function appearance(A, prefab) {
       skin: cloth[0],
       parts,
       partAssets: Object.values(assets),
+      hasClothPhysics: A.paths.has(clothPhysicsAsset(assets[cloth[0]])),
       model: match[2],
       body: match[1],
       animation,
@@ -270,7 +271,7 @@ function build(A, { log = () => {} }) {
   log(`Reskinner catalog: ${names.size} characters, ${rows.length} complete appearances (${skipped} incomplete prefabs left out).`);
   return {
     schema: SCHEMA,
-    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, units: r.units, targets: r.targets })),
+    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, targets: r.targets })),
   };
 }
 
