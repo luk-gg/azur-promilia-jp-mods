@@ -241,7 +241,7 @@ async function prepare({ settings, dir, log, progress = () => {} }) {
   return result(stage.dir, [field, stage.cutin, ...custom].filter(Boolean));
 }
 
-const STAGE_VERSION = 19; // 19: the new character's skill and battle voice lines (voices.js)
+const STAGE_VERSION = 20; // 20: an alternate outfit keeps its own field animation setup (its hair)
 const MODBUILD_VERSION = 4; // bump when modbuild.js changes what it builds
 
 const planOf = (d) => {

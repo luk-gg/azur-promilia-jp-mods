@@ -51,22 +51,10 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
     cell(i, f) + SIZE[t.types[col.get(f)]]).toString('hex')).join();
   const configOf = (i) => col.has('animatorConfig') ? A.text(t.rows[i][col.get('animatorConfig')]) : '';
   const worldOf = (i) => String(configOf(i) || '').split(',').find((p) => p.startsWith('Config/PlayableConfig/World/'));
-  // whether a unit's field state list has the held block (Skill_Block_01); some alternate outfits
-  // (Chiyo's _p1) only have its start, loop and end, so their block ends at once
-  const holdsBlock = (i) => {
-    const world = worldOf(i);
-    if (!world || !A.paths.has('Assets/ResourcesAssets/' + world)) return true;
-    try { return /Skill_Block_01(?![A-Za-z0-9_])/.test(Buffer.from(A.at('Assets/ResourcesAssets/' + world).main).toString('latin1')); } catch (e) { return true; }
-  };
   const fieldAnimation = (target, donor) => {
-    if (!/^dorm/.test(target.kind)) {
-      if (holdsBlock(donor)) return donor;
-      // the character's default outfit (same rig) for the animation setup
-      const base = rows.find((row) => row.kind === 'default' && row.id === target.id && row.variant !== target.variant);
-      const candidates = base ? unitsUsing(base.prefab) : [];
-      const reference = candidates.length ? firstUnit(candidates) : -1;
-      return reference >= 0 && holdsBlock(reference) ? reference : donor;
-    }
+    // A field outfit keeps its own setup: its cloth layer also poses its hair, so another
+    // outfit's setup (even the same character's) bends this outfit's hair out of shape.
+    if (!/^dorm/.test(target.kind)) return donor;
     const field = fieldDefault(rows, target);
     const candidates = field ? unitsUsing(field.prefab) : [];
     if (!candidates.length || new Set(candidates.map((i) => snapshot(i, animationFields))).size !== 1) return donor;
