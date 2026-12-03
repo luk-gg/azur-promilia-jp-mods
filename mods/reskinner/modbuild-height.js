@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const catalog = require('./editor/src/ap_modding/data/character_heights.json');
 const { asVec, vec, hash, boneWorld, bonePaths, inverse, mul, transform, norm } = require('./modbuild-math');
-const { weights, validateSkin } = require('./modbuild-mesh');
+const { Layout, weights, validateSkin, refreshBoneBounds } = require('./modbuild-mesh');
 
 const limits = {
   body_width: [0.70, 1.30], body_depth: [0.70, 1.30], head_size: [0.75, 1.25],
@@ -373,7 +373,7 @@ function apply(builder) {
 const assert = require('assert/strict');
 const sf = require('./serialized-file');
 const { euler, trs } = require('./models');
-const { motionClips } = require('./editor-data');
+const { motionClips, sampleClip } = require('./editor-data');
 const { xyz, matFrom, matTo } = require('./modbuild-math');
 
 const objAt = (b, id) => b.byId.get(String(id));
@@ -459,6 +459,127 @@ function rebuilt(b, main) {
   return { ...b, main, objects, byId: new Map(objects.map((o) => [o.pathId, o])) };
 }
 
+// Joints the field clips do not key move with whatever they hang from. Dorm outfits hang some of
+// theirs where only the dorm's own clips make them move right, e.g. the sleeves of Chiyo's pajama
+// (LeftClothShoulder/LeftClothArm/... off Spine1, keyed by the dorm clips exactly like LeftShoulder,
+// LeftArm, ...) or the lower half of Metsa's stockings (LeftStocking…06-13 off the thigh, keyed by
+// the dorm clips like the shin). In the field those stay in the rest pose while the body moves.
+// attach() moves a joint under another one at the same rest place.
+function attacher(proposed, pending, update) {
+  const fresh = new Set(pending.map((p) => String(p.pathId)));
+  const save = (bone) => { if (!fresh.has(String(bone.obj.pathId))) update(bone.obj, bone.local); };
+  const world = worlds(proposed);
+  const above = (bone, ancestor) => {
+    for (let h = bone.entry.parentHash; h && proposed.byHash.has(h); h = proposed.byHash.get(h).entry.parentHash) {
+      if (h === ancestor.entry.nameHash) return true;
+    }
+    return false;
+  };
+  return (bone, parent) => {
+    const old = proposed.byHash.get(bone.entry.parentHash);
+    if (!old || parent === old || parent === bone || above(parent, bone)) return false;
+    const local = toQuat(mul(inverse(world.get(parent.entry.nameHash)), world.get(bone.entry.nameHash)));
+    Object.assign(bone.local, local, { m_Father: ptr(parent.obj.pathId) });
+    old.local.m_Children = old.local.m_Children.filter((c) => String(c.m_PathID) !== String(bone.obj.pathId));
+    parent.local.m_Children.push(ptr(bone.obj.pathId));
+    bone.entry.parentHash = parent.entry.nameHash;
+    for (const b of [bone, old, parent]) save(b);
+    return true;
+  };
+}
+
+// Each unanimated "…Cloth…" joint whose twin (the name without "Cloth") is in the rig goes under it.
+function followTwins(proposed, keys, attach) {
+  const byName = new Map();
+  for (const bone of proposed.byHash.values()) byName.set(bone.go.m_Name, byName.has(bone.go.m_Name) ? null : bone);
+  let count = 0;
+  for (const bone of [...proposed.byHash.values()]) {
+    const twin = byName.get(bone.go.m_Name.replace('Cloth', ''));
+    if (!twin || twin === bone || keys.has(hash(proposed.name(bone.entry.nameHash)))) continue;
+    if (attach(bone, twin)) count++;
+  }
+  return count;
+}
+
+// From the outfit's own dorm clips: an unanimated joint that moves (to within a centimetre and a
+// few degrees, sampled at its rest place) with one joint the field clips key, and clearly not with
+// the keyed joint it hangs from now, goes under that joint. Joints moved before (twins, twist
+// helpers) and everything under them are left alone; so is a joint no single keyed joint explains
+// (hair or skirts the dorm clips key on their own, joints between two keyed ones).
+function followDorm(A, native, proposed, keys, variant, attach) {
+  const modelId = String(variant).split('_')[3];
+  const prefix = 'Assets/Arts/Character/Animation/Cinematic/' + modelId + '/';
+  const clips = [...A.paths.keys()].filter((p) => p.startsWith(prefix) && p.endsWith('.anim')).sort().slice(0, 8);
+  if (!clips.length) return 0;
+  const bones = new Map();
+  for (const [h, b] of native.byHash) {
+    bones.set(h, { name: b.go.m_Name, parent: b.entry.parentHash || h, position: b.local.m_LocalPosition, rotation: rot(b.local.m_LocalRotation), scale: b.local.m_LocalScale });
+  }
+  const parentOf = (h) => { const p = bones.get(h).parent; return p !== h && bones.has(p) ? p : undefined; };
+  const order = [], seen = new Set();
+  const visit = (h) => { if (seen.has(h)) return; const p = parentOf(h); if (p !== undefined) visit(p); seen.add(h); order.push(h); };
+  for (const h of bones.keys()) visit(h);
+  const sk = { bones, order, parentOf, pathOf: (h) => native.name(h) };
+  const N = order.length, slot = new Map(order.map((h, i) => [h, i]));
+  const keyed = order.map((h) => keys.has(hash(native.name(h))));
+  // a joint whose parent changed already (twins, twist helpers), and everything under it
+  const settled = order.map(() => false);
+  order.forEach((h, i) => {
+    const p = parentOf(h), now = proposed.byHash.get(h);
+    settled[i] = (p !== undefined && settled[slot.get(p)]) || !now || now.entry.parentHash !== native.byHash.get(h).entry.parentHash;
+  });
+  const candidates = order.map((h, i) => i).filter((i) => keyed[i]);
+  const free = order.map((h, i) => i).filter((i) => !keyed[i] && !settled[i] && parentOf(order[i]) !== undefined);
+  if (!candidates.length || !free.length) return 0;
+  const sums = new Map(free.map((i) => [i, new Float64Array(candidates.length * 2)]));
+  let frames = 0, restInverse = null, restPos = null;
+  for (const p of clips) {
+    const cb = A.at(p), obj = cb.objects.find((o) => o.cls === 74);
+    if (!obj) continue;
+    const s = sampleClip(val(cb, obj), sk), F = s.world.shape[0];
+    if (!restInverse) {
+      const rest = (i) => Array.from(s.rest_world.data.subarray(i * 16, i * 16 + 16));
+      restInverse = order.map((h, i) => inverse(rest(i)));
+      restPos = order.map((h, i) => [s.rest_world.data[i * 16 + 3], s.rest_world.data[i * 16 + 7], s.rest_world.data[i * 16 + 11]]);
+    }
+    for (let f = 0; f < F; f += Math.max(1, Math.floor(F / 6))) {
+      const delta = (i) => mul(Array.from(s.world.data.subarray((f * N + i) * 16, (f * N + i + 1) * 16)), restInverse[i]);
+      const D = candidates.map(delta);
+      for (const x of free) {
+        const dx = delta(x), at = restPos[x], px = transform(dx, at), sum = sums.get(x);
+        D.forEach((dy, k) => {
+          const py = transform(dy, at);
+          let trace = 0;
+          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) trace += dx[r * 4 + c] * dy[r * 4 + c];
+          sum[2 * k] += Math.hypot(px[0] - py[0], px[1] - py[1], px[2] - py[2]);
+          sum[2 * k + 1] += Math.acos(Math.max(-1, Math.min(1, (trace - 1) / 2))) * 180 / Math.PI;
+        });
+      }
+      frames++;
+    }
+  }
+  if (!frames) return 0;
+  const column = new Map(candidates.map((i, k) => [i, k]));
+  const cm = (x, y) => sums.get(x)[2 * column.get(y)] / frames * 100;
+  const deg = (x, y) => sums.get(x)[2 * column.get(y) + 1] / frames;
+  const score = (x, y) => cm(x, y) + deg(x, y) / 5;
+  const anchor = new Map();
+  let count = 0;
+  for (const x of free) {
+    const p = slot.get(parentOf(order[x]));
+    const now = keyed[p] ? p : anchor.get(p);
+    if (now === undefined) continue;
+    let best = now;
+    for (const y of candidates) if (score(x, y) < score(x, best)) best = y;
+    if (best !== now && score(x, best) < score(x, now) / 2 && cm(x, best) < 1 && deg(x, best) < 8 &&
+        attach(proposed.byHash.get(order[x]), proposed.byHash.get(order[best]))) {
+      anchor.set(x, best);
+      count++;
+    } else anchor.set(x, now);
+  }
+  return count;
+}
+
 function rebindRig(A, b, field, name, log) {
   const fieldRig = rig(A.at(field.prefab));
   const native = rig(b), proposed = rig(b), nativeWorld = worlds(native);
@@ -473,7 +594,7 @@ function rebindRig(A, b, field, name, log) {
     return String(id);
   };
   const update = (o,v) => changed.set(o.pathId,A.sf.write(o.root,v));
-  const enlisted = [];
+  const enlisted = [], pending = [];
   for (const [p, entry] of selected) {
     const exact = proposed.byPath.get(p);
     if (exact) {
@@ -490,7 +611,11 @@ function rebindRig(A, b, field, name, log) {
     m.m_Children = [];
     go.m_Component = [{ component: ptr(trId) }];
     const newEntry = { ...entry.entry, transform: ptr(trId) };
-    const currentBone = { entry: newEntry, obj: { ...parent.obj, pathId: trId }, local: m, goObj: { ...parent.goObj, pathId: goId }, go };
+    // A new joint is serialized like an object already in the file: under a joint added in this
+    // same pass (two missing joints in a row, e.g. a leg and its twist), that is the parent's own
+    // template, not the parent's new (not yet written) path ID.
+    const templates = parent.templates || { tr: parent.obj.pathId, go: parent.goObj.pathId };
+    const currentBone = { entry: newEntry, obj: { ...parent.obj, pathId: trId }, local: m, goObj: { ...parent.goObj, pathId: goId }, go, templates };
     proposed.byHash.set(newEntry.nameHash, currentBone);
     proposed.byPath.set(p, currentBone);
     proposed.t.data.bone.boneMap.m_entries.push(newEntry);
@@ -507,30 +632,189 @@ function rebindRig(A, b, field, name, log) {
       update(child.obj,child.local);
     }
     update(parent.obj,parent.local);
-    added.push({templatePathId:parent.obj.pathId,pathId:trId,data:A.sf.write(parent.obj.root,m)});
-    added.push({templatePathId:parent.goObj.pathId,pathId:goId,data:A.sf.write(parent.goObj.root,go)});
+    // written after the loop: a joint added later under this one still joins its child list
+    pending.push({templatePathId:templates.tr,pathId:trId,root:parent.obj.root,value:m});
+    pending.push({templatePathId:templates.go,pathId:goId,root:parent.goObj.root,value:go});
     enlisted.push([go.m_Name,helpers.length]);
   }
+  const followed = followTwins(proposed, keys, attacher(proposed, pending, update)) +
+    followDorm(A, native, proposed, keys, name, attacher(proposed, pending, update));
+  for (const p of pending) added.push({ templatePathId: p.templatePathId, pathId: p.pathId, data: A.sf.write(p.root, p.value) });
   const newWorld = worlds(proposed);
   update(proposed.entity, proposed.t);
   const prefab = rebuilt(b, sf.withStudioObjects(b.main, changed, added)), reconstructed = rig(prefab);
   const resolved = new Set([...reconstructed.byHash.keys()].map((k)=>hash(reconstructed.name(k))));
   const unresolved = selected.filter(([p])=>!resolved.has(hash(p)));
   assert.deepEqual(unresolved, []);
-  log(name + ': rebound ' + selected.length + ' animated paths and added ' + enlisted.length + ' joints');
-  return { prefab, native, proposed, nativeWorld, newWorld };
+  log(name + ': rebound ' + selected.length + ' animated paths, added ' + enlisted.length + ' joints and attached ' + followed + ' unanimated joints to the joints the dorm clips move them with');
+  const keyed = new Set([...native.byHash.keys()].filter((h) => keys.has(hash(native.name(h)))));
+  return { prefab, native, proposed, nativeWorld, newWorld, keyed };
 }
 
-function rebindMeshes(A, old, tree, patches, { native, proposed, nativeWorld, newWorld }) {
+// Weight transfer, after the APMI field mods for the dorm outfits (e.g. "도산소옥 숙소 기본옷 필드 모드"
+// on arca.live): the pajama keeps its shape, and each vertex takes the bone weights of the nearest
+// vertex of the character's field outfit, so it bends with the joints the field animations (and
+// field helpers such as the arm and leg twists and assists) move, the way the field outfit does.
+// A vertex weighted to the outfit's own hair, tail, skirt or frill chains keeps its weights (those
+// hang from the body and field physics can move them). Only field vertices skinned to joints of the
+// rebound rig count, so a field outfit's hair, ribbons and skirt do not lend their weights to the
+// pajama's shoulders or legs. Face meshes are left as they are.
+const KEEP = /Hair|Tail|Weiba|Skirt|Smalls/i;
+const FACE = /head|face|eye|brow|mouth|teeth|tongue/i;
+const LOOSE = /Hair|Tail|Weiba|Skirt|Ribbon|Sleeve|Smalls/i;
+const CELL = 0.02, BLEND = 6;
+
+function fieldSkin(A, field, proposed, native) {
+  const fb = A.at(field.prefab), fr = rig(fb);
+  const stock = new Set([...native.byHash.keys()].map((h) => hash(native.name(h)) >>> 0));
+  const rigByPath = new Map([...proposed.byHash.keys()].map((h) => [hash(proposed.name(h)) >>> 0, h]).filter(([p]) => stock.has(p)));
+  // Only joints the stock pajama rig has: the joints the rebind adds (the field's own twists and
+  // breast joints) stay unweighted, so a field joint missing from the pajama counts as its nearest
+  // ancestor that the pajama has, unless the chain hangs loose (hair, tail, skirt, ribbon, sleeve).
+  const toRig = new Map();
+  for (const h of fr.byHash.keys()) {
+    let k = h;
+    while (k && fr.byHash.has(k) && !rigByPath.has(hash(fr.name(k)) >>> 0)) {
+      if (LOOSE.test(fr.byHash.get(k).go.m_Name)) { k = 0; break; }
+      k = fr.byHash.get(k).entry.parentHash;
+    }
+    if (k && fr.byHash.has(k)) toRig.set(hash(fr.name(h)) >>> 0, rigByPath.get(hash(fr.name(k)) >>> 0));
+  }
+  const grid = new Map();
+  let count = 0;
+  for (const { partName } of fr.t.data.part.avatarPartMap.m_entries) {
+    const asset = ['_extra.asset', '_lod0.asset'].map((x) => 'Assets/ResourcesAssets/Character/Part/ast_' + partName + x).find((p) => A.paths.has(p));
+    if (!asset) continue;
+    const pb = A.at(asset), po = pb.objects.find((o) => o.cls === 114 && o.root.children.some((n) => n.name === 'meshDatas'));
+    for (const md of po ? val(pb, po).meshDatas : []) {
+      const ref = FACE.test(md.meshName) ? null : A.resolve(pb, md.mesh, { readOnly: true });
+      if (!ref) continue;
+      const mesh = sf.read(ref.b.main, ref.obj);
+      const data = mesh.m_VertexData.m_DataSize.length ? mesh.m_VertexData.m_DataSize : A.stream(ref.b, mesh.m_StreamData);
+      if (!data) continue;
+      const L = new Layout(mesh, data), idx = L.channel(13);
+      if (!idx) continue;
+      const wt = L.channel(12) ? weights(L) : null, pos = L.channel(0, 0);
+      const slots = mesh.m_BoneNameHashes.map((h) => toRig.get(h >>> 0));
+      for (let v = 0; v < L.n; v++) {
+        const ix = idx.row(v), w = wt ? wt.row(v) : ix.map((x, k) => (k ? 0 : 1)), map = new Map();
+        let ok = true;
+        w.forEach((x, k) => { if (x > 0) { const h = slots[ix[k]]; if (h === undefined) ok = false; else map.set(h, (map.get(h) || 0) + x); } });
+        if (!ok || !map.size) continue;
+        const p = pos.row(v, 3), key = p.map((x) => Math.floor(x / CELL)).join(',');
+        if (!grid.has(key)) grid.set(key, []);
+        grid.get(key).push({ p, map });
+        count++;
+      }
+    }
+  }
+  // the nearest few field vertices (within a centimetre of the nearest one), blended by inverse
+  // distance, so neighbouring pajama vertices do not jump between unrelated field surfaces
+  const nearest = (p) => {
+    const c = p.map((x) => Math.floor(x / CELL));
+    let found = [];
+    for (let r = 1; r <= 4 && !found.length; r++) {
+      for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let d = -r; d <= r; d++) {
+        for (const q of grid.get([c[0] + a, c[1] + b, c[2] + d].join(',')) || []) {
+          found.push([Math.hypot(q.p[0] - p[0], q.p[1] - p[1], q.p[2] - p[2]), q]);
+        }
+      }
+    }
+    if (!found.length) return null;
+    found.sort((x, y) => x[0] - y[0]);
+    found = found.filter(([dd]) => dd <= found[0][0] + 0.01).slice(0, BLEND);
+    const map = new Map();
+    let total = 0;
+    for (const [dd, q] of found) {
+      const k = 1 / (dd + 0.002);
+      total += k;
+      for (const [h, x] of q.map) map.set(h, (map.get(h) || 0) + k * x);
+    }
+    for (const [h, x] of map) map.set(h, x / total);
+    return { map };
+  };
+  return { count, nearest };
+}
+
+function transferSkin(mesh, md, { native, proposed, nativeWorld, newWorld, skin, keyed }) {
+  const data = mesh.m_VertexData.m_DataSize;
+  if (!skin || FACE.test(md.meshName) || !data.length) return null;
+  const L = new Layout(mesh, Buffer.from(data)), idx = L.channel(13);
+  if (!idx || !L.channel(12)) return null;
+  const wt = weights(L), pos = L.channel(0, 0), dims = idx.dims;
+  const limit = { 2: 256, 3: 128, 8: 65536, 9: 32768, 10: 2 ** 31, 11: 2 ** 31 }[idx.format] || 256;
+  const old = md.useBoneHashes.slice(), oldBind = mesh.m_BindPose.map(matFrom);
+  const follow = old.map((h, i) => mul(newWorld.get(h), oldBind[i]));
+  const keep = old.map((h) => KEEP.test(native.byHash.get(h).go.m_Name) && !keyed.has(h));
+  const palette = [], slot = new Map();
+  const slotOf = (h) => { if (!slot.has(h)) { slot.set(h, palette.length); palette.push(h); } return slot.get(h); };
+  old.forEach(slotOf); // the stock order first (the renderer holds it too); new joints are appended
+  const rows = [];
+  let moved = 0;
+  for (let v = 0; v < L.n; v++) {
+    const ix = idx.row(v), w = wt.row(v), p = pos.row(v, 3), out = new Map();
+    let kept = false;
+    const at = [0, 0, 0];
+    w.forEach((x, k) => {
+      if (!(x > 0)) return;
+      const q = transform(follow[ix[k]], p);
+      at[0] += x * q[0]; at[1] += x * q[1]; at[2] += x * q[2];
+      if (keep[ix[k]]) kept = true;
+    });
+    const near = kept || !w.some((x) => x > 0) ? null : skin.nearest(at);
+    if (near) {
+      for (const [h, x] of near.map) out.set(h, x);
+      moved++;
+    } else {
+      w.forEach((x, k) => { if (x > 0) out.set(old[ix[k]], (out.get(old[ix[k]]) || 0) + x); });
+    }
+    const top = [...out].sort((a, b) => b[1] - a[1]).slice(0, dims);
+    const sum = top.reduce((a, [, x]) => a + x, 0) || 1;
+    rows.push(top.map(([h, x]) => [slotOf(h), x / sum]));
+  }
+  if (palette.length > limit) return null;
+  rows.forEach((row, v) => {
+    const ix = Array.from({ length: dims }, (_, k) => (row[k] ? row[k][0] : 0));
+    const w = Array.from({ length: dims }, (_, k) => (row[k] ? row[k][1] : 0));
+    idx.set(v, ix);
+    wt.set(v, w);
+  });
+  const nativeSlot = new Map(old.map((h, i) => [h, i]));
+  mesh.m_BindPose = palette.map((h) => matTo(nativeSlot.has(h) ?
+    mul(inverse(newWorld.get(h)), mul(nativeWorld.get(h), oldBind[nativeSlot.get(h)])) :
+    mul(inverse(newWorld.get(h)), mul(nativeWorld.get(old[0]), oldBind[0]))));
+  mesh.m_BoneNameHashes = palette.map((h) => hash(proposed.name(h)));
+  mesh.m_BonesAABB = palette.map(() => ({ m_Min: asVec([0, 0, 0]), m_Max: asVec([0, 0, 0]) }));
+  mesh.m_VertexData.m_DataSize = L.data;
+  refreshBoneBounds(mesh, L);
+  md.useBoneHashes = palette;
+  const present = new Set(md.bones.map((b) => b.boneHash));
+  for (const h of palette) {
+    if (present.has(h)) continue;
+    const r = proposed.byHash.get(h);
+    md.bones.push({ boneName: r.go.m_Name, boneHash: h, parentHash: r.entry.parentHash,
+      localEulerAngles: unityEuler(r.local), localPosition: r.local.m_LocalPosition, localScale: r.local.m_LocalScale });
+    present.add(h);
+  }
+  return moved;
+}
+
+function rebindMeshes(A, old, tree, patches, pose) {
+  const { native, proposed, nativeWorld, newWorld } = pose;
+  let moved = 0;
   for(const md of tree.meshDatas){
     assert.equal(md.mesh.m_FileID, 0,'meshes must be local');
     const o = objAt(old,md.mesh.m_PathID), mesh = val(old,o), before=mesh.m_BindPose.map(matFrom);
     assert.equal(md.useBoneHashes.length,before.length);
-    for(let i=0;i<before.length;i++){
-      const h=md.useBoneHashes[i];
-      assert.equal(mesh.m_BoneNameHashes[i],hash(native.name(h)));
-      mesh.m_BindPose[i]=matTo(mul(inverse(newWorld.get(h)),mul(nativeWorld.get(h),before[i])));
-      mesh.m_BoneNameHashes[i]=hash(proposed.name(h));
+    for(let i=0;i<before.length;i++) assert.equal(mesh.m_BoneNameHashes[i],hash(native.name(md.useBoneHashes[i])));
+    const transferred = transferSkin(mesh, md, pose);
+    moved += transferred || 0;
+    if (transferred === null) {
+      for(let i=0;i<before.length;i++){
+        const h=md.useBoneHashes[i];
+        mesh.m_BindPose[i]=matTo(mul(inverse(newWorld.get(h)),mul(nativeWorld.get(h),before[i])));
+        mesh.m_BoneNameHashes[i]=hash(proposed.name(h));
+      }
     }
     const present = new Set(md.bones.map(b=>b.boneHash));
     for(const d of md.bones){
@@ -551,6 +835,7 @@ function rebindMeshes(A, old, tree, patches, { native, proposed, nativeWorld, ne
     }
     patches.set(o.pathId,A.sf.write(o.root,mesh));
   }
+  return moved;
 }
 
 function fieldPose(A, target, field, changedObjects, chosen, log, { rebind = true, inPlace = false } = {}) {
@@ -562,7 +847,8 @@ function fieldPose(A, target, field, changedObjects, chosen, log, { rebind = tru
   const b = get(target.prefab);
   const pose = rebind ? rebindRig(A, b, field, target.variant, log) : null;
   const rebound = pose ? pose.prefab : b;
-  const { entity, t } = rig(rebound);
+  if (pose) pose.skin = fieldSkin(A, field, pose.proposed, pose.native);
+  const { entity, t, byHash } = rig(rebound);
   // In place (the pajama's own assets are rebuilt): names and addresses stay the stock ones,
   // so the game's part LOD registry still finds them. The dorm variants that share these
   // assets then use the field rebind too while the reskin is on.
@@ -586,24 +872,42 @@ function fieldPose(A, target, field, changedObjects, chosen, log, { rebind = tru
     chosen.add(id);
     aliases.set(oldPath,id+'_extra.asset');
   }
+  const entries = new Map();
   for (const entry of t.data.part.avatarPartMap.m_entries) {
     const old=target.parts.find(p=>path.basename(p)==='ast_'+entry.partName+'_extra.asset');
-    if (old) entry.partName=path.basename(aliases.get(old)).slice(4,-'_extra.asset'.length);
+    if (old) { entries.set(old, entry); entry.partName=path.basename(aliases.get(old)).slice(4,-'_extra.asset'.length); }
   }
 
   const prefabPatch = new Map([[entity.pathId, sf.write(entity.root, t)]]);
-  const prefab = rebuilt(rebound, sf.withObjects(rebound.main, prefabPatch));
   const parts = [];
+  let transferred = 0;
   for(const part of target.parts){
     const old = get(part), p = old.objects.find(o=>o.cls===114&&o.root.children.some(n=>n.name==='meshDatas')), tree = val(old,p);
     const pa = aliases.get(part), patches = new Map();
-    tree.partName = path.basename(pa).slice(4,-'_extra.asset'.length);
-    tree.m_Name = path.basename(pa,'.asset');
-    if (pose) rebindMeshes(A, old, tree, patches, pose);
+    // In place, the part keeps its stock name (also when the catalog chose its _lod0 file, e.g.
+    // Peipei's pajama: cutting "_extra.asset" off that file name gave "1_01_cloth_022_l").
+    if (!inPlace) {
+      tree.partName = path.basename(pa).slice(4,-'_extra.asset'.length);
+      tree.m_Name = path.basename(pa,'.asset');
+    }
+    if (pose) transferred += rebindMeshes(A, old, tree, patches, pose);
+    // the prefab's renderers hold the part's bone palette too, in the same order
+    for (const { renderer, name } of pose ? entries.get(part)?.renderers || [] : []) {
+      const md = tree.meshDatas.find((m) => m.meshName === name);
+      if (!md) continue;
+      const object = objAt(rebound, renderer.m_PathID), value = val(rebound, object);
+      value.m_Bones = md.useBoneHashes.map((h) => {
+        assert.ok(byHash.has(h), target.variant + ' ' + name + ': no prefab joint for bone ' + h);
+        return byHash.get(h).entry.transform;
+      });
+      prefabPatch.set(object.pathId, sf.write(object.root, value));
+    }
     patches.set(p.pathId,A.sf.write(p.root,tree));
     parts.push({ original: part, alias: pa,
       b: rebuilt(old, sf.withObjects(old.main, patches)), partId: p.pathId });
   }
+  const prefab = rebuilt(rebound, sf.withObjects(rebound.main, prefabPatch));
+  if (pose) log(target.variant + ': ' + transferred + ' vertices took the weights of ' + field.variant + "'s nearest vertices (" + pose.skin.count + ')');
   return { prefab: { original: target.prefab, alias, b: prefab }, parts };
 }
 

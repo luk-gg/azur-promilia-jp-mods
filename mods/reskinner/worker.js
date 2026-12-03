@@ -226,12 +226,45 @@ if (workerData.job === 'previews') {
       // keep the game's part LOD registry working; new addresses are not registered there).
       const copy = fieldPose(A, target, field, changed, chosen, log, { rebind: d.fieldLevel !== 'copy', inPlace: true });
       if (d.fieldLevel === 'jiggle' || d.fieldLevel === 'full') {
-        require('./modbuild-physics').fieldPhysics(A, copy, target, field, dir, log, { full: d.fieldLevel === 'full' });
+        // Physics is extra: an outfit whose field outfit has nothing to borrow (e.g. Metsa's field
+        // default has no BoneSpring) is still built, without it. fieldPhysics only replaces
+        // copy.prefab once everything it adds has passed its checks.
+        try {
+          require('./modbuild-physics').fieldPhysics(A, copy, target, field, dir, log, { full: d.fieldLevel === 'full' });
+        } catch (e) {
+          log(`${target.variant}: built without hair, cloth and jiggle physics (${e.message})`);
+        }
+      } else if (d.fieldLevel === 'rebind') {
+        // the field hair's bone cloth on the pajama's hair (the pajama prefab has no physics)
+        try {
+          require('./modbuild-physics').fieldPhysics(A, copy, target, field, dir, log, { full: false, hairOnly: true });
+        } catch (e) {
+          log(`${target.variant}: built without hair physics (${e.message})`);
+        }
       }
       validateFieldClone(A, copy, target.variant, log);
       clones.push(copy.prefab, ...copy.parts);
     }
     result = build.stage(A, { reskins: d.reskins, rows: d.rows, outDir: d.out, clonePaths });
+    // Another character's ultimate: its cut-in (a timeline with its own copy of the character)
+    // under the replaced character's cut-in path, which the replaced character's skill plays.
+    if (d.cutinStage) {
+      const redirects = build.cutins(A, { reskins: d.reskins, rows: d.rows });
+      fs.rmSync(d.cutinStage, { recursive: true, force: true });
+      if (redirects.length) {
+        const staging = d.cutinStage + '.writing';
+        fs.rmSync(staging, { recursive: true, force: true });
+        try {
+          require('./modbuild-pack').stageClones(A, redirects.map((r) => ({ original: r.from, alias: r.path, replace: true, b: A.at(r.from) })), staging);
+          fs.renameSync(staging, d.cutinStage);
+        } catch (error) {
+          fs.rmSync(staging, { recursive: true, force: true });
+          throw error;
+        }
+        result.cutinStage = d.cutinStage;
+        result.cutins = redirects.map((r) => r.who);
+      }
+    }
     if (clones.length) {
       const staging = d.fieldStage + '.writing';
       fs.rmSync(staging, { recursive: true, force: true });

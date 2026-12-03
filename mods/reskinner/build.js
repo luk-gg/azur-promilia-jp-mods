@@ -50,13 +50,28 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
   const snapshot = (i, names) => names.map((f) => original.subarray(cell(i, f),
     cell(i, f) + SIZE[t.types[col.get(f)]]).toString('hex')).join();
   const configOf = (i) => col.has('animatorConfig') ? A.text(t.rows[i][col.get('animatorConfig')]) : '';
+  const worldOf = (i) => String(configOf(i) || '').split(',').find((p) => p.startsWith('Config/PlayableConfig/World/'));
+  // whether a unit's field state list has the held block (Skill_Block_01); some alternate outfits
+  // (Chiyo's _p1) only have its start, loop and end, so their block ends at once
+  const holdsBlock = (i) => {
+    const world = worldOf(i);
+    if (!world || !A.paths.has('Assets/ResourcesAssets/' + world)) return true;
+    try { return /Skill_Block_01(?![A-Za-z0-9_])/.test(Buffer.from(A.at('Assets/ResourcesAssets/' + world).main).toString('latin1')); } catch (e) { return true; }
+  };
   const fieldAnimation = (target, donor) => {
-    if (target.kind !== 'dorm-special') return donor;
+    if (!/^dorm/.test(target.kind)) {
+      if (holdsBlock(donor)) return donor;
+      // the character's default outfit (same rig) for the animation setup
+      const base = rows.find((row) => row.kind === 'default' && row.id === target.id && row.variant !== target.variant);
+      const candidates = base ? unitsUsing(base.prefab) : [];
+      const reference = candidates.length ? firstUnit(candidates) : -1;
+      return reference >= 0 && holdsBlock(reference) ? reference : donor;
+    }
     const field = fieldDefault(rows, target);
     const candidates = field ? unitsUsing(field.prefab) : [];
     if (!candidates.length || new Set(candidates.map((i) => snapshot(i, animationFields))).size !== 1) return donor;
     const reference = firstUnit(candidates);
-    const world = String(configOf(reference) || '').split(',').find((p) => p.startsWith('Config/PlayableConfig/World/'));
+    const world = worldOf(reference);
     return world && A.paths.has('Assets/ResourcesAssets/' + world) ? reference : donor;
   };
   for (const r of reskins) {
@@ -105,7 +120,11 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
     }
   }
   // how the outfits are shown in menus: their hero_clothing (and hero) rows take the donor's
-  const shown = require('./presentation').apply(A, T, pairs, data, original, touched);
+  const newString = (text) => {
+    if (!modelStrings.has(text)) modelStrings.set(text, A.stringCount + modelStrings.size);
+    return modelStrings.get(text);
+  };
+  const shown = require('./presentation').apply(A, T, pairs, data, original, touched, { newString });
   if ((!changed || data.equals(original)) && !shown.strings.size) return { stage: null, changed: 0, notes: shown.notes };
 
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -153,4 +172,34 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
   return { stage: outDir, changed, cells: shown.cells, strings: strings.length, notes: shown.notes };
 }
 
-module.exports = { stage, UNIT_FIELDS, fieldDefault };
+// A character's ultimate cut-in: Effect/Battle/Skill/Characters/<id><suffix>/pre_<id><suffix>_skill1_cutin
+const CUTIN = (id) => `Assets/ResourcesAssets/Effect/Battle/Skill/Characters/${id}/pre_${id}_skill1_cutin.prefab`;
+
+/**
+ * The cut-ins another character's outfit brings: [{ path (the replaced character's cut-in),
+ * from (the donor's), who }]. An outfit without a cut-in of its own uses its character's.
+ */
+function cutins(A, { reskins, rows }) {
+  const byVariant = new Map(rows.map((r) => [r.variant, r]));
+  const { idOf } = require('./presentation');
+  const cutinOf = (variant) => {
+    const v = idOf(variant);
+    if (!v) return null;
+    return [v.id + v.suffix, v.id].map(CUTIN).find((p) => A.paths.has(p)) || null;
+  };
+  const out = new Map();
+  for (const r of reskins) {
+    const [kind, rest] = String(r.outfit).split(':');
+    const source = byVariant.get(r.character);
+    const target = byVariant.get(kind === 'e' ? String(rest).split('#')[0] : rest);
+    if (!source || !target || String(source.id) === String(target.id)) continue;
+    const at = cutinOf(source.variant);
+    const from = cutinOf(target.variant);
+    if (!at || !from) continue;
+    if (out.has(at) && out.get(at).from !== from) throw new Error(`Two reskins replace the ultimate of ${source.label}.`);
+    out.set(at, { path: at, from, who: source.label || source.variant });
+  }
+  return [...out.values()];
+}
+
+module.exports = { stage, cutins, UNIT_FIELDS, fieldDefault };

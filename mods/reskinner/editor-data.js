@@ -390,4 +390,4 @@ function ensureHeight(A, parts, file, row) {
   return 'measured';
 }
 
-module.exports = { motions, motionClips, bindings, writeBindings, ensureHeight, sameHeightBuild, MOTION_CLIPS };
+module.exports = { motions, motionClips, sampleClip, bindings, writeBindings, ensureHeight, sameHeightBuild, MOTION_CLIPS };

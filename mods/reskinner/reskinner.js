@@ -116,15 +116,24 @@ async function catalogOf(dir, log) {
 
 // ---------------------------------------------------------------- building
 
+// The level of the pajama field fix without a field-clone.json: rebind, the one verified in game
+// (visible, no deformation); it also puts the field hair's physics on the pajama hair. jiggle has
+// no effect yet, and full deforms the chest (body through the dress) or crashes hero creation;
+// they stay available through field-clone.json for testing.
+const DEFAULT_FIELD_LEVEL = 'rebind';
+// Pajamas (default and special) are hidden for now: their field copies still deform or crash in
+// the game. The list leaves them out and a build skips the reskins that chose one.
+const HIDDEN = /^dorm/;
+
 function readFieldCloneLevel(own, log) {
   try {
     const config = JSON.parse(fs.readFileSync(path.join(own, 'field-clone.json'), 'utf8').replace(/^\uFEFF/, ''));
     if (['copy', 'rebind', 'jiggle', 'full'].includes(config?.level)) return config.level;
   } catch (e) {
-    if (e.code === 'ENOENT') return 'full';
+    if (e.code === 'ENOENT') return DEFAULT_FIELD_LEVEL;
   }
-  log('Reskinner: invalid field-clone.json. Using level full.');
-  return 'full';
+  log(`Reskinner: invalid field-clone.json. Using level ${DEFAULT_FIELD_LEVEL}.`);
+  return DEFAULT_FIELD_LEVEL;
 }
 
 /**
@@ -132,27 +141,31 @@ function readFieldCloneLevel(own, log) {
  * start with the same reskins and game reuses the staged files.
  */
 async function prepare({ settings, dir, log, progress = () => {} }) {
-  const list = reskins(settings).map(({ character, outfit, from, to }) => ({ character, outfit, from, to }));
+  const chosen = reskins(settings).map(({ character, outfit, from, to }) => ({ character, outfit, from, to }));
   const { modDir, gameDir, own } = where(dir);
   // a Reskinner user (a reskin, or the section opened before): get the lists and index ready in
   // worker threads now, so the first preview is quick; anyone else pays nothing
-  if (!priming && (list.length || fs.existsSync(path.join(own, USED)))) prime(dir, log);
-  if (!list.length) return {};
-  const customDirs = customExports(dir, list); // the saved custom outfits the reskins show
+  if (!priming && (chosen.length || fs.existsSync(path.join(own, USED)))) prime(dir, log);
+  if (!chosen.length) return {};
   const catalog = await catalogOf(dir, log);
   const rows = labelled(dir, catalog).appearances;
+  const list = chosen.filter(({ outfit }) => !HIDDEN.test(rows.find((row) => row.variant === outfit.slice(2).split('#')[0])?.kind || ''));
+  if (list.length < chosen.length) log(`Reskinner: skipped ${chosen.length - list.length} reskin${chosen.length - list.length > 1 ? 's' : ''} to pajamas (hidden for now).`);
+  if (!list.length) return {};
+  const customDirs = customExports(dir, list); // the saved custom outfits the reskins show
   const fieldOutfits = new Map();
   const exportsByVariant = new Map(customDirs.map(d => [path.basename(path.dirname(path.dirname(d))), d]));
   for (const { character, outfit } of list) {
     const variant = outfit.slice(2).split('#')[0];
     const target = rows.find(row => row.variant === variant);
-    if (variant !== character && target?.kind === 'dorm-special') fieldOutfits.set(variant, exportsByVariant.get(variant));
+    if (variant !== character && /^dorm/.test(target?.kind || '')) fieldOutfits.set(variant, exportsByVariant.get(variant));
   }
   const regular = customDirs.filter(d => !fieldOutfits.has(path.basename(path.dirname(path.dirname(d)))));
   const fieldLevel = fieldOutfits.size ? readFieldCloneLevel(own, log) : null;
   if (fieldLevel) log(`Reskinner: pajama field copies at level ${fieldLevel}`);
   const out = path.join(own, 'stage');
   const fieldStage = path.join(own, 'stage-field');
+  const cutinStage = path.join(own, 'stage-cutin'); // other characters' ultimate cut-ins
   const lastFile = path.join(own, 'last-stage.json');
   const game = gameKey(modDir, gameDir);
   const fieldKey = [...fieldOutfits].map(([variant, dir]) => [variant, dir && folderDigest(dir)]);
@@ -166,16 +179,18 @@ async function prepare({ settings, dir, log, progress = () => {} }) {
   try {
     const last = JSON.parse(fs.readFileSync(lastFile, 'utf8'));
     if (last.key === key && (!last.plan || planOf(out) === last.plan) &&
-        (!fieldOutfits.size || (last.fieldPlan && planOf(fieldStage) === last.fieldPlan && stageComplete(fieldStage)))) {
-      stage = { dir: last.plan ? out : null, field: fieldOutfits.size ? fieldStage : null };
+        (!fieldOutfits.size || (last.fieldPlan && planOf(fieldStage) === last.fieldPlan && stageComplete(fieldStage))) &&
+        (!last.cutinPlan || (planOf(cutinStage) === last.cutinPlan && stageComplete(cutinStage)))) {
+      stage = { dir: last.plan ? out : null, field: fieldOutfits.size ? fieldStage : null, cutin: last.cutinPlan ? cutinStage : null };
     }
   } catch {}
   if (!stage) {
     progress('preparing the reskins', 0);
     const started = Date.now();
-    const r = await work(dir, 'stage', { reskins: list, rows, out, fieldStage, fieldLevel, fieldOutfits: [...fieldOutfits] }, log);
-    stage = { dir: r.stage ? out : null, field: r.fieldStage };
-    fs.writeFileSync(lastFile, JSON.stringify({ key, plan: stage.dir && planOf(out), fieldPlan: stage.field && planOf(fieldStage) }));
+    const r = await work(dir, 'stage', { reskins: list, rows, out, fieldStage, cutinStage, fieldLevel, fieldOutfits: [...fieldOutfits] }, log);
+    stage = { dir: r.stage ? out : null, field: r.fieldStage, cutin: r.cutinStage || null };
+    fs.writeFileSync(lastFile, JSON.stringify({ key, plan: stage.dir && planOf(out), fieldPlan: stage.field && planOf(fieldStage), cutinPlan: stage.cutin && planOf(cutinStage) }));
+    if (stage.cutin) log(`Reskinner: ultimate cut-ins of the new characters for ${r.cutins.join(', ')}.`);
     if (stage.field) log(`Reskinner: built ${[...fieldOutfits.keys()].join(' + ')} into the game files in ${((Date.now() - started) / 1000).toFixed(1)} s.`);
     log(`Reskinner: ${list.length} reskin${list.length > 1 ? 's' : ''} staged (${r.changed} unit table cells; menus, icons and weapon: ${r.cells || 0} outfit cells, ${r.strings || 0} paths).`);
     for (const note of r.notes || []) log(`Reskinner: ${note}`);
@@ -223,10 +238,10 @@ async function prepare({ settings, dir, log, progress = () => {} }) {
       custom = custom.filter((d) => !sharing.includes(d));
     }
   }
-  return result(stage.dir, [field, ...custom].filter(Boolean));
+  return result(stage.dir, [field, stage.cutin, ...custom].filter(Boolean));
 }
 
-const STAGE_VERSION = 10; // 10: pajama field fixes in place (option B)
+const STAGE_VERSION = 18; // 18: the new character's ultimate cut-in; its weapon without the pieces only its skills move
 const MODBUILD_VERSION = 4; // bump when modbuild.js changes what it builds
 
 const planOf = (d) => {
@@ -1062,7 +1077,7 @@ async function openEditor(dir, log, blender, custom, meta, row) {
     '--character-id', String(meta.modelId), '--skin', String(meta.skin || ''), '--motions', paths.motions,
     '--base-revision', sha(fs.readFileSync(custom.blend)).slice(0, 16), '--store', 'reskinner', '--ready', ready,
   ];
-  if (row?.hasClothPhysics === false && !(row.kind === 'dorm-special' &&
+  if (row?.hasClothPhysics === false && !(/^dorm/.test(row.kind) &&
       require('./build').fieldDefault((await catalogOf(dir, log)).appearances, row))) args.push('--no-game-cloth-physics');
   // the window holds the custom version (customs\<outfit>\<n>.lock, its process) until it ends
   sessions.set(custom.glb, 'starting');
@@ -1169,7 +1184,7 @@ const calls = {
     const custom = customs(dir);
     return {
       language, // the game text language of the names
-      appearances: appearances.map(({ variant, id, name, label, sub, kind, skin, targets }) => ({ variant, id, name, label, sub, kind, skin, targets, customs: custom[variant] || [] })),
+      appearances: appearances.filter(({ kind }) => !HIDDEN.test(kind || '')).map(({ variant, id, name, label, sub, kind, skin, targets }) => ({ variant, id, name, label, sub, kind, skin, targets, customs: custom[variant] || [] })),
     };
   },
 

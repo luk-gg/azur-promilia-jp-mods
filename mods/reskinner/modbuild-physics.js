@@ -16,6 +16,8 @@ const FIELDS = {
   movementSpeedLimit: [0, 20, 'inertiaConstraint', 'movementSpeedLimit', 'value'],
   localMovementSpeedLimit: [0, 20, 'inertiaConstraint', 'localMovementSpeedLimit', 'value'],
 };
+// MagicaCloth selection points are in Unity's left-handed space: x is mirrored from the rig worlds
+const unity = (p) => [-p[0], p[1], p[2]];
 const scaleVec = (p, scale) => asVec(vec(p).map((v) => v * scale));
 const nullRotation = () => ({ x: 0, y: 0, z: 0, w: 1 });
 const unitScale = () => asVec([1, 1, 1]);
@@ -481,7 +483,9 @@ function bindSpringRenderers(A, b, r, worn, clothEntry, newId, save, added) {
   return carriers.size;
 }
 
-function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
+// hairOnly: only the field hair's bone-cloth groups (and the colliders they use), for the pajama's
+// hair bones of the same names; no cloth, skirt or jiggle physics.
+function fieldPhysics(A, copy, target, field, dir, log, { full = true, hairOnly = false } = {}) {
  const name = target.variant;
  const source = A.at(field.prefab), b = copy.prefab.b;
  const ab = (r,p) => A.resolve(r.b,p,{ readOnly: true });
@@ -496,7 +500,7 @@ function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
  };
  const r = rig(b), f = rig(source), w1 = worlds(r), w0 = worlds(f);
  const mod = dir ? JSON.parse(fs.readFileSync(path.join(dir, 'mod.json'), 'utf8')) : { edits: [] };
- const changed=new Map(), add=[], local=[], used=new Set(b.objects.map(x=>x.pathId));
+ const changed=new Map(), add=[], local=[], used=new Set(b.objects.map(x=>x.pathId)), before=new Set(used);
  const newId=()=>{let x=-100n;while(used.has(String(x)))x--;used.add(String(x));return String(x);};
  const save=(o,v)=>changed.set(o.pathId,A.sf.write(o.root,v));
  const donorPhysics=f.t.data.magicaCloth2, targetPhysics=r.t.data.magicaCloth2;
@@ -512,7 +516,11 @@ function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
    assert.equal(i+1,v.m_Script.m_FileID,'script file number differs');
  };
  const colliders=new Map(), colliderSources=new Map(), colliderAliases = new Map();
- for(const ent of full ? donorPhysics.colliderMap.m_entries : []){
+ const hairRef = full || hairOnly ? ref(field, 'hair') : null;
+ const hairGroups = hairRef ? read(hairRef).magicaCloth2ComponentDatas.map(p => ab(hairRef, p)).filter(Boolean) : [];
+ const hairColliders = new Set(hairGroups.flatMap(o => read(o).colliderHashList));
+ const wantedColliders = full ? donorPhysics.colliderMap.m_entries : hairOnly ? donorPhysics.colliderMap.m_entries.filter(e => hairColliders.has(e.nameHash)) : [];
+ for(const ent of wantedColliders){
    const o=ab({b:source},ent.component), v=read(o);
    const go=ab(o,v.m_GameObject), g=read(go), t=ab(go,g.m_Component[0].component), value=read(t);
    const parent=[...f.byHash].find(([,x])=>x.obj.pathId===value.m_Father.m_PathID)?.[0];
@@ -558,26 +566,64 @@ function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
    return id;
  };
  // Borrow a bone-cloth group only if it can resolve on the cloned hair rig.
- const hair=full ? ref(field,'hair') : null, hi=[];
- for(const [i,p] of (hair ? read(hair).magicaCloth2ComponentDatas : []).entries()){
-   const rr=ab(hair,p), c=read(rr), used=new Set(c.useTranHashList), roots=new Set(c.rootTranHashList);
-   if(c.clothType!==1||c.useTranHashList.some(h=>!r.byHash.has(h)))continue;
+ const hair=hairRef, hi=[];
+ let extended=0;
+ for(const [i,rr] of hairGroups.entries()){
+   const c=read(rr);
+   if(c.clothType!==1||!c.selectionData.positions.length)continue;
+   // MagicaCloth gives each joint the attribute (fixed or moving) of its nearest selection point;
+   // the points are in Unity's space and can sit centimetres off the prefab's pose
+   const points=c.selectionData.positions.map(p=>unity(vec(p)));
+   const attributeOf=new Map(c.useTranHashList.map(h=>{
+     const at=xyz(w0.get(h));let best=0,bd=Infinity;
+     points.forEach((p,k)=>{const d=norm(sub(at,p));if(d<bd){bd=d;best=k;}});
+     return [h,c.selectionData.attributes[best]];
+   }));
+   if(hairOnly){
+     // joints the pajama's hair lacks leave the group, with the joints below them
+     const missing=new Set(c.useTranHashList.filter(h=>!r.byHash.has(h)));
+     for(let grew=missing.size>0;grew;){
+       grew=false;
+       for(const h of c.useTranHashList)if(!missing.has(h)&&missing.has(f.byHash.get(h)?.entry.parentHash)){missing.add(h);grew=true;}
+     }
+     c.useTranHashList=c.useTranHashList.filter(h=>!missing.has(h));
+     c.rootTranHashList=c.rootTranHashList.filter(h=>!missing.has(h));
+   }
+   const used=new Set(c.useTranHashList), roots=new Set(c.rootTranHashList);
+   if(!used.size||!roots.size||c.useTranHashList.some(h=>!r.byHash.has(h)))continue;
    const parentOf=(rig,h)=>rig.byHash.get(h).entry.parentHash;
    if(c.useTranHashList.some(h=>parentOf(f,h)!==parentOf(r,h)&&(!roots.has(h)||used.has(parentOf(r,h)))))continue;
-   if(c.colliderHashList.some(h=>!colliders.has(h)))continue;
-   if (c.selectionData.positions.length !== used.size) continue;
-   const remap=c.selectionData.positions.map(p=>{
-     const near=[...used].map(h=>[h,norm(sub(xyz(w0.get(h)),vec(p)))]).sort((a,b)=>a[1]-b[1]);
-     return near[0][1] < 0.002 ? near[0][0] : undefined;
-   });
-   if (remap.includes(undefined) || new Set(remap).size !== used.size) continue;
-   c.selectionData.positions=c.selectionData.positions.map((p,i)=>asVec(transform(mul(w1.get(remap[i]),inverse(w0.get(remap[i]))),vec(p))));
+   if(hairOnly)c.colliderHashList=c.colliderHashList.filter(h=>colliders.has(h));
+   else if(c.colliderHashList.some(h=>!colliders.has(h)))continue;
+   // the pajama's hair can run longer than the field's: its extra joints below a simulated joint
+   // move with the chain, with that joint's attribute
+   for(let grew=hairOnly;grew;){
+     grew=false;
+     for(const [h,e] of r.byHash){
+       if(used.has(h)||!used.has(e.entry.parentHash)||!/Hair/.test(e.go.m_Name)||f.byHash.has(h))continue;
+       used.add(h);c.useTranHashList.push(h);attributeOf.set(h,attributeOf.get(e.entry.parentHash));
+       extended++;grew=true;
+     }
+   }
+   c.selectionData.positions=c.useTranHashList.map(h=>asVec(unity(xyz(w1.get(h)))));
+   // a root is the chain's fixed anchor
+   c.selectionData.attributes=c.useTranHashList.map(h=>roots.has(h)?{...attributeOf.get(h),Value:1}:{...attributeOf.get(h)});
    const live=c.useTranHashList.map(h=>r.byHash.get(h).local);
    c.useTranPosList=live.map(x=>x.m_LocalPosition);c.useTranQuaList=live.map(x=>x.m_LocalRotation);c.useTranScaleList=live.map(x=>x.m_LocalScale);
    hi.push(component(rr,c,'hair'+i));
 
  }
  if (hi.length) holderOf(hair,'hair',hi);
+ if (hairOnly) {
+   if (!hi.length) throw new Error(field.variant + "'s hair groups do not fit the pajama's hair bones");
+   save(r.entity,r.t);
+   const main=A.sf.withForeignObjects(A.sf.withStudioObjects(b.main, changed, local),new Map(),add), clone=preloadAdded(A, rebuilt(b,main), copy.prefab.original, before);
+   assert.equal(rig(clone).t.data.magicaCloth2.clothPartMap.m_entries.length, 1);
+   copy.prefab.b = clone;
+   validateFieldPhysics(A, clone, add);
+   log(name + ': ' + hi.length + ' of ' + hairGroups.length + ' field hair groups on the hair (' + extended + ' extra joints), ' + colliders.size + ' colliders');
+   return;
+ }
 
  const cloth = ref(field, 'cloth');
  if (!cloth) throw new Error(field.variant + ' has no field cloth physics template.');
@@ -615,7 +661,7 @@ function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
    c.useTranPosList=c.useTranHashList.map(h=>r.byHash.get(h).local.m_LocalPosition);
    c.useTranQuaList=c.useTranHashList.map(h=>r.byHash.get(h).local.m_LocalRotation);
    c.useTranScaleList=c.useTranHashList.map(h=>r.byHash.get(h).local.m_LocalScale);
-   c.selectionData.positions=c.useTranHashList.map(h=>asVec(xyz(w1.get(h))));
+   c.selectionData.positions=c.useTranHashList.map(h=>asVec(unity(xyz(w1.get(h)))));
    c.selectionData.attributes=[...root.map(()=>({Value:1})),...dynamic.map(()=>({Value:2}))];
    c.colliderHashList=label==='accessory'?[]:donorPhysics.colliderMap.m_entries.filter(e=>colliders.has(e.nameHash)&&/Hips|UpLeg/.test(read(ab({b:source},read(ab({b:source},e.component)).m_GameObject)).m_Name)).map(e=>e.nameHash);
    ci.push(component(fallback,c,label));
@@ -625,7 +671,7 @@ function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
  holderOf(cloth,'cloth',ci);
  save(r.entity,r.t);
  const withBones = A.sf.withStudioObjects(b.main, changed, local);
- const main=A.sf.withForeignObjects(withBones,new Map(),add), clone=rebuilt(b,main), test=rig(clone).t.data.magicaCloth2;
+ const main=A.sf.withForeignObjects(withBones,new Map(),add), clone=preloadAdded(A, rebuilt(b,main), copy.prefab.original, before), test=rig(clone).t.data.magicaCloth2;
  const builtColl=new Set(test.colliderMap.m_entries.map(x=>x.nameHash));
  for(const ent of test.colliderMap.m_entries){
    const o=objAt(clone,ent.component.m_PathID), c=val(clone,o), go=val(clone,objAt(clone,c.m_GameObject.m_PathID));
@@ -645,6 +691,33 @@ function fieldPhysics(A, copy, target, field, dir, log, { full = true } = {}) {
  validateFieldPhysics(A, clone, add);
  log(name + ': ' + carrierCount + ' spring transforms, ' + hi.length + ' hair groups, ' + ci.length + ' cloth/spring groups and ' + colliders.size + ' colliders');
 
+}
+
+// The prefab's AssetBundle entry preloads what the prefab needs, scripts included (a stock pajama
+// prefab has no MagicaCloth, so none of those scripts): the new objects and their scripts join its
+// span, or the game finds "the referenced script ... is missing" and crashes creating the hero.
+function preloadAdded(A, clone, asset, before) {
+  const header = clone.objects.find((o) => o.cls === 142);
+  const bundle = val(clone, header);
+  const entry = bundle.m_Container.find((r) => r.first.toLowerCase() === asset.toLowerCase());
+  if (!entry) throw new Error('Missing AssetBundle container entry for ' + asset);
+  const { preloadIndex: start, preloadSize: size } = entry.second;
+  const key = (p) => p.m_FileID + ':' + p.m_PathID;
+  const span = bundle.m_PreloadTable.slice(start, start + size), seen = new Set(span.map(key));
+  const add = (p) => { if (p.m_PathID !== '0' && !seen.has(key(p))) { seen.add(key(p)); span.push(p); } };
+  for (const o of clone.objects) {
+    if (before.has(o.pathId)) continue;
+    add({ m_FileID: 0, m_PathID: o.pathId });
+    if (o.cls === 114) { const script = val(clone, o).m_Script; add({ m_FileID: script.m_FileID, m_PathID: script.m_PathID }); }
+  }
+  const grown = span.length - size;
+  if (!grown) return clone;
+  bundle.m_PreloadTable.splice(start, size, ...span); // (stock spans are not sorted: the new ones go last)
+  for (const info of [...bundle.m_Container.map((r) => r.second), bundle.m_MainAsset]) {
+    if (info.preloadIndex === start && info.preloadSize === size) info.preloadSize = span.length;
+    else if (info.preloadIndex >= start + size) info.preloadIndex += grown;
+  }
+  return rebuilt(clone, A.sf.withObjects(clone.main, new Map([[header.pathId, A.sf.write(header.root, bundle)]])));
 }
 
 function validateFieldPhysics(A, clone, added) {

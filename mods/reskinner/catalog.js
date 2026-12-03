@@ -247,7 +247,7 @@ function build(A, { log = () => {} }) {
 
   const rows = [];
   const seen = new Set();
-  let skipped = 0;
+  const unavailable = []; // outfits the game lists but that cannot be used, and why
   for (const p of merged.values()) {
     try {
       if (p.kind === 'special' && p.prefab === base.get(p.id)) continue;
@@ -257,9 +257,10 @@ function build(A, { log = () => {} }) {
       seen.add(identity);
       rows.push({ ...p, ...a, variant: stem(p.prefab), units: unitsOf.get(p.prefab) || [] });
     } catch (e) {
-      skipped++;
+      unavailable.push({ variant: stem(p.prefab), id: p.id, name: p.name, outfit: p.outfit, kind: p.kind, reason: e.message });
     }
   }
+  const skipped = unavailable.length;
   // a character without a default row: its root prefab (pre_1_xx_<id>)
   for (const cid of names.keys()) {
     if (rows.some((r) => r.id === cid && r.kind === 'default')) continue;
@@ -269,8 +270,10 @@ function build(A, { log = () => {} }) {
   // what can replace what (both need a unit row: the swap is made in the unit table)
   for (const s of rows) s.targets = s.units.length ? rows.filter((t) => t.units.length && compatible(s, t)).map((t) => t.variant) : [];
   log(`Reskinner catalog: ${names.size} characters, ${rows.length} complete appearances (${skipped} incomplete prefabs left out).`);
+  for (const u of unavailable) log(`  left out: ${u.name} ${u.outfit || u.kind} (${u.variant}): ${u.reason}`);
   return {
     schema: SCHEMA,
+    unavailable,
     appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, targets: r.targets })),
   };
 }

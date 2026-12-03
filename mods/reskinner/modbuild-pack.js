@@ -181,7 +181,7 @@ function cloneSerializedFile(sf, clone, originalMain, streams) {
   // Stock containers spell the full path with its original casing. VString's
   // lowercased lookup key is separate from the path passed to Unity.
   entry.first = clone.alias;
-  bundle.m_Name = bundle.m_AssetBundleName = bundleName(clone.alias);
+  bundle.m_Name = bundle.m_AssetBundleName = clone.bundle || bundleName(clone.alias);
 
   const oldIds = new Set(sf.objects(originalMain).map(o => o.pathId));
   const added = objects.filter(o => !oldIds.has(o.pathId));
@@ -220,6 +220,9 @@ function cloneSerializedFile(sf, clone, originalMain, streams) {
 
 // Stock prefabs equip cloth, hair and head by partName. fieldPose changes those names
 // to the cloned part addresses. The serialized external CABs are shared dependencies.
+// A clone with `replace` takes over an asset path the game already has (another character's
+// ultimate cut-in under the replaced one's path): the path's asset record points at the clone,
+// which keeps the copied asset's dependencies, and the stock bundle is no longer loaded for it.
 function stageClones(A, clones, outDir) {
   const { outDir: folder, plan, put } = stageOutput(A, outDir);
   const { m, manifest } = A;
@@ -227,8 +230,9 @@ function stageClones(A, clones, outDir) {
   const { nativeHash } = A.core('formats/string-pool');
   const suffixes = { assets: [], bundles: [], keys: [], packs: [] };
   plan.stringAppends = [];
-  const wanted = new Set(clones.map(c => c.original));
-  const names = new Set(clones.map(c => bundleName(c.alias)));
+  const wanted = new Set(clones.flatMap(c => (c.replace ? [c.original, c.alias] : [c.original])));
+  for (const c of clones) if (c.replace) c.bundle = bundleName(c.alias) + '_luk';
+  const names = new Set(clones.map(c => c.bundle || bundleName(c.alias)));
   if (names.size !== clones.length || [...A.paths.keys()].some(asset => names.has(bundleName(asset)))) {
     throw new Error('A field clone would reuse an existing bundle name.');
   }
@@ -249,6 +253,7 @@ function stageClones(A, clones, outDir) {
     return false;
   };
   const cabs = new Set();
+  const updated = Buffer.from(m.buf); // replaced asset records, edited in place
   for (const [i, clone] of clones.entries()) {
     const record = originals.get(clone.original);
     if (!record) throw new Error('No manifest entry for ' + clone.original);
@@ -289,11 +294,19 @@ function stageClones(A, clones, outDir) {
     const asset = Buffer.from(record);
     const bundle = Buffer.from(manifest.record(m, 'bundles', sourceId));
     const packRecord = Buffer.from(manifest.record(m, 'packs', source.pack));
-    const id = A.stringCount + i;
+    const id = A.stringCount + plan.stringAppends.length;
     const bundleId = m.bundles.count + i;
     asset.writeUInt32LE(bundleId, 0);
-    asset.writeUInt32LE(id, 4);
-    asset.writeUInt32LE(m.assets.count + i, 20);
+    if (clone.replace) {
+      const own = originals.get(clone.alias);
+      if (!own) throw new Error('No manifest entry for ' + clone.alias);
+      asset.writeUInt32LE(own.readUInt32LE(4), 4);
+      asset.writeUInt32LE(own.readUInt32LE(20), 20);
+      asset.copy(updated, own.byteOffset - m.buf.byteOffset);
+    } else {
+      asset.writeUInt32LE(id, 4);
+      asset.writeUInt32LE(m.assets.count + suffixes.assets.length, 20);
+    }
     const crc = crc32(blob);
     bundle.writeBigInt64LE(BigInt(blob.length), 0);
     bundle.writeUInt32LE(crc, 8);
@@ -304,14 +317,14 @@ function stageClones(A, clones, outDir) {
     [...key.file, ...key.id].forEach((value, n) => packRecord.writeBigUInt64LE(value, n * 8));
     packRecord.writeBigInt64LE(BigInt(blob.length), 32);
     packRecord.writeUInt32LE(crc, 44);
-    suffixes.assets.push(asset);
+    if (!clone.replace) suffixes.assets.push(asset);
     suffixes.bundles.push(bundle);
     // The manifest key is two base-38 halves, like the original bundle keys.
     const bundleKey = addedName('bundle:' + clone.alias, takenKeys, stockKeyExists);
     suffixes.keys.push(fileKey(bundleKey.name));
     suffixes.packs.push(packRecord);
     // YooAsset looks up the lowercased full path in VString before resolving its manifest ID.
-    plan.stringAppends.push({ id, text: clone.alias, hash: String(nativeHash(clone.alias.toLowerCase())) });
+    if (!clone.replace) plan.stringAppends.push({ id, text: clone.alias, hash: String(nativeHash(clone.alias.toLowerCase())) });
     put(A.files.cachePath(A.gameDir, 'default_package', key.name), null, blob);
   }
   // The part loader's LOD query composes "Character/Part/ast_<part>_<lod>.asset" and looks
@@ -327,7 +340,7 @@ function stageClones(A, clones, outDir) {
     }
   }
   if (plan.stringAppends.some((s, i) => s.id !== A.stringCount + i)) throw new Error('Field clone strings are out of order.');
-  put(A.manifestFile, m.buf, manifest.append(m, suffixes));
+  put(A.manifestFile, m.buf, manifest.append({ ...m, buf: updated }, suffixes));
   fs.writeFileSync(path.join(folder, 'plan.json'), JSON.stringify(plan, null, 2), { flag: 'wx' });
 }
 

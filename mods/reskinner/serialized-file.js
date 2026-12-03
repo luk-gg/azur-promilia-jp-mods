@@ -246,7 +246,8 @@ function withStudioObjects(buf, changed, added = []) {
     data: changed.get(o.pathId) ?? buf.subarray(o.at, o.at + o.size),
   }));
   for (const o of added) {
-    if (used.has(o.pathId) || !types.has(o.templatePathId)) throw new Error('Invalid appended SerializedFile object.');
+    if (used.has(o.pathId)) throw new Error(`Invalid appended SerializedFile object: path ID ${o.pathId} is already in use.`);
+    if (!types.has(o.templatePathId)) throw new Error(`Invalid appended SerializedFile object: its template ${o.templatePathId} is not in this file.`);
     used.add(o.pathId);
     rows.push({ pathId: BigInt(o.pathId), type: types.get(o.templatePathId), data: o.data });
   }
