@@ -352,7 +352,7 @@ ON,ON
 "【実装対象外／【P3】弗利斯_中支线_离家的人们 拆分迭代.xlsx】
 ","【Not for implementation / 【P3】Fris_Sub-quest_People Who Left Home Split Iteration.xlsx】
 "
-恒序観測,Standard Pulls
+恒序観測,Standard Anima Pulls
 ポポイ,Popoi
 ディレッタ,Diletta
 パモーラ,Pamora
@@ -2631,7 +2631,7 @@ TINY HERO,TINY HERO
 燐光の霊精,Phosphorescent Spirit Essence
 農園本部,Farm HQ
 実績,Achievements
-天道の余塵,Heavenly Dust
+天道の余塵,Ashes of Evanescence
 農園-元素祭壇,Farm - Elemental Altar
 フィールド探索で入手,Explore the World
 農園-元素石炉,Farm - Elemental Stone Furnace
@@ -6028,7 +6028,7 @@ I've got a feeling something strange is bound to happen if we stick together."
 ツルハシ,Pickaxe
 春還る花亭,Springbloom Pavilion
 花逢ひの縁契りて,Bonds in Bloom
-星降る旅行記,Starfall Travelogue
+星降る旅行記,Star Journal
 旅立ちのトランク・軽装,Departure Trunk: Travel Light
 凝結した原初の雫,Condensed Primordial Droplet
 "原初の潮を60回復する。
@@ -7359,8 +7359,8 @@ They're a bargain, so come back anytime."
 サポート仲間の<color={highlight}>好感度レベルが1以上</color>の時、確率でその仲間の<color={highlight}>修行サポート</color>が発生するの！,Companions at <color={highlight}>Bond Level 1 or higher</color> have a chance to provide <color={highlight}>Training Support</color>!
 修行サポートは、その回の<color={highlight}>修行効果</color>を<color={highlight}>大幅に上昇</color>させてくれるよ！,Training Support can boost <color={highlight}>this session's training results</color> <color={highlight}>by a lot</color>!
 仲間のサポートで、小玉さんがどんな修行成果を得られるか見てみよう！,Let's see what Xiaoyu can achieve with help from her friends!
-星臨者！『天道の余塵』が解放されたのだ！さっそく見てみよう！,"Starborn! ""Heavenly Dust"" is unlocked! Let's take a look!"
-『天道の余塵』では、再現されたかつての強敵を迎え撃つことになるのだ。,"In ""Heavenly Dust,"" you'll face recreations of powerful foes from the past."
+星臨者！『天道の余塵』が解放されたのだ！さっそく見てみよう！,"Starborn! ""Ashes of Evanescence"" is unlocked! Let's take a look!"
+『天道の余塵』では、再現されたかつての強敵を迎え撃つことになるのだ。,"In ""Ashes of Evanescence,"" you'll face recreations of powerful foes from the past."
 ステージをクリアすると報酬を獲得できて、より難易度の高いステージが解放される。,Clear stages to earn rewards and unlock tougher stages.
 まずは『創流の円環』をクリアしよう！,"Let's clear the ""Ring of Origins"" first!"
 『創流の円環』をクリアすると、より難易度の高い『悠久の円環』が解放されるぞ。,"Clear the ""Ring of Origins"" to unlock the more difficult ""Ring of Eternity."""
@@ -7369,7 +7369,7 @@ They're a bargain, so come back anytime."
 周期ごとに、ステージの環境も変化するぞ。,"The stage conditions change with each rotation, too."
 挑戦する準備はできたか？,Ready to take on the challenge?
 それじゃ！『創流の円環』で、最初の挑戦をはじめよう！,"All right! Let's start with the ""Ring of Origins""!"
-『御霊の戦歌』には、段階的に難易度が上がるステージがあるのだ。,"The stages in ""Elder Spirit Ode"" get harder as you go."
+『御霊の戦歌』には、段階的に難易度が上がるステージがあるのだ。,"The stages in ""Elder Spirit Battle Hymn"" get harder as you go."
 ステージに挑戦すると<color={highlight}>流光の欠片</color>と<color={highlight}>育成素材</color>を獲得できる。難易度が高くなるほど報酬も豪華になるぞ。,Challenge stages to earn <color={highlight}>Gleam Shards</color> and <color={highlight}>upgrade materials</color>. Higher difficulties grant better rewards.
 流光の欠片を消費して、<color={highlight}>星灯り交換所</color>で<color={highlight}>報酬と交換</color>できるのだ。,Visit the <color={highlight}>Starlight Shop</color> to <color={highlight}>trade Gleam Shards for rewards</color>.
 毎日、<color={highlight}>最初の6回までステージ報酬を受け取る</color>と、<color={highlight}>追加の</color>流光の欠片を獲得できる。,Earn <color={highlight}>bonus Gleam Shards</color> the <color={highlight}>first six times you claim stage rewards</color> each day.
@@ -10818,8 +10818,8 @@ This way is right."
 バックアクセサリー,Back Accessory
 ポータブル生産,Portable Crafting
 小さな侠客育成,Wanderer in Training
-星旅の記録・旅立ち,Star Journey Log
-芽吹きの旅路,Journey in Bloom
+星旅の記録・旅立ち,Lodestar's Guidance
+芽吹きの旅路,Wind of Awakening
 原初の星灯り,First Starlight
 桃花の契り,Peach Blossom Pact
 花霞を胸に,Blossoms in My Heart
@@ -11498,13 +11498,13 @@ Reason: {0}"
 宵越しの金麦,Overnight Golden Wheat
 潤いトマトのオムレツ,Juicy Tomato Omelet
 始源の観測,Origin Pulls
-恒常観測,Standard Pulls
+恒常観測,Standard Character Pulls
 <color=#FFAE3B>{0}</color>回の観測で必ず獲得,Guaranteed within <color=#FFAE3B>{0}</color> pulls
 <color=#EF903D>{0}</color>回の観測で★5キャラクターを必ず獲得,Guaranteed within <color=#EF903D>{0}</color> pulls: a ★5 character
-星海の贈りもの,Gifts from the Stars
+星海の贈りもの,Gifts of Stars
 01.03-12.25,01.03-12.25
 01.01-12.05,01.01-12.05
-キボ偵察隊,Kibo Scouts
+キボ偵察隊,Kibo Investigator
 11.26-12.17,11.26-12.17
 メインストーリークエスト「宝を守る少女と泥棒ネズミ」をクリア,"Complete the main story quest ""The Treasure Keeper and the Thieving Mouse"""
 01.03-10.07,01.03-10.07
@@ -12283,7 +12283,7 @@ If you're too close, you'll be hit by Magatsumaru's <color={highlight}>counterat
 <color={highlight}>MAX</color>を押してください,Tap <color={highlight}>MAX</color>.
 <color={highlight}>すべて購入</color>を押してください,Tap <color={highlight}>Buy All</color>.
 ヘルプには、ゲームプレイ中に確認したチュートリアルが記録されていくのだ。,Help keeps a record of the tutorials you've seen while playing.
-<color={highlight}>天道の余塵</color>ボタンを押してください,Tap <color={highlight}>Heavenly Dust</color>.
+<color={highlight}>天道の余塵</color>ボタンを押してください,Tap <color={highlight}>Ashes of Evanescence</color>.
 <color={highlight}>ウィークリー</color>を押してください,Tap <color={highlight}>Weekly</color>.
 <color={highlight}>アニマ欄</color>を押して開く,Tap the <color={highlight}>Anima slot</color> to open it.
 この<color={highlight}>アニマ</color>を選択,Select this <color={highlight}>Anima</color>.
@@ -19344,7 +19344,7 @@ systemId:{0} は解放済みです。解放条件を表示する必要はあり�
 原点の星溯,First Star Headwaters
 沈黙,Silence
 活発,Lively
-天道の余塵・天道の塔の遺跡,Heavenly Dust: Tower of the Heavenly Dust
+天道の余塵・天道の塔の遺跡,Ashes of Evanescence: Tower of the Heavenly Path Ruins
 未知のチャレンジ。たどり着いてクリアすれば、豪華な報酬がもらえる。,An unknown challenge. Find it and clear it to earn generous rewards.
 吉兆の星の明滅地点,Shining Variant Sighting
 {1},{1}
@@ -20730,9 +20730,9 @@ next？,"""Next?"""
 激闘の果て,After a Hard-Fought Battle
 戦闘可能なキャラクターが1名のみ、かつそのキャラクターのHPが10%未満の状態で、いずれかの特異体のキボを倒す,Defeat an Alpha Kibo with only 1 character left standing at under 10% HP
 クリア！,Cleared!
-天道の余塵・潮汐の円環VIIをクリアする,Clear Heavenly Dust: Tidal Ring VII
+天道の余塵・潮汐の円環VIIをクリアする,Clear Ashes of Evanescence: Tidal Ring VII
 ただのクリアじゃない！,More Than a Clear!
-天道の余塵・潮汐の円環VIIで★3を獲得する,Earn ★3 in Heavenly Dust: Tidal Ring VII
+天道の余塵・潮汐の円環VIIで★3を獲得する,Earn ★3 in Ashes of Evanescence: Tidal Ring VII
 極限の勝利,Victory at the Limit
 キャラクターが1名も戦闘不能にならずに、難易度IVの任意の危機討伐を10回クリアする,Clear any Difficulty IV Crisis Hunt 10 times without losing a character
 ひとりで十分,One Is Enough
@@ -20952,11 +20952,11 @@ next？,"""Next?"""
 メインストーリークエスト「森と霧のガーデン」をクリアする,"Complete the main story quest ""The Garden of Forest and Mist"""
 メインストーリークエスト「あなたに星の輝きを」をクリアする,"Complete the main story quest ""Starlight for You"""
 メインストーリークエスト「亡霊はここに沈む」をクリアする,"Complete the main story quest ""Where Ghosts Lie Beneath"""
-天道の余塵「悠久の円環VII」をクリアする,"Clear Heavenly Dust: ""Ring of Eternity VII"""
+天道の余塵「悠久の円環VII」をクリアする,"Clear Ashes of Evanescence: ""Ring of Eternity VII"""
 観測を40回行う,Pull 40 Times
 "「流光の欠片」を20,000個消費する","Spend 20,000 Gleam Shards"
 イベント「花逢ひの縁契りて」ですべてのエンディングを達成する,"Achieve every ending in the ""Bonds in Bloom"" event"
-イベント「キボ偵察隊」で、偵察クエストを25回クリアする,"Complete 25 scouting quests in the ""Kibo Scouts"" event"
+イベント「キボ偵察隊」で、偵察クエストを25回クリアする,"Complete 25 scouting quests in the ""Kibo Investigator"" event"
 アサルト,Assault
 ディフェンス,Defense
 ガード,Guard
@@ -21967,11 +21967,11 @@ Pengpeng looks so adorable that no customer has ever complained about these pran
 武侠活劇,Martial Arts Action Drama
 なんの気なしに街へ行き、芝居小屋に入って、すばらしいが意味のわからない武侠芝居を観たあと、ペイペイは武侠活劇への情熱を燃え上がらせた。芝居小屋で新しい演目がはじまるたび、客席には必ず、貯めたお金をすべてチケット代につぎ込んで、目を輝かせているペイペイの姿があった。,"On a whim, Peipei went into town and caught a martial arts play at a little theater. It was magnificent, even though she couldn't make head or tail of it, and it sparked a passion for tales of martial heroes. Every time a new show opened, there she was in the audience, eyes shining, with all her savings spent on a ticket."
 新しい修行,A New Way to Train
-吉逸楼で会計と配膳の仕事を任されるようになってから、ペイペイは以前のようにまとまった時間を修行に当てることができなくなり、しかたなく別の道を切り開いた――ペイペイが葵花点帳手の技を繰り出すと、あっという間に客の会計が終わるのだ。,"After being entrusted with accounting and meal delivery work at Jiyi Pavilion, Peipei couldn't dedicate the same amount of time to training as before, so he reluctantly carved out another path—when Peipei demonstrated the skill of the Aoi Hana Tenchō, the customer's accounting was finished in no time."
-『パチ』と聞いて飛び起きる,"""Pachi!"" and Wide Awake"
-ペイペイははやく起きる習慣がある。吉逸楼の営業の準備を行い、時間を見つけて武術を学ぶ者の基本功を練習する。そして寝坊しないように、パチと約束をした。朝になってもまだ目が覚めないときは、起こしてもらうのだ。,"Pei-pei has a habit of waking up early. He prepares for the Jiyi Pavilion business, finds time, and practices the basic merits of martial arts practitioners. He makes a promise not to oversleep. If he still doesn't wake up in the morning, he wakes me up."
+吉逸楼で会計と配膳の仕事を任されるようになってから、ペイペイは以前のようにまとまった時間を修行に当てることができなくなり、しかたなく別の道を切り開いた――ペイペイが葵花点帳手の技を繰り出すと、あっという間に客の会計が終わるのだ。,"Once Jiyi Pavilion put her in charge of the accounts and serving tables, Peipei could no longer set aside long stretches of time to train. So she found another way: whenever Peipei unleashes her Sunflower Ledger Strike, a customer's bill is settled in a flash."
+『パチ』と聞いて飛び起きる,"Up at the Sound of ""Pachi!"""
+ペイペイははやく起きる習慣がある。吉逸楼の営業の準備を行い、時間を見つけて武術を学ぶ者の基本功を練習する。そして寝坊しないように、パチと約束をした。朝になってもまだ目が覚めないときは、起こしてもらうのだ。,"Peipei is an early riser. She gets Jiyi Pavilion ready to open, then squeezes in time to drill the basics every martial artist must master. To make sure she never oversleeps, she made a deal with Pachi: if she still isn't up in the morning, Pachi wakes her."
 警戒態勢……,On High Alert...
-吉逸楼で多くの経験をしてきたが、ペイペイは相変わらずすこし緊張しやすい。緊張しすぎたペイペイは、警戒態勢に切り替わる。頭頂部のアホ毛が垂れ下がり、目も死んだようになる。そして口から飛び出すのは、的を射た鋭い発言だった。,"Having experienced many things in the Jiyi Pavilion area, Peipei is still a bit tense. Peipei, too tense, switches to a state of alert. His silly hair at the crown droops, and his eyes look dead. What bursts out of his mouth was a sharp, sharp remark."
+吉逸楼で多くの経験をしてきたが、ペイペイは相変わらずすこし緊張しやすい。緊張しすぎたペイペイは、警戒態勢に切り替わる。頭頂部のアホ毛が垂れ下がり、目も死んだようになる。そして口から飛び出すのは、的を射た鋭い発言だった。,"Peipei has seen plenty at Jiyi Pavilion, but she still gets nervous easily. When the nerves get too much, she switches to high alert: the tuft of hair on top of her head droops, her eyes go blank, and out of her mouth comes a sharp remark that hits the mark every time."
 修行の真意,Why We Train
 "読みものの物語のせいで幾晩も泣いたあと、小玉はついに我慢できなくなり、どうしても俗世を一度旅してみたくなった。
 だが、長老は不思議そうな顔つきで言った。「塗山には、必ず外に出て修行しなければならないという掟はないが……まあよいだろう。好きにしなさい」","After spending night after night crying over the stories she read, Xiaoyu couldn't stand it any longer. She had to see the mortal world for herself.
@@ -29409,7 +29409,7 @@ HP +60
 ATK +4
 DEF +1"
 蒼穹の彼方、決して墜ちることのない輝かしい星が、運命のように進むべき方向を指し示している。,"Far beyond the blue sky, a brilliant star that will never fall points the way forward, as if by fate."
-天道の余塵・交換ショップ,Heavenly Dust Exchange
+天道の余塵・交換ショップ,Ashes of Evanescence Exchange
 金穂満ちて・煌,Golden Harvest V
 "星祝で授与すると、以下のステータスが上昇する。
 通常攻撃レベル+2
@@ -30568,7 +30568,7 @@ The rich soil nourishes the seeds and brings them to life."
 シャルル村の取引評判ポイント,Charlulu Village Trade Renown Points
 都市国家フリスの取引評判ポイント,Fleece City Trade Renown Points
 晦冥の星砂,Dusky Star Sand
-『天道の余塵』で獲得できる。天道の余塵ショップでアイテムと交換できる。,"Earned in ""Heavenly Dust."" Exchange it for items at the Heavenly Dust shop."
+『天道の余塵』で獲得できる。天道の余塵ショップでアイテムと交換できる。,"Earned in ""Ashes of Evanescence."" Exchange it for items at the Ashes of Evanescence shop."
 過去の影を再現したことで、輝きを失った『星砂』。思いがけない使い道があるようだ。,"""Star Sand"" that lost its glow after recreating shadows of the past. It seems to have an unexpected use."
 風隠れ岩の取引評判ポイント,Windbreak Weir Trade Renown Points
 形なき星屑,Formless Stardust
@@ -30616,7 +30616,7 @@ The rich soil nourishes the seeds and brings them to life."
 不思議な星灯りを放つ欠片。まるで過去の出来事を記録しているかのようだ。,"A shard that gives off a mysterious starlight, as if it holds a record of past events."
 イベント-花逢ひの縁契りて,Event - Bonds in Bloom
 イベント-刃鳴散る！狩猟の祭典,Event - Blades of the Hunt
-イベント-御霊の戦歌,Event - Elder Spirit Ode
+イベント-御霊の戦歌,Event - Elder Spirit Battle Hymn
 中立の町,Neutral Town
 間章,Interlude
 60秒以内にクリア,Clear Within 60s
@@ -32067,16 +32067,16 @@ IDによる注文キー取得に失敗しました。,Couldn't retrieve the orde
 異脈の星巣機能は未解放です。,Variant Star Nest is locked.
 サポートメンバーは未解放です。,Support members are locked.
 パーティー募集の更新クールタイム中です。,Party Recruitment is still on refresh cooldown.
-天道の余塵はまだ解放されていません。,Heavenly Dust is still locked.
-現在のマップからは天道の余塵に入場できません。,You can't enter Heavenly Dust from this map.
-この天道の余塵モードは利用できません。,This Heavenly Dust mode is unavailable.
-この天道の余塵ステージは利用できません。,This Heavenly Dust stage is unavailable.
+天道の余塵はまだ解放されていません。,Ashes of Evanescence is still locked.
+現在のマップからは天道の余塵に入場できません。,You can't enter Ashes of Evanescence from this map.
+この天道の余塵モードは利用できません。,This Ashes of Evanescence mode is unavailable.
+この天道の余塵ステージは利用できません。,This Ashes of Evanescence stage is unavailable.
 前提モードはまだ完了していません。,The prerequisite mode is incomplete.
 前提ステージが未完了です。,The prerequisite stage is incomplete.
 クリア報酬は受け取り済みです。,Clear rewards have already been claimed.
 ランク報酬は受け取り済みです。,Rank rewards have already been claimed.
 このランク報酬は現在利用できません。,This rank reward is unavailable right now.
-この天道の余塵ステージは現在利用できません。,This Heavenly Dust stage is currently unavailable.
+この天道の余塵ステージは現在利用できません。,This Ashes of Evanescence stage is currently unavailable.
 今回の挑戦に参加するメンバーの数が上限を超えています。,Your Party exceeds the member limit for this challenge.
 挑戦に参加できないキャラクターを選択しています。,A selected character cannot take part in this challenge.
 出撃中のキャラクターが重複しています。,A deployed character appears more than once.
@@ -32463,7 +32463,7 @@ Light up the stars and chart an adventure of your own across the starfields!"
 この地に留まる狼の群れは、再び歩み出すその時を待っている。","A fresh breeze sweeps through the valleys, and a story takes root with the seeds of hope.
 Hopes carried across generations still flow through this land.
 The wolf pack that stayed behind waits for the day it can set out again."
-『星旅の記録・旅立ち』期間中、指定された旅録の内容をクリアすると、『時を紡ぐ誓い』、『はじまりのキボの共鳴』などの重要な報酬を獲得できます。同時に、これらの旅録は『星啓経験値』を蓄積し、世界を知るための重要な架け橋となります。,"Complete the designated Star Journey Log entries during the event to earn rewards such as ""Timeweaver's Vow"" and ""First Kibo Resonance."" These entries also grant Star Revelation EXP and help you learn more about the world."
+『星旅の記録・旅立ち』期間中、指定された旅録の内容をクリアすると、『時を紡ぐ誓い』、『はじまりのキボの共鳴』などの重要な報酬を獲得できます。同時に、これらの旅録は『星啓経験値』を蓄積し、世界を知るための重要な架け橋となります。,"During ""Lodestar's Guidance,"" complete the designated Star Journey Log entries to earn rewards such as ""Timeweaver's Vow"" and ""First Kibo Resonance."" These entries also grant Star Revelation EXP and help you learn more about the world."
 一覧のキボを探してスターリンクし、レポートをまとめて報酬を受け取ろう！,Find the Kibo on the list and Star-Link with them. Put together your report to claim your rewards!
 メインストーリークエスト「あなたに星の輝きを」をクリア,"Complete the main story quest ""Starlight for You"""
 公式SNS情報,Official Social Media
@@ -32475,10 +32475,10 @@ It also brought some unwelcome news: the ""Training Trial"" is coming up..."
 "フリスで『凶獣ハンター大会』が絶賛開催中だ。
 大会の1位になれば百万ユニの報酬を獲得できる。千代は絶対にそれを手に入れようと意気込んでいる！","The ""Fiendbeast Hunter Tournament"" is in full swing in Fleece.
 First prize is a million Uni, and Chiyo is determined to win it!"
-夕霞を追いかけて,Chasing the Dusk
+夕霞を追いかけて,Chasing the Evening Glow
 メインストーリークエスト「幼き翼」をクリア,"Complete the main story quest ""Young Wings"""
-『天道の余塵』に挑戦し、★4キャラクター『寒悠悠』を獲得しよう！,"Take on ""Heavenly Dust"" to earn the ★4 character ""Han Youyou""!"
-星影の予兆,Omen in the Stars
+『天道の余塵』に挑戦し、★4キャラクター『寒悠悠』を獲得しよう！,"Take on ""Ashes of Evanescence"" to earn the ★4 character ""Han Youyou""!"
+星影の予兆,Brilliant Glow
 04.30-05.25,04.30-05.25
 旅立ちの特典ガイド,Starter Reward Guide
 フィールド探索を完了し、各種イベントに参加すると、より多くの報酬を獲得できる！,Explore the world and take part in events to earn more rewards!
@@ -36252,7 +36252,7 @@ DAY7,DAY7
 星識レベル18で解放,Unlocks at Star Sense Lv. 18
 星識レベル27で解放,Unlocks at Star Sense Lv. 27
 星識レベル29で解放,Unlocks at Star Sense Lv. 29
-「天道の余塵」創流の円環VIIを★3でクリアすると、★4キャラクター「寒悠悠」を獲得できます。,"Clear ""Heavenly Dust"" Ring of Origins VII with ★3 to obtain the ★4 character ""Han Youyou."""
+「天道の余塵」創流の円環VIIを★3でクリアすると、★4キャラクター「寒悠悠」を獲得できます。,"Clear ""Ashes of Evanescence"" Ring of Origins VII with ★3 to obtain the ★4 character ""Han Youyou."""
 メインクエスト「あなたに星の輝きを」をクリアする,"Complete the Main Story quest ""Starlight for You"""
 メインストーリー「暗雲の嵐の下で」を完了する,"Complete the Main Story quest ""Beneath the Dark Tempest"""
 星識レベルがLv.10に達する,Reach Star Sense Lv. 10
@@ -36315,7 +36315,7 @@ DAY7,DAY7
 星識レベルを上げると、<color=#ef903d>無垢な痕跡×50</color>、<color=#ef903d>析光の痕跡×20</color>の報酬を獲得できます。,Raise your Star Sense Level to earn <color=#ef903d>Untouched Trace ×50</color> and <color=#ef903d>Lightsplit Trace ×20</color>.
 旅録クエストを完了すると、報酬として<color=#ef903d>選べる★5アニマ</color>、<color=#ef903d>無垢な痕跡×40</color>、<color=#ef903d>秘虹晶×700</color>を獲得できます。,"Complete Star Journey Log quests to earn a <color=#ef903d>★5 Anima of your choice</color>, <color=#ef903d>Untouched Trace ×40</color>, and <color=#ef903d>Rainbow Crystal ×700</color>."
 日渡チャレンジ,Daybreak Challenge
-"「天道の余塵」に挑戦すると、<color=#ef903d>★4キャラクター「寒悠悠」</color>や<color=#ef903d>秘虹晶×1,050</color>を報酬として獲得できます。","Take on ""Heavenly Dust"" to earn rewards including the <color=#ef903d>★4 character ""Han Youyou""</color> and <color=#ef903d>Rainbow Crystal ×1,050</color>."
+"「天道の余塵」に挑戦すると、<color=#ef903d>★4キャラクター「寒悠悠」</color>や<color=#ef903d>秘虹晶×1,050</color>を報酬として獲得できます。","Take on ""Ashes of Evanescence"" to earn rewards including the <color=#ef903d>★4 character ""Han Youyou""</color> and <color=#ef903d>Rainbow Crystal ×1,050</color>."
 メインストーリーを進めると、報酬として<color=#ef903d>無垢な痕跡×40</color>を獲得できます。,Progress through the main story to earn <color=#ef903d>Untouched Trace ×40</color>.
 チャプター報酬,Chapter Rewards
 チャプタークエストをクリアすると、<color=#ef903d>秘虹晶×1410</color>、<color=#ef903d>無垢な痕跡×15</color>、<color=#ef903d>析光の痕跡×21</color>の報酬を獲得できます。,"Clear chapter quests to earn <color=#ef903d>Rainbow Crystal ×1410</color>, <color=#ef903d>Untouched Trace ×15</color>, and <color=#ef903d>Lightsplit Trace ×21</color>."
@@ -36967,7 +36967,7 @@ If you're too close, you'll be hit by Magatsumaru's <color={highlight}>counterat
 <actionkey>GamepadUI/GamepadUI_R2</actionkey> で<color={highlight}>MAX</color>にします,Press <actionkey>GamepadUI/GamepadUI_R2</actionkey> to set the amount to <color={highlight}>MAX</color>.
 <actionkey>GamepadUI/GamepadUI_North</actionkey> で<color={highlight}>すべて購入</color>,Press <actionkey>GamepadUI/GamepadUI_North</actionkey> to <color={highlight}>Buy All</color>.
 冒険中に見たチュートリアルは、ヘルプ一覧に記録されていくのだ。,Tutorials you see on your adventure are saved in Help.
-<actionkey>UI/Submit</actionkey> で<color={highlight}>天道の余塵</color>を開く,Press <actionkey>UI/Submit</actionkey> to open <color={highlight}>Heavenly Dust</color>.
+<actionkey>UI/Submit</actionkey> で<color={highlight}>天道の余塵</color>を開く,Press <actionkey>UI/Submit</actionkey> to open <color={highlight}>Ashes of Evanescence</color>.
 <actionkey>GamepadUI/GamepadUI_R1</actionkey> で<color={highlight}>ウィークリー</color>を切り替える,Press <actionkey>GamepadUI/GamepadUI_R1</actionkey> to switch to <color={highlight}>Weekly</color>.
 <actionkey>UI/Submit</actionkey> で<color={highlight}>アニマ欄</color>を開く,Press <actionkey>UI/Submit</actionkey> to open the <color={highlight}>Anima slot</color>.
 <actionkey>UI/Submit</actionkey> でこの<color={highlight}>アニマ</color>を選択,Press <actionkey>UI/Submit</actionkey> to select this <color={highlight}>Anima</color>.
@@ -42177,7 +42177,7 @@ HPのトーテム3,HP Totem 3
 スーニヤに侵蝕されたディーガルム,Sunya-Corrupted DeeGarm
 敵対ユニット,Hostile Units
 物産,Local Goods
-「星海の贈りもの」ログインボーナス説明,Gifts from the Stars
+「星海の贈りもの」ログインボーナス説明,Gifts of Stars
 "<size=26><b>◆イベント期間◆</b></size>
 <size=24>常設</size>
 
@@ -42217,7 +42217,7 @@ HPのトーテム3,HP Totem 3
 <size=26><b>◆Event Rules◆</b></size>
 <size=24>During the event, complete a Request marked [up] and claim the chest rewards to automatically spend an event attempt and receive 2 times the rewards.
 The number of 2x rewards you can claim per day is limited. Check the event screen for the cap and your remaining attempts. Daily 2x rewards reset at 05:00.</size>"
-「特殊確率UP」イベント説明,Special Rate Up
+「特殊確率UP」イベント説明,Special Kibo Spawn Rate Up
 "<size=26><b>◆開催期間◆</b></size>
 <size=24>恒序テスト期間中</size>
 
@@ -42229,7 +42229,7 @@ The number of 2x rewards you can claim per day is limited. Check the event scree
 <size=26><b>◆Event Info◆</b></size>
 <size=24>During the test, Shiny Kibo, Variant Kibo, and Shiny Variant Kibo are more likely to appear in the wild for a limited time!</size>
 "
-「夕霞を追いかけて」イベント説明,Chasing the Dusk
+「夕霞を追いかけて」イベント説明,Chasing the Evening Glow
 "<size=26><b>◆開催期間◆</b></size>
 <size=24>常設</size>
 
@@ -42251,7 +42251,7 @@ The number of 2x rewards you can claim per day is limited. Check the event scree
 <size=24>Against the setting sun hangs an inverted spire that rises above the sands of time. As if defying time's flow, the ruined spire slowly draws shadows of the past from the gaps between the grains at its base...</size>
 
 <size=26><b>◆Rules and Rewards◆</b></size>
-<size=24>Clear ""Heavenly Dust"" Ring of Origins VII with ★3 to claim the ★4 character ""Han Youyou"".</size>
+<size=24>Clear ""Ashes of Evanescence"" Ring of Origins VII with ★3 to claim the ★4 character ""Han Youyou"".</size>
 "
 「縁は桃の香とともに」イベント説明,Peach-Scented Bonds
 "<size=26><b>◆イベント期間◆</b></size>
@@ -42313,7 +42313,7 @@ Choose different training plans for Tushan Xiaoyu to unlock a range of endings a
 Complete ""Training Quests"" during the event to earn items and ""Gleam Shards"". Exchange your ""Gleam Shards"" for valuable rewards in the ""Starlight Shop"".</size>
 
 "
-「芽吹きの旅路」イベント説明,Journey in Bloom
+「芽吹きの旅路」イベント説明,Wind of Awakening
 "<size=26><b>◆開催期間◆</b></size>
 <size=24>長期開催</size>
 
@@ -42387,7 +42387,7 @@ O stars who have descended, please accept these gifts in celebration of a new be
 <size=26><b>◆Event Rules◆</b></size>
 <size=24>Once ""Wanderer in Training"" begins, 1 set of quests unlocks each day, up to 7 sets. Complete the required number of quests to claim the ★5 character ""Peipei"" ×1 and the ★5 Anima ""Peipei: In Training"" ×1.
 Complete the Day 7 quests to obtain ""Peipei: Whispering Bamboo Retreat,"" which includes Peipei's pajamas and her exclusive Dorm scene.</size>"
-「星旅の記録・旅立ち」イベント説明,Star Journey Log
+「星旅の記録・旅立ち」イベント説明,Lodestar's Guidance
 "<size=26><b>◆開催期間◆</b></size>
 <size=24>長期開催</size>
 
@@ -42406,7 +42406,7 @@ Complete the Day 7 quests to obtain ""Peipei: Whispering Bamboo Retreat,"" which
 <size=24>Ongoing</size>
 
 <size=26><b>◆Event Info◆</b></size>
-<size=24>During the ""Star Journey Log"" event, complete the specified Log entries to earn major rewards such as ""Timeweaver's Vow"" and ""First Kibo Resonance."" These entries also help you earn ""Star Revelation EXP"" and get to know the world as you travel.</size>
+<size=24>During the ""Lodestar's Guidance"" event, complete the specified Log entries to earn major rewards such as ""Timeweaver's Vow"" and ""First Kibo Resonance."" These entries also help you earn ""Star Revelation EXP"" and get to know the world as you travel.</size>
 
 <size=26><b>◆Requirements◆</b></size>
 <size=24>Unlock the ""Star Journey Log.""</size>
@@ -42417,7 +42417,7 @@ Reach 300 Star Journey Log points to obtain ""Timeweaver's Vow"" ×1.</size>
 
 <size=26><b>◆Event Rewards◆</b></size>
 <size=24>※ ""Timeweaver's Vow"" offers ""Metsa: New Life,"" ""Luruka: Call of the Spirits,"" ""Morwyn: Kitchen Secrets,"" ""Shalle: Wishes Take Wing at Night,"" ""Faridah: Under Blue Skies,"" ""Abby: Energy Refill,"" ""Ruby: Moonlit Rites,"" ""Lan Xiangzi: Dream of a Thousand Cycles,"" ""Cathbelle: Clean Every Corner!"" or ""Peipei: In Training."" Choose 1.</size>"
-「星影の予兆」イベント説明,Omen in the Stars
+「星影の予兆」イベント説明,Brilliant Glow
 "<size=26><b>◆参加条件◆</b></size>
 <size=24>クエスト「はじめての芽吹の谷」の「先へ進む」をクリア</size>
 
@@ -42437,7 +42437,7 @@ The Party, its Anima, and its equipment can't be changed in a trial stage.
 <size=26><b>◆Event Rewards◆</b></size>
 <size=24>Clear a trial stage to claim its reward from the event screen. Each trial stage reward can be claimed only 1 time during the event.
 If you've already cleared Basic Training for the corresponding character, you can claim that character's trial stage reward directly from the event screen.</size>"
-「天道の余塵」システム説明,Heavenly Dust Guide
+「天道の余塵」システム説明,Ashes of Evanescence Guide
 "【参加条件】
 メインストーリー【第一章・幼き翼】をクリアすると、天道の余塵が解放されます。
 
@@ -42446,10 +42446,10 @@ If you've already cleared Basic Training for the corresponding character, you ca
 
 【潮汐の円環のルール】
 潮汐の円環は不定期に開催され、悠久の円環をクリアすると参加できます。開催期間中にステージへ挑戦し、さまざまなクリア条件を満たすことで報酬を獲得できます。開催期間が終了すると、クリア報酬や★累計報酬は獲得できなくなりますので、期間内に該当ステージへ挑戦してください。","[Entry Requirements]
-Complete ""Chapter One: Young Wings"" in the main story to unlock Heavenly Dust.
+Complete ""Chapter One: Young Wings"" in the main story to unlock Ashes of Evanescence.
 
 [How to Play]
-Heavenly Dust recreates powerful foes from history. Earn rewards by taking on challenges, and unlock harder challenges with each clear. Clear the Ring of Origins to unlock the Ring of Eternity.
+Ashes of Evanescence recreates powerful foes from history. Earn rewards by taking on challenges, and unlock harder challenges with each clear. Clear the Ring of Origins to unlock the Ring of Eternity.
 
 [Tidal Ring Rules]
 The Tidal Ring opens from time to time and is available after you clear the Ring of Eternity. During the event, take on stages and meet different clear conditions to earn rewards. Stage clear rewards and cumulative ★ rewards are no longer available after the event ends, so be sure to attempt the stages while it lasts."
@@ -42493,7 +42493,7 @@ Once you reach the level cap for the current Promilia Travel Log season, your le
 [Important Notes]
 If you buy the ""Premium Travel Log"" or ""Travel Log Memories"" twice under special circumstances, or upgrade from the ""Premium Travel Log"" to ""Travel Log Memories,"" you won't receive the instant rewards again. Instead, you'll receive Starbow equal to the purchase price as a direct refund.
 Unclaimed Travel Log level rewards are lost when the current Promilia Travel Log ends. Please check when it ends."
-「御霊の戦歌」イベント説明,Elder Spirit Ode
+「御霊の戦歌」イベント説明,Elder Spirit Battle Hymn
 "<size=26><b>◆参加条件◆</b></size>
 <size=24>メインストーリー「森と霧のガーデン」をクリア</size>
 
@@ -42503,13 +42503,13 @@ Unclaimed Travel Log level rewards are lost when the current Promilia Travel Log
 
 <size=26><b>◆Event Rules◆</b></size>
 <size=24>Challenge stages to earn materials and ""Gleam Shards."" Exchange ""Gleam Shards"" for rewards at the ""Starlight Shop.""</size>"
-「星降る旅行記」キャンペーン説明,Starfall Travelogue
+「星降る旅行記」キャンペーン説明,Star Journal
 "<size=26><b>◆キャンペーンルール◆</b></size>
 <size=24>星臨者は毎日ログイン後、「星降る旅行記」で当日の報酬を受け取れます。</size>
 
 <size=26><b>◆キャンペーン報酬◆</b></size>
 <size=24>キャンペーン期間中、累計7日間ログインすると「煌めく痕跡」×10を獲得できます。星々を灯し、星原にあなただけの冒険の旅を描きましょう！</size>","<size=26><b>◆Campaign Rules◆</b></size>
-<size=24>Log in each day and claim that day's reward in ""Starfall Travelogue.""</size>
+<size=24>Log in each day and claim that day's reward in ""Star Journal.""</size>
 
 <size=26><b>◆Campaign Rewards◆</b></size>
 <size=24>Log in for a total of 7 days during the campaign to earn ""Glittering Trace"" ×10. Light up the stars and chart an adventure of your own across the starfields!</size>"
@@ -42524,7 +42524,7 @@ Unclaimed Travel Log level rewards are lost when the current Promilia Travel Log
 <size=24>Complete ""Continue"" in the quest ""First Steps in Sprout Valley"".</size>
 
 <size=26><b>◆Event Rules◆</b></size>
-<size=24>During ""Kibo Scouts,"" Star-Link with the designated Kibo to earn points. Reach the daily point targets to claim the corresponding rewards.
+<size=24>During ""Kibo Investigator,"" Star-Link with the designated Kibo to earn points. Reach the daily point targets to claim the corresponding rewards.
 Event content unlocks and updates over 7 days. Kibo you've already Star-Linked with before those unlocks count toward your points.
 
 Find and Star-Link with the Kibo on the list, organize your reports, and claim your rewards!</size>"
@@ -42716,7 +42716,7 @@ Read the basic rules below before you begin.
 3. A Kibo's Innate Factors and Shining Factors can't be replaced with Factor Fruit.
 4. No Kibo can have 2 identical Factors.
 5. Factor Fruit can replace some Factors only after all of a Kibo's Factors are unlocked."
-「初見の贈りもの」システム説明,First-Time Gifts Guide
+「初見の贈りもの」システム説明,Welcome Gift
 "【ルール説明】
 「旅立ちのトランク・軽装」パックを購入後、毎日ログインすることで日数に応じた報酬を受け取れます。
 累計3日間ログインすると、すべての報酬を獲得できます。","[Rule Details]
@@ -42804,10 +42804,10 @@ During the Star Apex Combo, the boss's Posture Gauge doesn't recover automatical
 <size=24>「星灯り交換所」イベント期間中、「花逢ひの縁契りて」、「刃鳴散る！狩猟の祭典」、「御霊の戦歌」イベントに参加することで「流光の欠片」を獲得できます。
 「流光の欠片」は「星灯り交換所」で様々な商品と交換できます。
 「星灯り交換所」イベント終了後、所持している「流光の欠片」は消去されます。「流光の欠片」を獲得した星臨者の皆様は、失効しないようイベント期間中に早めに商品と交換してください。</size>","<size=26><b>◆Requirements◆</b></size>
-<size=24>Available when the ""Bonds in Bloom"", ""Blades of the Hunt"", and ""Elder Spirit Ode"" events begin.</size>
+<size=24>Available when the ""Bonds in Bloom"", ""Blades of the Hunt"", and ""Elder Spirit Battle Hymn"" events begin.</size>
 
 <size=26><b>◆Rules◆</b></size>
-<size=24>During the ""Starlight Shop"" event, take part in ""Bonds in Bloom"", ""Blades of the Hunt"", or ""Elder Spirit Ode"" to earn ""Gleam Shards"".
+<size=24>During the ""Starlight Shop"" event, take part in ""Bonds in Bloom"", ""Blades of the Hunt"", or ""Elder Spirit Battle Hymn"" to earn ""Gleam Shards"".
 Trade ""Gleam Shards"" for a range of goods in the ""Starlight Shop"".
 Any ""Gleam Shards"" you still have will be removed when the ""Starlight Shop"" event ends. If you've earned any, trade them for goods before the event ends so they don't go to waste.</size>"
 "<size=26><b>◆早期体験◆</b></size>
@@ -43066,8 +43066,8 @@ Any ""Gleam Shards"" you still have will be removed when the ""Starlight Shop"" 
 モルフォーレ、勝負だ！,"Phantomfly, I challenge you!"
 芽吹の谷の探索・一,Explore Sprout Valley 1
 芽吹の谷の探索レベルを3にする,Reach Exploration Lv. 3 in Sprout Valley
-天道の余塵を初探索,First Steps in Heavenly Dust
-天道の余塵・創流の円環Iをクリアする,Clear Heavenly Dust: Ring of Origins I
+天道の余塵を初探索,First Steps in Ashes of Evanescence
+天道の余塵・創流の円環Iをクリアする,Clear Ashes of Evanescence: Ring of Origins I
 キボファイト・入門,Kibo Duel: Intro
 いずれかのエリアのファイターとのキボファイトで2勝する,Win 2 Kibo Duels against fighters in any area
 採鉱効率の向上・一,Improve Mining Efficiency 1
@@ -43540,18 +43540,18 @@ Any ""Gleam Shards"" you still have will be removed when the ""Starlight Shop"" 
 チームの模範を目指し、奮闘する姿を示そう。,Lead by example and show the team what you've got.
 危機討伐終了後、チームメイトからフレンド申請をもらう,Receive a friend request from a teammate after a Crisis Hunt
 仲間はとても大切だ。なるべく協力できる可能性を作ろう！,Teammates are worth keeping. Look for more chances to work together!
-天道の余塵・創流の円環IIIをクリアする,Clear Heavenly Dust: Ring of Origins III
-天道の余塵・創流の円環で★21を獲得する,Earn ★21 in Heavenly Dust: Ring of Origins
+天道の余塵・創流の円環IIIをクリアする,Clear Ashes of Evanescence: Ring of Origins III
+天道の余塵・創流の円環で★21を獲得する,Earn ★21 in Ashes of Evanescence: Ring of Origins
 悠久の円環挑戦・一,Ring of Eternity Challenge 1
-天道の余塵・悠久の円環で★12を獲得する,Earn ★12 in Heavenly Dust: Ring of Eternity
+天道の余塵・悠久の円環で★12を獲得する,Earn ★12 in Ashes of Evanescence: Ring of Eternity
 悠久の円環挑戦・二,Ring of Eternity Challenge 2
-天道の余塵・悠久の円環で★21を獲得する,Earn ★21 in Heavenly Dust: Ring of Eternity
+天道の余塵・悠久の円環で★21を獲得する,Earn ★21 in Ashes of Evanescence: Ring of Eternity
 潮汐の円環・一,Tidal Ring Challenge 1
-天道の余塵・潮汐の円環で★12を獲得する,Earn ★12 in Heavenly Dust: Tidal Ring
+天道の余塵・潮汐の円環で★12を獲得する,Earn ★12 in Ashes of Evanescence: Tidal Ring
 潮汐の円環・二,Tidal Ring Challenge 2
-天道の余塵・潮汐の円環で★15を獲得する,Earn ★15 in Heavenly Dust: Tidal Ring
+天道の余塵・潮汐の円環で★15を獲得する,Earn ★15 in Ashes of Evanescence: Tidal Ring
 潮汐の円環挑戦・三,Tidal Ring Challenge 3
-天道の余塵・潮汐の円環で★18を獲得する,Earn ★18 in Heavenly Dust: Tidal Ring
+天道の余塵・潮汐の円環で★18を獲得する,Earn ★18 in Ashes of Evanescence: Tidal Ring
 キボファイトのすべてのチュートリアルステージをクリアする,Clear all Kibo Duel tutorial stages
 ファイト・芽吹の谷・一,Sprout Valley Fights 1
 芽吹の谷のキボファイト・エリアレベルを3にする,Reach Kibo Duel Area Lv. 3 in Sprout Valley
@@ -47771,12 +47771,12 @@ The battles of this season have come to a close, and a new challenge awaits. The
 The ""Bonds in Bloom"" event is ending soon. Plan your playtime accordingly and take part and claim your rewards before the event ends.
 
 May your journey go well."
-イベント「御霊の戦歌」終了間近のお知らせ,"""Elder Spirit Ode"" Event Ending Soon"
+イベント「御霊の戦歌」終了間近のお知らせ,"""Elder Spirit Battle Hymn"" Event Ending Soon"
 "親愛なる星臨者様：
 イベント「御霊の戦歌」はまもなく終了します。プレイ時間を適切に管理し、期間中にイベントへご参加のうえ、報酬をお受け取りください。
 
 これからの旅も順調でありますように。","Dear Starborn,
-The ""Elder Spirit Ode"" event is ending soon. Plan your playtime accordingly and take part and claim your rewards before the event ends.
+The ""Elder Spirit Battle Hymn"" event is ending soon. Plan your playtime accordingly and take part and claim your rewards before the event ends.
 
 May your journey go well."
 イベント「刃鳴散る！狩猟の祭典」終了間近のお知らせ,"""Blades of the Hunt"" Event Ending Soon"
@@ -47813,7 +47813,7 @@ Thank you again for your interest in and support for ""Azur Promilia""!"
 Your purchased {0} expires in {1}. Keep an eye on your Travel Log level."
 報酬の一時保管,Rewards Held for You
 バッグの容量がいっぱいのため、報酬を一時的にメールでお送りしました。バッグの空きを確保してからお受け取りください。,"Your bag is full, so we've sent your rewards to you by mail for now. Clear some space in your bag before claiming them."
-天道の余塵-潮汐の円環終了間近のお知らせ,Heavenly Dust: Tidal Ring Ending Soon
+天道の余塵-潮汐の円環終了間近のお知らせ,Ashes of Evanescence: Tidal Ring Ending Soon
 "星臨者へ：
       天道の円環の内部に異変が生じ、カルマの流れが変化しはじめました。潮汐の円環は{0}日でリセットされます。はやめに解析を完了し、なかの晦冥の星砂を収集しておいてください。","Dear Starborn,
 There has been a disturbance within the Ring of the Heavenly Path and the flow of Karma has begun to change. The Tidal Ring resets in {0} days. Finish your analysis and collect the Dusky Star Sand inside before the reset."
@@ -50430,7 +50430,7 @@ Garlicbird is quite short-tempered and bounces around in anger at the smallest s
 フィフィのタマゴ,Fifi Egg
 フィフィを孵化できるタマゴ,An egg that hatches into Fifi.
 サンディのタマゴ,Thundy Egg
-サンディを孵化できるタマゴ,Eggs that can hatch Thundy
+サンディを孵化できるタマゴ,An egg that hatches into Thundy.
 リーモのタマゴ,Reemo Egg
 リーモを孵化できるタマゴ,An egg that hatches into Reemo.
 ツーモのタマゴ,Tsumo Egg
@@ -50448,11 +50448,11 @@ Garlicbird is quite short-tempered and bounces around in anger at the smallest s
 トランゴのタマゴ,Trango Egg
 トランゴを孵化できるタマゴ,An egg that hatches into Trango.
 ハルウのタマゴ,Halu's Egg
-ハルウを孵化できるタマゴ,Eggs that can hatch Halu
+ハルウを孵化できるタマゴ,An egg that hatches into Halu.
 ロッコロのタマゴ,Roccolo Egg
 ロッコロを孵化できるタマゴ,An egg that hatches into Roccolo.
 ルビッツのタマゴ,Rubitz's Egg
-ルビッツを孵化できるタマゴ,Eggs that can hatch Rubitz
+ルビッツを孵化できるタマゴ,An egg that hatches into Rubitz.
 モフンガを孵化できるタマゴ,An egg that hatches into Snowpup.
 ホークルのタマゴ,Hawkle Egg
 ホークルを孵化できるタマゴ,An egg that hatches into Hawkle.
@@ -50489,7 +50489,7 @@ Garlicbird is quite short-tempered and bounces around in anger at the smallest s
 風属性のキボが孵化するタマゴ。6回の孵化以内に、必ずグリファを獲得できる。,An egg that hatches into a Wind Kibo. Guaranteed to yield Griffa within 6 hatches.
 雷属性のキボが孵化するタマゴ。6回の孵化以内に、必ずエレキリーを獲得できる。,An egg that hatches into a Lightning Kibo. Guaranteed to yield Electrily within 6 hatches.
 クックのタマゴ,Kuku Egg
-クックを孵化できるタマゴ,Eggs that can hatch Kuku
+クックを孵化できるタマゴ,An egg that hatches into Kuku.
 恒光の氷鱗のタマゴ,Everlight Icescale Egg
 "孵化すると必ずジェイディオンを獲得できる。
 ※輝くキボは孵化しない。","Guaranteed to hatch into Jadeion.
@@ -50580,13 +50580,13 @@ Born from the Star Vessel, this pure life holds an unknown power of nature and w
 小玉イベント（初期）-スカイホーク,Xiaoyu Early: Skyhawk
 小玉イベント（初期）-フログレーミ,Xiaoyu Early: Frogremi
 小玉イベント（Lv.40）-クックルク,Xiaoyu Lv. 40: Kukulk
-小玉イベント（Lv.40）-スカイホーク,Small Tama Event (Level 40) - Skyhawk
+小玉イベント（Lv.40）-スカイホーク,Xiaoyu Lv. 40: Skyhawk
 小玉イベント（Lv.40）-フログレーミ,Xiaoyu Lv. 40: Frogremi
 小玉イベント（Lv.60）-クックルク,Xiaoyu Lv. 60: Kukulk
-小玉イベント（Lv.60）-スカイホーク,Small Tama Event (Level 60) - Skyhawk
+小玉イベント（Lv.60）-スカイホーク,Xiaoyu Lv. 60: Skyhawk
 小玉イベント（Lv.60）-フログレーミ,Xiaoyu Lv. 60: Frogremi
 小玉イベント（Lv.80）-クックルク,Xiaoyu Lv. 80: Kukulk
-小玉イベント（Lv.80）-スカイホーク,Small Tama Event (Level 80) - Skyhawk
+小玉イベント（Lv.80）-スカイホーク,Xiaoyu Lv. 80: Skyhawk
 小玉イベント（Lv.80）-フログレーミ,Xiaoyu Lv. 80: Frogremi
 ルダリスボス戦 – 大狼ウル,Rudalis: Great Wolf Ur
 カメレウス系,Camereus Family
@@ -50916,11 +50916,11 @@ Obtained by unlocking Maple's Tuning: ""Let the Stars Unite!"""
 桃花あでやかに,Resplendent Peach Blossoms
 アイコン「桃花あでやかに」,"Icon: ""Resplendent Peach Blossoms"""
 "桃の枝は夕霞に染まり、朱の符に願いを託す。
-一紙に綴る春の恋心は花の間に舞い降り、幾千もの赤い縁は夢のほとりで結ばれる。","Evening mist colors the peach branches, and a crimson talisman carries a wish.
+一紙に綴る春の恋心は花の間に舞い降り、幾千もの赤い縁は夢のほとりで結ばれる。","The evening glow tints the peach branches, and a crimson talisman carries a wish.
 Spring longing, written on a single slip of paper, drifts down among the blossoms. A thousand red threads tie themselves at the edge of a dream."
 "桃の枝は夕霞に染まり、朱の符に願いを託す。
 一紙に綴る春の恋心は花の間に舞い降り、幾千もの赤い縁は夢のほとりで結ばれる。
-「プロミリア漫遊記」報酬","Evening mist colors the peach branches, and a crimson talisman carries a wish.
+「プロミリア漫遊記」報酬","The evening glow tints the peach branches, and a crimson talisman carries a wish.
 Spring longing, written on a single slip of paper, drifts down among the blossoms. A thousand red threads tie themselves at the edge of a dream.
 Reward from ""Promilia Travel Log"""
 「幽庭の浮き舟」,"""A Boat in the Quiet Garden"""
@@ -50963,11 +50963,11 @@ Unlocks as your exploration level rises in ""Sprout Valley."""
 Unlocks as your exploration level rises in the ""Fleece City."""
 「黄昏の余燼」,"""Twilight Embers"""
 アイコンフレーム「黄昏の余燼」,"Icon Frame: ""Twilight Embers"""
-「天道の余塵」の潮汐の円環を全クリアすると獲得,"Obtained by clearing every Tidal Ring stage in ""Heavenly Dust"""
-「天道の余塵」のプレイ報酬,"""Heavenly Dust"" Reward"
+「天道の余塵」の潮汐の円環を全クリアすると獲得,"Obtained by clearing every Tidal Ring stage in ""Ashes of Evanescence"""
+「天道の余塵」のプレイ報酬,"""Ashes of Evanescence"" Reward"
 "「天道の余塵」のプレイ報酬
-「天道の余塵」の創流の円環Ⅶを★3でクリアすると獲得","Reward from ""Heavenly Dust""
-Obtained by clearing ""Heavenly Dust"" Ring of Origins VII with ★3."
+「天道の余塵」の創流の円環Ⅶを★3でクリアすると獲得","Reward from ""Ashes of Evanescence""
+Obtained by clearing ""Ashes of Evanescence"" Ring of Origins VII with ★3."
 「春日の桃影」,"""Peach Blossoms in Spring"""
 アイコンフレーム「春日の桃影」,"Icon Frame: ""Peach Blossoms in Spring"""
 "狐の尾が千年の夢を撫で、少女は微笑みながら昔日の縁を尋ねる。
@@ -51571,7 +51571,7 @@ Unlocked by obtaining ""Lan Xiangzi"""
 星旅の記録のポイントを210獲得する,Earn 210 points in the Star Journey Log
 30種類の異なるキボとスターリンクする,Star-Link with 30 different species of Kibo
 基本戦闘チュートリアルをすべて完了する,Complete all basic combat tutorials
-天道の余塵「創流の円環III」を完了する,"Complete Heavenly Dust: ""Ring of Origins III"""
+天道の余塵「創流の円環III」を完了する,"Complete Ashes of Evanescence: ""Ring of Origins III"""
 ボスまたは特殊個体のキボを6体、倒すかスターリンクする,Defeat or Star-Link with 6 bosses or Alpha Kibo
 星旅の記録のポイントを240獲得する,Earn 240 Star Journey Log points
 星識レベル30に達する,Reach Star Sense Lv. 30
@@ -51581,7 +51581,7 @@ Unlocked by obtaining ""Lan Xiangzi"""
 ボスまたは特殊個体のキボを8体、倒すかスターリンクする,Defeat or Star-Link with 8 bosses or Alpha Kibo
 星旅の記録のポイントを270獲得する,Earn 270 Star Journey Log points
 50種類の異なるキボとスターリンクする,Star-Link with 50 different kinds of Kibo
-天道の余塵「創流の円環VII」を完了する,"Complete Heavenly Dust ""Ring of Origins VII"""
+天道の余塵「創流の円環VII」を完了する,"Complete Ashes of Evanescence ""Ring of Origins VII"""
 野外の採集施設を5か所修復する,Repair 5 gathering facilities in the field
 危機討伐を5回完了する,Complete 5 Crisis Hunts
 星旅の記録のポイントを300獲得する,Earn 300 Star Journey Log points
@@ -62808,7 +62808,7 @@ This is what a bond with a Kibo lets you do!"
 あ――！！逃げられたのだ！,Ah—!! She got away!
 {playerName}！ケガはないか？,{playerName}! Are you hurt?
 一日中走り回ってもうくたくたなのだ～,We've been running around all day. I'm wiped out~
-結局、アイオリアンの調査はまったく進まなかったな。,And we still haven't learned a thing about the Aiolians.
+結局、アイオリアンの調査はまったく進まなかったな。,And we still haven't learned a thing about Aiolian.
 まぁ、領主邸に戻ろう。今夜はしっかり休むのだ！,"Come on, let's head back to the manor. We need a good night's sleep!"
 領主はよくこんなふうに客を屋敷に滞在させてくれるの？,Does Lady Helwen often let guests stay at the manor like this?
 "うーん、たしかにおばあさまは、よくお客さまを家に泊めるけど……
@@ -69367,7 +69367,7 @@ In just a few days, you've already found yourself surrounded by friends."
 きっと、それこそが『星臨者』の持つ特別な力なんですね。","It's as though a shining bond has drawn all your hearts together...
 Perhaps that's the special power of a ""Starborn""."
 星臨者ってなんなのかまだわからない。|星臨者ってなんなのかまだわからない。,What's a       Starborn?|What's a       Starborn?
-どうすればいいか迷ってる……|どうすればいいか迷ってる……,I'm torn about what to do...|I'm torn about what to do...
+どうすればいいか迷ってる……|どうすればいいか迷ってる……,I'm torn about what to do...|I'm torn      about what to  do...
 もしかして、それが僕の使命？|もしかして、それが私の使命？,Could that be my mission?|Could that be my mission?
 "星臨者さまの迷いや不安はわかります。
 ですが、私は信じているんです。あなたならきっとみずからの道を見つけられると……","I understand why you feel uncertain, Starborn.
@@ -102331,7 +102331,7 @@ Try it out."
 労働管理,Work Management
 設備管理,Manage Facilities
 マルチ挑戦,Co-op Challenge
-御霊の戦歌,Elder Spirit Ode
+御霊の戦歌,Elder Spirit Battle Hymn
 ランキング,Ranking
 修行クエスト,Training Quest
 邂逅,Encounter
@@ -103101,7 +103101,7 @@ UIDをコピー,Copy UID
 チュートリアル中のため、現在キボを配置できません。,You can't place Kibo during the tutorial.
 呼び戻す,Recall
 後で,Later
-キボ偵察隊の報酬を受け取れます。,Kibo Scouts rewards are ready to claim.
+キボ偵察隊の報酬を受け取れます。,Kibo Investigator rewards are ready to claim.
 派遣可能なキボ：%s体,Kibo Available for Dispatch: %s
 アニマストーリー鋭意制作中、乞うご期待,Anima stories are in the works. Stay tuned!
 一括装備を実行しました,Equipped gear in bulk.
@@ -103964,7 +103964,7 @@ You'll only receive particles with room in storage."
 派遣をキャンセル,Cancel Dispatch
 完全体,Fully Grown
 レベル {0},Level {0}
-イベント【星海の贈りもの】で入手,"Obtained from the ""Gifts from the Stars"" Event"
+イベント【星海の贈りもの】で入手,"Obtained from the ""Gifts of Stars"" Event"
 エリアチャレンジ,Area Challenge
 {0}を消費して、プレミアム漫遊記を1回解放しますか？,Spend {0} to unlock the Premium Travel Log once?
 （セット内容：{0}）,(Set Contents: {0})
@@ -108978,14 +108978,14 @@ gatesessionが消失しました。,gatesession has been lost.
 火の刻印パートナー,Fire Mark Partner
 常設キャラクター,Standard Characters
 常設アニマ,Standard Anima
-「天道の余塵」に挑戦し、★4キャラクター「寒悠悠」を獲得しよう！,"Take on ""Heavenly Dust"" to earn the ★4 character ""Han Youyou""!"
+「天道の余塵」に挑戦し、★4キャラクター「寒悠悠」を獲得しよう！,"Take on ""Ashes of Evanescence"" to earn the ★4 character ""Han Youyou""!"
 メインストーリークエスト「お宝を守る少女と小泥棒」をクリア,"Clear the Main Story Quest ""The Girl Who Guards the Treasure and the Little Thief"""
 "爽やかな風が山谷を吹き抜け、物語は希望の種と共に芽吹きはじめる。
 綿々と続く想いは、今もなおこの大地を流れている。
 この地に留まる狼の群れは、再び歩み出すその時を待っている。","A fresh breeze sweeps through the valleys, and a story takes root with the seeds of hope.
 Hopes carried across generations still flow through this land.
 The wolf pack that stayed behind waits for the day it can set out again."
-「星旅の記録・旅立ち」期間中、指定された旅録の内容をクリアすると、「時を紡ぐ誓い」、「星魂の凝晶」などの重要な報酬を獲得できます。同時に、これらの旅録は「星啓経験値」を蓄積し、世界を知るための重要な架け橋となります。,"During the ""Star Journey Log"" period, clearing the designated journey log entries earns you important rewards such as ""Timeweaver's Vow"" and ""Star Soul Crystals."" These entries also accumulate ""Star Revelation EXP,"" an important bridge to understanding the world."
+「星旅の記録・旅立ち」期間中、指定された旅録の内容をクリアすると、「時を紡ぐ誓い」、「星魂の凝晶」などの重要な報酬を獲得できます。同時に、これらの旅録は「星啓経験値」を蓄積し、世界を知るための重要な架け橋となります。,"During the ""Lodestar's Guidance"" period, clearing the designated journey log entries earns you important rewards such as ""Timeweaver's Vow"" and ""Star Soul Crystals."" These entries also accumulate ""Star Revelation EXP,"" an important bridge to understanding the world."
 メインストーリー「嵐の暗雲の下で」をクリア,"Clear the Main Story ""Beneath the Storm's Dark Clouds"""
 野原を漂う午後の美しい夢のように、いろいろなキボとスターリンクして、さまざまな乗り物『ウミィカー』を手に入れよう！,"Like a beautiful afternoon dream drifting across the fields, Star-Link with various Kibo and obtain various rides, the ""Umi Car""!"
 "朝の光が木の葉の隙間から差し込み、葉の上にはきらめく朝露が結ばれます。
@@ -110859,7 +110859,7 @@ Take a look!"
 サポートキャラクターの<color={highlight}>好感度レベルが1以上</color>の時、確率で該当キャラクターの<color={highlight}>修習サポート</color>が発生します,"When a support character's <color={highlight}>Bond Level is 1 or higher</color>, there is a chance that character's <color={highlight}>Training Support</color> will trigger."
 修行サポートは、今回の<color={highlight}>修習効果</color>を<color={highlight}>大幅に上昇</color>させます。,Training support will <color={highlight}>greatly increase</color> the <color={highlight}>training effects</color> of this session.
 仲間の協力で、小玉さんがどんな修行成果を得たか見てみよう！,Let's see what training results Xiaoyu achieved with the help of companions!
-星臨者！『天道の余塵』が開放されたのだ！さっそく見てみよう！,"Starborn! ""Heavenly Dust"" has been unlocked! Let's take a look!"
+星臨者！『天道の余塵』が開放されたのだ！さっそく見てみよう！,"Starborn! ""Ashes of Evanescence"" has been unlocked! Let's take a look!"
 いまいるステージをクリアすると報酬を獲得できて、より難易度の高いステージが解放される。,Clear your current stage to earn rewards and unlock a tougher one.
 『悠久の円環』のすべてのステージをクリアすると、さらに『潮汐の円環』も解放される。,"Clear all stages of ""Eternal Ring"" to unlock ""Tidal Ring"" as well."
 『潮汐の円環』は常時解放されていて、一定周期でステージと報酬が入れ替わるのだ！,"""Tidal Ring"" is always available, and its stages and rewards rotate at regular intervals!"
@@ -111063,7 +111063,7 @@ Metal prices are still climbing. Buy prices for goods made by processing </color
 <size=24>Against the setting sun hangs an inverted spire that rises above the sands of time. As if defying time's flow, the ruined spire slowly draws shadows of the past from the gaps between the grains at its base...</size>
 
 <size=26><b>◆Rules and Rewards◆</b></size>
-<size=24>Clear ""Heavenly Dust"" Ring of Origins VII with ★3 to claim the ★4 character ""Han Youyou"".</size>
+<size=24>Clear ""Ashes of Evanescence"" Ring of Origins VII with ★3 to claim the ★4 character ""Han Youyou"".</size>
 "
 "<size=26><b>◆クエスト紹介◆</b></size>
 <size=24>小玉の依頼を手伝って、過去にまつわる縁を知ろう。</size>
@@ -111241,7 +111241,7 @@ Complete the Day 7 quests to obtain ""Peipei: Whispering Bamboo Retreat"", which
 <size=24>Long-term Event</size>
 
 <size=26><b>◆Event Info◆</b></size>
-<size=24>During the ""Star Journey Log"" period, clearing the specified journey record content earns you important rewards such as ""Timeweaver's Vow"" and ""Star Soul Condensate"". These journey record contents also serve as an important bridge to accumulate ""Star Revelation EXP"" on your journey and learn about the world.</size>
+<size=24>During the ""Lodestar's Guidance"" period, clearing the specified journey record content earns you important rewards such as ""Timeweaver's Vow"" and ""Star Soul Condensate"". These journey record contents also serve as an important bridge to accumulate ""Star Revelation EXP"" on your journey and learn about the world.</size>
 
 <size=26><b>◆Participation Conditions◆</b></size>
 <size=24>Unlock ""Star Journey Log""</size>
@@ -111279,10 +111279,10 @@ Starborn who have already cleared that character's introductory training stage c
 
 【潮汐の円環のルール】
 潮汐の円環は不定期に開催され、悠久の円環をクリアすると参加できます。開催期間中にステージへ挑戦し、さまざまなクリア条件を満たすことで報酬を獲得できます。開催期間が終了すると、クリア報酬や★累計報酬は獲得できなくなりますので、期間内に該当ステージへ挑戦してください。","【Participation Conditions】
-Clear Main Story 【Chapter 1: Fledgling Wings】 to unlock Heavenly Dust.
+Clear Main Story 【Chapter 1: Fledgling Wings】 to unlock Ashes of Evanescence.
 
 【How to Play】
-In Heavenly Dust, powerful foes from history are recreated. Take on challenges repeatedly to earn rewards, and each clear unlocks a higher-difficulty challenge. The Endless Ring is unlocked after clearing the Origin Ring.
+In Ashes of Evanescence, powerful foes from history are recreated. Take on challenges repeatedly to earn rewards, and each clear unlocks a higher-difficulty challenge. The Endless Ring is unlocked after clearing the Origin Ring.
 
 【Tidal Ring Rules】
 The Tidal Ring is held irregularly, and you can participate after clearing the Endless Ring. During the event period, challenge stages and fulfill various clear conditions to earn rewards. Once the event period ends, clear rewards and ★ cumulative rewards can no longer be obtained, so please challenge the relevant stages within the period."
@@ -111335,7 +111335,7 @@ When the current Promilia Travel Log ends, any unclaimed Travelogue level reward
 <size=24>Clear ""Keep moving forward"" in the Quest ""Encounter with Sprout Valley""</size>
 
 <size=26><b>◆Event Rules◆</b></size>
-<size=24>During the event period of ""Kibo Scouts"", Starborns can earn points by Star-Linking with designated Kibo. When your daily target points reach a certain amount, you can receive the corresponding rewards.
+<size=24>During the event period of ""Kibo Investigator"", Starborns can earn points by Star-Linking with designated Kibo. When your daily target points reach a certain amount, you can receive the corresponding rewards.
 The event content will be released and updated sequentially over 7 days. Kibo that a Starborn has already Star-Linked with before the event content is released will also count toward points.
 
 Find the Kibo on the list and Star-Link with them, organize your reports, and receive your rewards!</size>"
@@ -119503,7 +119503,7 @@ But... that girl just kept basking in the sun and wouldn't fight at all. I had n
 And as we spent time together all warm and cozy, before I knew it, we had become bonded companions...
 Mumu...? So you can form bonds without fighting, huh."
 クールタイム中に同じ機能を使用し通報したため、却下されました。,Rejected because the same function was used and reported during the cooldown.
-「星旅の記録・旅立ち」期間中、指定された旅録の内容をクリアすると、「時を紡ぐ誓い」、「はじまりのキボの反響」などの重要な報酬を獲得できます。同時に、これらの旅録は「星啓経験値」を蓄積し、世界を知るための重要な架け橋となります。,"During the ""Star Journey Log"" period, clearing the designated journey log entries earns you key rewards such as ""Timeweaver's Vow"" and ""Kibo's Echo of Beginnings."" These entries also accumulate ""Star Revelation EXP,"" an important bridge to understanding the world."
+「星旅の記録・旅立ち」期間中、指定された旅録の内容をクリアすると、「時を紡ぐ誓い」、「はじまりのキボの反響」などの重要な報酬を獲得できます。同時に、これらの旅録は「星啓経験値」を蓄積し、世界を知るための重要な架け橋となります。,"During the ""Lodestar's Guidance"" period, clearing the designated journey log entries earns you key rewards such as ""Timeweaver's Vow"" and ""Kibo's Echo of Beginnings."" These entries also accumulate ""Star Revelation EXP,"" an important bridge to understanding the world."
 "グレナードがグレイニーたちにおいしい麦粒を配っている。
 なんと、痩せたカラベッコが列のなかに紛れ込んでしまった！大変だ……グレナードがカラベッコに対して攻撃の構えを見せている！
 <color=#bd5576>（【縁結び】試験を含みます。準備を整えてから挑戦してください）</color>","Grenard is handing out delicious wheat grains to Grainy and the others.
@@ -119553,7 +119553,7 @@ To everyone's shock, a scrawny Pepperling has slipped into the line! Oh no... Gr
 <size=24>Long-term</size>
 
 <size=26><b>◆Event Info◆</b></size>
-<size=24>During ""Star Journey Log,"" clear the specified journey record entries to earn key rewards such as ""Timeweaver's Vow"" and ""Kibo's Echo of Beginnings."" These journey record entries also accumulate ""Star Revelation EXP"" along your journey and serve as an important bridge to understanding the world.</size>
+<size=24>During ""Lodestar's Guidance,"" clear the specified journey record entries to earn key rewards such as ""Timeweaver's Vow"" and ""Kibo's Echo of Beginnings."" These journey record entries also accumulate ""Star Revelation EXP"" along your journey and serve as an important bridge to understanding the world.</size>
 
 <size=26><b>◆Participation Requirements◆</b></size>
 <size=24>Unlock ""Star Journey Log""</size>
@@ -119895,7 +119895,7 @@ Oh, that's still a secret. But someday... I hope I can tell you..."
 ショップで『幻彩のスターリンクカード』と交換できます。,"Can be exchanged for ""Phantom Star Link Card"" in the Shop."
 壁を乗り越えて遺跡で遊ぼうとしただけなのに、うっかりトカゲの巣に足を踏み入れてしまった！トリマンダにずっと追いかけられるし、上空からはスカイホークに見張られてるし！いま、遺跡のなかは混乱状態だ。事態が大きくなる前に、だれか助けてくれ！！！,"All I wanted was to climb the wall and play in the ruins, but I stumbled into a lizards' nest! A Trimanda won't stop chasing me, and a Skyhawk is watching from above! The whole place is in chaos. Somebody help before it gets any worse!!!"
 レイジャークは力強く、鋭利なヒレと強靭な後肢を持ち、泳ぐスピードは極めて速く、威風堂々としている。水中を猛スピードで泳ぎ回る感覚が大好きで、時に夢中になるあまり水上の船にぶつかって、その鉄のような頭で船に穴を開けてしまうこともある。幼いころのようにおもしろがってわざと体当たりしているわけではないのだが、それでも水上を行き交う者たちに甚大な損害をもたらしている。,"Rageshark are powerful, with sharp fins and sturdy hind limbs, swimming at extreme speed with a majestic bearing. They love the feeling of racing through the water, and sometimes get so carried away that they crash into ships on the surface, punching holes in them with their iron-hard heads. They no longer ram ships on purpose for fun as they did when young, but they still cause enormous damage to those traveling the waters."
-『星旅の記録・旅立ち』期間中、指定された旅録の内容をクリアすると、『時を紡ぐ誓い』、『はじまりのキボの反響』などの重要な報酬を獲得できます。同時に、これらの旅録は『星啓経験値』を蓄積し、世界を知るための重要な架け橋となります。,"During the ""Star Journey Log"" period, clearing the specified Journey Record content earns you important rewards such as ""Timeweaver's Vow"" and ""Kibo's Echo of Beginnings."" At the same time, these Journey Records accumulate ""Star Revelation EXP"" and serve as an important bridge to knowing the world."
+『星旅の記録・旅立ち』期間中、指定された旅録の内容をクリアすると、『時を紡ぐ誓い』、『はじまりのキボの反響』などの重要な報酬を獲得できます。同時に、これらの旅録は『星啓経験値』を蓄積し、世界を知るための重要な架け橋となります。,"During the ""Lodestar's Guidance"" period, clearing the specified Journey Record content earns you important rewards such as ""Timeweaver's Vow"" and ""Kibo's Echo of Beginnings."" At the same time, these Journey Records accumulate ""Star Revelation EXP"" and serve as an important bridge to knowing the world."
 "修行効果が5%アップ
 修行ごとに「結縁」が追加で1ポイントアップ。
 メイプルと一緒に修行するときの消費スタミナが10%ダウン。好感度レベルアップすると、奇縁「メイプルの寄り添い」を獲得し、メイプルと一緒に修習する際の消費スタミナが減少する。","Training effect +5%
@@ -123280,7 +123280,7 @@ Complete the Day 7 quests to obtain ""Peipei: Whispering Bamboo Retreat,"" which
 <size=24>Ongoing</size>
 
 <size=26><b>◆Event Info◆</b></size>
-<size=24>During the ""Star Journey Log"" event, complete the specified Log entries to earn major rewards such as ""Timeweaver's Vow"" and ""First Kibo Resonance."" These entries also help you earn ""Star Revelation EXP"" and get to know the world as you travel.</size>
+<size=24>During the ""Lodestar's Guidance"" event, complete the specified Log entries to earn major rewards such as ""Timeweaver's Vow"" and ""First Kibo Resonance."" These entries also help you earn ""Star Revelation EXP"" and get to know the world as you travel.</size>
 
 <size=26><b>◆Requirements◆</b></size>
 <size=24>Unlock the ""Star Journey Log.""</size>
@@ -124857,7 +124857,7 @@ Obtained by unlocking Nono's Tuning: ""Glittering Gold"""
 メイプルの調律「繋がれ！星々の絆」を解放すると獲得","""Oh, you're amaaazing! Nobody's ever made my heart race like this. I looove you, adventurer!""
 Obtained by unlocking Maple's Tuning: ""Let the Stars Unite!"""
 「シンフォーリア・幽庭の浮き舟」の装飾を獲得で解放,"Unlocked by obtaining the ""Symphoria: A Boat in the Quiet Garden"" decoration"
-「天道の余塵」の潮汐の円環の全ステージを★3でクリアすると獲得,"Obtained by clearing every Tidal Ring stage in ""Heavenly Dust"" with ★3"
+「天道の余塵」の潮汐の円環の全ステージを★3でクリアすると獲得,"Obtained by clearing every Tidal Ring stage in ""Ashes of Evanescence"" with ★3"
 芽吹の谷エリアのキボファイトレベルが最大になると解放,Unlocks at max Kibo Duel level in Sprout Valley
 都市国家フリスエリアのキボファイトレベルが最大になると解放,Unlocked at max Kibo Duel level in Fleece City.
 "「見習い」ファイターの証
