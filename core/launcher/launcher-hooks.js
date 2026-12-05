@@ -96,6 +96,12 @@ function syncModWindows(changed = []) {
     beat();
     heartbeat = setInterval(beat, 5000);
     heartbeat.unref();
+    // on the way out, take the heartbeat away so a mod window need not wait for it to go stale
+    process.on('exit', () => {
+      try {
+        fs.unlinkSync(path.join(dataDir, 'launcher-heartbeat'));
+      } catch {}
+    });
   }
   for (const mod of mods) {
     if (!mod.meta.window) continue;

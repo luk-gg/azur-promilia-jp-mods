@@ -16,7 +16,7 @@ const HOTKEYS = [
   { value: 'CommandOrControl+Shift+F', label: 'Ctrl+Shift+F' },
   { value: 'F10', label: 'F10' },
 ];
-const INDEX_VERSION = 11; // bump when build-index.js changes what it writes
+const INDEX_VERSION = 15; // bump when build-index.js changes what it writes (15: all mount base speeds)
 
 // ---------------------------------------------------------------- in the launcher
 
@@ -146,10 +146,41 @@ function window({ electron, modDir, dataDir, dir, settings, log }) {
     return out.slice(0, 80);
   }
 
+  // where the window was left (wiki-window.json), kept between runs; a place no longer on any
+  // screen is dropped, and the first opening is centred at a size that fits the screen
+  const boundsFile = path.join(dataDir, 'wiki-window.json');
+  let placed = false; // whether the window has a place of its own (saved, or moved there since)
+  function savedBounds() {
+    try {
+      const b = JSON.parse(fs.readFileSync(boundsFile, 'utf8'));
+      if (![b.x, b.y, b.width, b.height].every(Number.isFinite)) return null;
+      const onScreen = screen.getAllDisplays().some(({ workArea: a }) =>
+        b.x < a.x + a.width - 80 && b.x + b.width > a.x + 80 && b.y >= a.y - 10 && b.y < a.y + a.height - 40);
+      return onScreen ? b : null;
+    } catch {
+      return null;
+    }
+  }
+  let saveTimer = null;
+  function saveBounds() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      if (!win || win.isDestroyed() || win.isMinimized()) return;
+      placed = true;
+      try {
+        fs.writeFileSync(boundsFile, JSON.stringify(win.getBounds()));
+      } catch (e) {
+        log(`Could not save the wiki window's place: ${e.message}`);
+      }
+    }, 400);
+  }
+
   function create() {
+    const saved = savedBounds();
+    const area = screen.getPrimaryDisplay().workArea;
+    placed = !!saved;
     win = new BrowserWindow({
-      width: 780,
-      height: 560,
+      ...(saved || { width: Math.min(1200, Math.round(area.width * 0.8)), height: Math.min(860, Math.round(area.height * 0.85)) }),
       minWidth: 520,
       minHeight: 360,
       show: false,
@@ -163,6 +194,8 @@ function window({ electron, modDir, dataDir, dir, settings, log }) {
     });
     win.setAlwaysOnTop(true, 'screen-saver'); // above a borderless full-screen game
     win.loadFile(path.join(dir, 'wiki.html'));
+    win.on('moved', saveBounds);
+    win.on('resized', saveBounds);
     win.on('close', (e) => {
       if (quitting) return;
       e.preventDefault();
@@ -177,7 +210,7 @@ function window({ electron, modDir, dataDir, dir, settings, log }) {
     if (win.isVisible() && win.isFocused()) return win.hide();
     const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
     const [w, h] = win.getSize();
-    if (!win.isVisible()) win.setPosition(Math.round(area.x + (area.width - w) / 2), Math.round(area.y + (area.height - h) / 2));
+    if (!win.isVisible() && !placed) win.setPosition(Math.round(area.x + (area.width - w) / 2), Math.round(area.y + (area.height - h) / 2));
     win.show();
     win.focus();
     send('wiki:focus');

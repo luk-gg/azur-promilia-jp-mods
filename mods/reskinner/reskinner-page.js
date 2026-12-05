@@ -148,6 +148,8 @@
     iconsAsked: false,
     drafts: [], // rows being made: { character?, outfit? }
     fields: new Set(), // draw functions of the fields on screen
+    reopen: null, // the key of a list to open again once the lists are redrawn (after a delete)
+    select: null, // { key, outfit }: choose this custom outfit in that row once its edit is saved
   };
 
   // A field is handed to the popup before the popup puts it on the page; one that was on the page
@@ -305,7 +307,9 @@
       const choices = item.character ? outfitChoices(item.character) : [];
       const chosen = choices.find((c) => c.value === item.outfit);
 
+      const key = item.draft !== undefined ? `d${item.draft}` : `r${item.index}`;
       const characterPick = picker({
+        key: `${key}:character`,
         disabled: busy || !ready,
         row: source,
         label: source ? source.name : item.from || (item.character ? item.character : 'Choose an outfit'),
@@ -334,6 +338,7 @@
       });
 
       const outfitPick = picker({
+        key: `${key}:outfit`,
         disabled: busy || !ready || !item.character,
         row: chosen ? chosen.row : null,
         label: chosen ? chosen.name : item.outfit ? item.to || item.outfit : 'Choose an outfit',
@@ -426,6 +431,23 @@
       if (openList && openList.button === btn) return closeList();
       showList(btn, o);
     });
+    // after the lists were read again: open this list again, or choose the custom outfit just saved
+    if (o.key && (S.reopen === o.key || (S.select && S.select.key === o.key))) {
+      setTimeout(() => {
+        if (!btn.isConnected || S.loading) return; // the redraw after the lists are read acts on it
+        if (S.select && S.select.key === o.key) {
+          const c = o.choices().find((x) => x.value === S.select.outfit);
+          if (c && !c.off) {
+            S.select = null;
+            if (c.value !== o.current) o.onPick(c);
+          }
+        }
+        if (S.reopen === o.key && !btn.disabled) {
+          S.reopen = null;
+          showList(btn, o);
+        }
+      }, 0);
+    }
     if (o.preview) {
       // the chosen outfit is previewed after a moment over the closed list
       let timer = 0;
@@ -433,7 +455,7 @@
         if (openList || !o.current) return;
         timer = setTimeout(() => {
           const c = o.choices().find((x) => x.value === o.current);
-          if (c && !openList) Viewer.show(c, { button: btn });
+          if (c && !openList) Viewer.show(c, { button: btn, key: o.key });
         }, 450);
       });
       btn.addEventListener('mouseleave', () => {
@@ -495,7 +517,7 @@
       if (!node) return;
       node.classList.add('rsk-active');
       if (scroll) node.scrollIntoView({ block: 'nearest' });
-      if (o.preview) Viewer.show(shown[i], { list: box, row: node });
+      if (o.preview) Viewer.show(shown[i], { list: box, row: node, key: o.key });
     };
     const pick = (c) => {
       if (!c || c.off) return;
@@ -557,7 +579,7 @@
       if (e.target instanceof Node && (box.contains(e.target) || Viewer.contains(e.target))) return;
       closeList();
     };
-    openList = { box, button: btn, close: closeList, keys, outside, scrolled };
+    openList = { box, button: btn, key: o.key, close: closeList, keys, outside, scrolled };
     document.addEventListener('mousedown', outside, true);
     document.addEventListener('keydown', keys, true);
     document.addEventListener('scroll', scrolled, true);
@@ -573,6 +595,7 @@
     let gl = null;
     let prog = null;
     let shown = null; // the choice on screen
+    let shownKey = null; // the list (picker key) it was shown from
     let hideTimer = 0;
     let loadTimer = 0;
     let token = 0;
@@ -719,6 +742,7 @@
       clearTimeout(hideTimer);
       panel.hidden = false;
       place(anchor);
+      shownKey = (anchor && anchor.key) || shownKey;
       if (shown && shown.value === choice.value && shown.editStamp === choice.editStamp) return;
       shown = choice;
       working = false;
@@ -867,6 +891,8 @@
           if (!S.needBlender) setTimeout(() => shown === choice && model && status(''), 5000);
         }
         if (!S.needBlender) {
+          // once the edit is saved, the row the outfit was opened from takes the custom version
+          if (r && r.outfit && shownKey && /:outfit$/.test(shownKey)) S.select = { key: shownKey, outfit: r.outfit };
           if (!choice.custom) load(true); // the new custom version is listed under its outfit
           reloadOnFocus();
         }
@@ -911,6 +937,9 @@
       try {
         await S.call('deleteCustom', choice.value);
         for (const k of [...files.keys()]) if (k.startsWith(`${choice.value}|`)) files.delete(k);
+        // the list it was deleted from opens again with the outfit gone
+        S.reopen = openList ? openList.key : null;
+        if (S.select && S.select.outfit === choice.value) S.select = null;
         closeList();
         hide();
         load(true);

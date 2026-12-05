@@ -4,7 +4,7 @@
  "game": "azur-promilia-jp",
  "repo": "luk-gg/azur-promilia-jp-mods",
  "branch": "main",
- "version": "0.8.0",
+ "version": "0.8.1",
  "gameServers": [
   "https://pjs-static.azurpromilia.jp/project-3/jp/windows",
   "https://pjs-static-back.azurpromilia.jp/project-3/jp/windows"

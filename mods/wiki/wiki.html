@@ -223,9 +223,10 @@ let iconBase = '';
 let history = []; // entries opened through links, for Back
 let current = -1;
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
-let closed = {};
-try { closed = JSON.parse((store && store.getItem('wiki-closed')) || '{}') || {}; } catch {}
-const saveClosed = () => { try { store && store.setItem('wiki-closed', JSON.stringify(closed)); } catch {} };
+// sections start collapsed; the ones the reader opens are remembered by heading
+let opened = {};
+try { opened = JSON.parse((store && store.getItem('wiki-open')) || '{}') || {}; } catch {}
+const saveOpened = () => { try { store && store.setItem('wiki-open', JSON.stringify(opened)); } catch {} };
 
 /** An <img> for an icon file name ('' -> nothing). */
 const icon = (file, cls) => {
@@ -393,10 +394,10 @@ function fields(e) {
   return out;
 }
 
-/** A collapsible section; which ones are closed is remembered by heading. `ctl`: controls shown
+/** A collapsible section, collapsed until opened; which ones are open is remembered by heading. `ctl`: controls shown
  *  in the heading; `nodes`: a body built by the caller. */
 function section(x, ctl, nodes) {
-  const s = el('section', closed[x.h] ? 'closed' : '');
+  const s = el('section', opened[x.h] ? '' : 'closed');
   const sh = el('div', 'sh');
   const hi = x.hic && icon(x.hic.ic);
   if (hi) sh.appendChild(hi);
@@ -406,10 +407,10 @@ function section(x, ctl, nodes) {
   sh.appendChild(chev);
   if (ctl) { ctl.classList.add('ctl'); ctl.onclick = (ev) => ev.stopPropagation(); sh.appendChild(ctl); }
   sh.onclick = () => {
-    closed[x.h] = !closed[x.h];
-    if (!closed[x.h]) delete closed[x.h];
-    saveClosed();
-    s.classList.toggle('closed', !!closed[x.h]);
+    if (opened[x.h]) delete opened[x.h];
+    else opened[x.h] = true;
+    saveOpened();
+    s.classList.toggle('closed', !opened[x.h]);
   };
   const sb = el('div', 'sb');
   if (x.i) for (const [title, text, ic, refs] of x.i) {
@@ -836,9 +837,9 @@ function speedChart(rows) {
   const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(attrs)) n.setAttribute(a, v); return n; };
   const bins = rows.map(([s, mult, p]) => { const [lo, hi] = s.split('~').map(Number); return { lo, hi, mult, p: parseFloat(p), s, ps: p }; });
   const W = 560, H = 190, L = 34, R = 8, T = 8, B = 24;
-  const xMax = Math.max(...bins.map((b) => b.hi));
+  const xMin = Math.min(...bins.map((b) => b.lo)), xMax = Math.max(...bins.map((b) => b.hi));
   const top = Math.ceil(Math.max(...bins.map((b) => b.p)) / 2) * 2; // gridlines every 2%
-  const x = (v) => L + (v / xMax) * (W - L - R);
+  const x = (v) => L + ((v - xMin) / (xMax - xMin)) * (W - L - R);
   const y = (p) => T + (1 - p / top) * (H - T - B);
   const svg = mk('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Probability of each mount speed roll' });
   for (let g = 0; g <= top; g += 2) {
@@ -847,9 +848,11 @@ function speedChart(rows) {
     t.textContent = `${g}%`;
     svg.appendChild(t);
   }
-  for (let v = 0; v <= xMax; v += 500) {
-    const t = mk('text', { x: x(v), y: H - 6, 'text-anchor': v ? (v === xMax ? 'end' : 'middle') : 'start' });
-    t.textContent = String(v);
+  const decimals = xMax < 10 ? 2 : 0; // a multiplier (no base speed known) or a speed
+  for (let k = 0; k <= 4; k++) {
+    const v = xMin + ((xMax - xMin) * k) / 4;
+    const t = mk('text', { x: x(v), y: H - 6, 'text-anchor': k ? (k === 4 ? 'end' : 'middle') : 'start' });
+    t.textContent = (decimals ? '×' : '') + v.toFixed(decimals);
     svg.appendChild(t);
   }
   const wrap = el('div', 'spchart');
@@ -862,7 +865,7 @@ function speedChart(rows) {
     const hit = mk('rect', { class: 'hit', x: x(b.lo), y: T, width: x(b.hi) - x(b.lo), height: H - T - B });
     hit.addEventListener('mouseenter', () => {
       bar.classList.add('on');
-      tip.replaceChildren(el('b', '', `Speed ${b.s}`), el('span', '', ` ${b.mult} · ${b.ps}`));
+      tip.replaceChildren(el('b', '', b.lo < 10 ? b.mult : `Speed ${b.s}`), el('span', '', b.lo < 10 ? ` · ${b.ps}` : ` ${b.mult} · ${b.ps}`));
       tip.style.display = '';
       const px = ((x(b.lo) + x(b.hi)) / 2 / W) * wrap.clientWidth;
       tip.style.left = `${Math.min(Math.max(px, 70), wrap.clientWidth - 70)}px`;
@@ -909,14 +912,22 @@ function skillTab(tab, k) {
       out.push(row);
     }
     for (const c of m.skills) out.push(kskill(c, true));
+    for (const [move, v] of m.base || []) {
+      const row = el('div', 'kv');
+      row.append(el('span', '', `Base speed (${move})`), el('span', '', v));
+      out.push(row);
+    }
+    if (m.fixed) out.push(el('div', 'note', 'Fixed speed: this mount always gets ×1.00 its base speed.'));
     if (m.speeds && m.speeds.length) {
+      const known = (m.base || []).length > 0;
       out.push(el('div', 'subh', 'Mount speed rolls'));
-      // the roll multiplies the mount's base speed (×0.92–×1.10); the game shows it as 0–2000
       out.push(speedChart(m.speeds));
       const det = el('details', 'speeds');
       det.appendChild(el('summary', '', 'Show as a table'));
-      det.appendChild(table({ cols: ['Speed', 'Multiplier', 'Probability'], rows: m.speeds }));
-      out.push(det, el('div', 'note', "The game shows a mount's speed roll on a 0–2000 scale; the roll multiplies its base speed by ×0.92 to ×1.10."));
+      det.appendChild(table({ cols: [known ? `Speed (${m.base[0][0]})` : 'Roll', 'Multiplier', 'Probability'], rows: m.speeds }));
+      out.push(det, el('div', 'note', known
+        ? `A mount's speed is its base speed times a roll of ×0.92 to ×1.10, decided when it is obtained (the game drops the decimals). Other ways of moving use their own base speed with the same roll.`
+        : "A mount's speed is its base speed times a roll of ×0.92 to ×1.10, decided when it is obtained. This mount's base speed is not known here yet."));
     }
     return out;
   }
@@ -945,7 +956,16 @@ function skillTab(tab, k) {
       }
       jb.append(rating, right);
       job.append(jh, jb);
+      if (j.tiers && j.tiers.length) {
+        const det = el('details', 'speeds');
+        det.appendChild(el('summary', '', 'Rating by world level'));
+        det.appendChild(table({ cols: ['Highest world level when obtained', 'Job Rating'], rows: j.tiers }));
+        job.appendChild(det);
+      }
       out.push(job);
+    }
+    if (f.jobs.some((j) => j.tiers && j.tiers.length)) {
+      out.push(el('div', 'note', 'Job Rating is the world level 1 range; a Kibo hatched at a higher world level rolls in a higher range (see each job). Each job is rolled on its own. Captured Kibo use the ranges of their zone instead.'));
     }
     if (f.talents.length) {
       out.push(el('div', 'subh', 'Possible talents'));

@@ -76,7 +76,9 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
       throw new Error(`${target.label} is reskinned itself, so it cannot also be shown in place of ${source.label}.`);
     }
     const sources = unitsUsing(source.prefab);
-    const donors = unitsUsing(target.prefab);
+    // an outfit without a unit row of its own wears its character's default unit (catalog: borrows)
+    const lender = !unitsUsing(target.prefab).length && target.borrows ? byVariant.get(target.borrows) : null;
+    const donors = unitsUsing((lender || target).prefab);
     if (!sources.length || !donors.length) throw new Error(`${target.label} cannot replace ${source.label}: one of them has no unit row in the game.`);
     if (new Set(donors.map((i) => snapshot(i, fields))).size !== 1) throw new Error(`${target.label} has several different setups in the unit table; it cannot be used yet.`);
     const donor = firstUnit(donors);
@@ -85,8 +87,9 @@ function stage(A, { reskins, rows, outDir, clonePaths = new Map() }) {
     const clonePath = clonePaths.get(target.variant);
     if (clonePath && animation === donor) throw new Error('No field animation setup for ' + target.variant);
     let modelCell;
-    if (clonePath) {
-      const paths = models[donor].map(model => model === relative(target.prefab) ? relative(clonePath) : model).join(',');
+    if (clonePath || lender) {
+      const from = relative((lender || target).prefab), to = relative(clonePath || target.prefab);
+      const paths = models[donor].map(model => model === from ? to : model).join(',');
       if (!modelStrings.has(paths)) modelStrings.set(paths, A.stringCount + modelStrings.size);
       modelCell = Buffer.alloc(4);
       modelCell.writeUInt32LE(modelStrings.get(paths));

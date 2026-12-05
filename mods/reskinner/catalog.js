@@ -267,14 +267,21 @@ function build(A, { log = () => {} }) {
     const r = rows.find((x) => x.id === cid && new RegExp(`^pre_1_\\d{2}_${cid}$`).test(x.variant));
     if (r) r.kind = 'default';
   }
+  // An outfit with no unit row of its own (the Starborn's wardrobe outfits: the player changes
+  // clothes on the same unit) borrows its character's default unit, with only the model changed.
+  for (const r of rows) {
+    if (r.units.length || r.kind !== 'alternate') continue;
+    const d = rows.find((x) => x.id === r.id && x.kind === 'default' && x.units.length && x.body === r.body && x.animation === r.animation);
+    if (d) r.borrows = d.variant;
+  }
   // what can replace what (both need a unit row: the swap is made in the unit table)
-  for (const s of rows) s.targets = s.units.length ? rows.filter((t) => t.units.length && compatible(s, t)).map((t) => t.variant) : [];
+  for (const s of rows) s.targets = s.units.length ? rows.filter((t) => (t.units.length || t.borrows) && compatible(s, t)).map((t) => t.variant) : [];
   log(`Reskinner catalog: ${names.size} characters, ${rows.length} complete appearances (${skipped} incomplete prefabs left out).`);
   for (const u of unavailable) log(`  left out: ${u.name} ${u.outfit || u.kind} (${u.variant}): ${u.reason}`);
   return {
     schema: SCHEMA,
     unavailable,
-    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, targets: r.targets })),
+    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, ...(r.borrows ? { borrows: r.borrows } : {}), targets: r.targets })),
   };
 }
 

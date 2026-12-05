@@ -19,7 +19,7 @@ const childProcess = require('child_process');
 
 const APPEARANCE = /^[A-Za-z0-9_.-]{1,120}$/;
 const OUTFIT = /^(?:v:[A-Za-z0-9_.-]{1,120}|e:[A-Za-z0-9_.-]{1,120}#\d{1,4})$/; // e: a custom version, <variant>#<n>
-const CATALOG_VERSION = 4; // bump when catalog.js changes what it lists
+const CATALOG_VERSION = 5; // bump when catalog.js changes what it lists (5: outfits that borrow a unit)
 const MODEL_VERSION = 2; // bump when models.js changes the previews (2: 256 px textures)
 const MODELS_CAP = 100 * 1024 * 1024; // preview files kept (least recently shown removed first)
 const PREVIEW_IDLE = 60 * 1000; // preview workers close this long after the last request
@@ -241,7 +241,8 @@ async function prepare({ settings, dir, log, progress = () => {} }) {
   return result(stage.dir, [field, stage.cutin, ...custom].filter(Boolean));
 }
 
-const STAGE_VERSION = 20; // 20: an alternate outfit keeps its own field animation setup (its hair)
+const STAGE_VERSION = 21; // 21: outfits without a unit row (the Starborn's wardrobe)
+// 20: an alternate outfit keeps its own field animation setup (its hair)
 const MODBUILD_VERSION = 4; // bump when modbuild.js changes what it builds
 
 const planOf = (d) => {

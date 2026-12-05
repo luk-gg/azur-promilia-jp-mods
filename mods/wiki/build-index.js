@@ -190,8 +190,17 @@ function build({ buf, text, translate, td }) {
   const items = byId('common_item');
   const currencies = byId('currency');
   /** A link part to an item or currency: { r, n, c?, ic } */
+  const kiboRows = byId('pet');
   const ref = (type, id, count) => {
     id = Number(id);
+    if (Number(type) === 30) { // a Kibo
+      const p = kiboRows.get(id);
+      const part = { r: `Kibo:${id}`, n: p && real(p.name) ? tr(p.name) : `#${id}` };
+      if (count !== undefined) part.c = Number(count);
+      const ic = p && firstIcon(p.petIcon);
+      if (ic) part.ic = ic;
+      return part;
+    }
     const cur = Number(type) === 10;
     const r = cur ? currencies.get(id) : items.get(id);
     const part = { r: `${cur ? 'Currency' : r && foodIds.has(id) ? 'Food' : 'Item'}:${id}`, n: r && real(r.name) ? tr(r.name) : `#${id}` };
@@ -332,6 +341,9 @@ function build({ buf, text, translate, td }) {
   const blessings = groupBy('talent_rank', 'heroId');
   const runes = byId('talent_rune');
   const bondInfo = groupBy('hero_favorability_info', 'heroId');
+  // the character's Profile Kibo: given at a bond level (unlockCondition 13000#<hero>#<level>)
+  const profileKibo = byId('char_kibo');
+  const bondKibo = new Map(); // Kibo id → the characters whose bond gives it, for the Kibo's sources
   const bondExp = new Map(T('hero_favorability_exp').map((r) => [r.favorabilityLevel, r.favorabilityExp]));
   const gifts = T('hero_favorability_gift');
   const templateValue = byId('template_value');
@@ -389,15 +401,26 @@ function build({ buf, text, translate, td }) {
     const blessRewards = { cols: [`${tr('星祝')} level`, 'Reward'], rows: T('talent_rank_reward').sort((a, b) => a.level - b.level).map((r) => [String(r.level), refs(r.item)]) };
 
     const bond = (bondInfo.get(h.id) || []).sort((a, b) => a.favorabilityLevel - b.favorabilityLevel);
+    const pk = profileKibo.get(h.id);
+    const pkCond = pk ? list(pk.unlockCondition).map((c) => String(c).split('#')).find((c) => c[0] === '13000') : null;
+    const pkLevel = pkCond ? Number(pkCond[2]) : 0;
+    for (const r of list(pk && pk.unlockReward).map((x) => String(x).split('#')).filter((x) => x[0] === '30')) {
+      const id = Number(r[1]);
+      if (!bondKibo.has(id)) bondKibo.set(id, []);
+      bondKibo.get(id).push({ r: `Character:${h.id}`, ic: `UI/Icon/HeroM/tex_icon_hero_m_${h.id}.png`, n: `${tr(h.name)} bond Lv ${pkLevel}` });
+    }
     const bondTable = {
-      cols: ['Level', 'Affinity needed', 'Unlocks', 'Bonus', 'Reward'],
-      rows: bond.map((b) => [
+      // hero_favorability_exp: the affinity from each level to the next (bond starts at 0; 0 at the top level)
+      cols: ['Level', 'Affinity to next', 'Unlocks', 'Bonus', 'Reward'],
+      rows: [...(bondExp.get(0) ? [['0', num(bondExp.get(0)), '', [], []]] : []), ...bond.map((b) => [
         String(b.favorabilityLevel),
-        bondExp.has(b.favorabilityLevel - 1) ? num(bondExp.get(b.favorabilityLevel - 1)) : '',
+        bondExp.get(b.favorabilityLevel) ? num(bondExp.get(b.favorabilityLevel)) : '',
         clean(tr(b.info)).split('\n').map((x) => clean(tr(x))).join('\n'),
         stats(b.levelUpAttribute),
-        refs(b.reward),
-      ]),
+        b.favorabilityLevel === pkLevel && pk.unlockReward
+          ? [...refs(b.reward), ...(refs(b.reward).length ? [' '] : []), ...refs(pk.unlockReward), ' (Profile Kibo)']
+          : refs(b.reward),
+      ])],
     };
     const giftTable = {
       cols: ['Gift', 'Affinity'],
@@ -458,13 +481,65 @@ function build({ buf, text, translate, td }) {
   const duelTags = byId('kibo_duel_tag');
   const colors = byId('pet_color', 'starcolorId');
   const eggs = T('pet_egg');
+  // Kibo id → the eggs that can hatch it: egg_poolitem (one row per egg) names up to four
+  // egg_pooltype pools and a guaranteed group, each a list of petId#weight
+  const hatchedBy = new Map();
+  {
+    const pools = byId('egg_pooltype');
+    const eggIds = new Set(eggs.map((e) => e.id));
+    const pick = (list, egg) => String(list || '').split('|').map((x) => x.split('#').map(Number)).forEach(([id, w]) => {
+      if (!id || !w) return;
+      if (!hatchedBy.has(id)) hatchedBy.set(id, new Set());
+      hatchedBy.get(id).add(egg);
+    });
+    for (const r of T('egg_poolitem')) {
+      if (!eggIds.has(r.id)) continue;
+      for (const k of ['kipopool1', 'kipopool2', 'kipopool3', 'kipopool4']) if (r[k] && pools.get(r[k])) pick(pools.get(r[k]).poolTypeProb, r.id);
+      pick(r.guaranteegroup4, r.id);
+    }
+  }
   const mounts = byId('mount');
   const mountSpeeds = T('mount_speed').sort((a, b) => a.id - b.id);
   const speedWeight = mountSpeeds.reduce((n, s) => n + s.weight, 0);
-  // the speed shown in the game (0-2000) spans the rolls 92%-110% (mount_speed)
-  const speedLow = mountSpeeds.length ? mountSpeeds[0].min : 9200;
-  const speedHigh = mountSpeeds.length ? mountSpeeds[mountSpeeds.length - 1].max : 11000;
-  const speedOf = (roll) => Math.round(((roll - speedLow) / (speedHigh - speedLow)) * 2000);
+  // A mount's speed is its base speed (per Kibo and way of moving) times the roll it got (mount_speed,
+  // x0.92-x1.10; mount.isFixedspeed: always x1.00). The base speeds are not in the game's tables;
+  // these are the published ones (Nexon's KR rate notice), matched to the Kibo by dex number.
+  //   [run, flight, swim]
+  const MOUNT_BASE = {
+    // run 800: Luporime, Ur, Corovulpe, Gurumonk, Heavylo
+    500022: [800], 500072: [800], 500260: [800], 500131: [800], 500468: [800],
+    // run 850: Taurick, Galtigar; 900: Leoburn, Radiva
+    500246: [850], 500256: [850], 500216: [900], 500168: [900],
+    // run 750: Giganshaula, Striyak, Foundy, King Raga; 700: Breios, Salamand, Harcha, Granzalos, Firock
+    500042: [750], 500082: [750], 500209: [750], 500231: [750],
+    500039: [700], 500058: [700], 500120: [700], 500053: [700], 500212: [700],
+    // run 650: Boaraga, Magmalos; 600: Owlnighter, Clodime, Kaea; 550: Trango, Gayak, Whoappo, Larappo; 500: Camereus
+    500025: [650], 500085: [650], 500355: [600], 500399: [600], 500752: [600],
+    500206: [550], 500134: [550], 500358: [550], 500820: [550], 500035: [500],
+    // run + flight: Azudran, Wingriff, Royle, Drablaze
+    500026: [750, 750], 500056: [800, 750], 500309: [850, 699.98], 500766: [850, 807.5],
+    // run + swim: Master Beaver, Searock, Frogremi, Maelshark
+    500263: [700, 0, 840], 500098: [650, 0, 650], 500370: [600, 0, 780], 500295: [650, 0, 910],
+    // flight: Scarleck, Skyhawk, Pamora, Phantomfly, Vespervamp, Kukulk, Cheshabat, Homiro
+    500158: [0, 550], 500065: [0, 550], 500296: [0, 550], 500185: [0, 700], 500360: [0, 700],
+    500306: [0, 650], 500181: [0, 500], 500606: [0, 450],
+    // flight: Birdling 300 (the prologue one 350), Cabbird 350 (the prologue one 400); flight + swim: Staray
+    500023: [0, 300], 500297: [0, 350], 500024: [0, 350], 500298: [0, 400], 500068: [0, 550, 799.98],
+  };
+  const MOVES = ['Run', 'Flight', 'Swim'];
+  const mountSpeed = (mount) => {
+    const base = (MOUNT_BASE[mount.id] || []).map((v, i) => [MOVES[i], v]).filter(([, v]) => v);
+    const at = (roll) => base.length ? Math.floor((base[0][1] * roll) / 10000) : roll / 10000;
+    return {
+      base: base.map(([m, v]) => [m, String(v)]),
+      fixed: mount.isFixedspeed === 1,
+      // [range (base speed x roll when known, else the multiplier), multiplier, probability]
+      speeds: mount.isFixedspeed === 1 ? [] : mountSpeeds.map((s) => [
+        base.length ? `${at(s.min)}~${at(s.max)}` : `${at(s.min).toFixed(3)}~${at(s.max).toFixed(3)}`,
+        `×${(s.min / 10000).toFixed(3)}~${(s.max / 10000).toFixed(3)}`,
+        `${((s.weight / speedWeight) * 100).toFixed(2)}%`]),
+    };
+  };
   const letterIcon = (l) => ({ ic: `UI/Icon/PetScore/tex_icon_attr_petscore_${l.toLowerCase()}.png`, n: l });
   const gradeIcon = (l) => ({ ic: `UI/Icon/PetScore/tex_icon_petscore_${l.toUpperCase()}.png`, n: l });
   const FORM = { variant: `${UI}PetBox/Radar/tex_pet_icon_yise.png`, starlight: `${UI}PetBox/Radar/tex_pet_icon_xuancai.png`, shiny: `${UI}PetBox/Radar/tex_pet_icon_shanguang.png` };
@@ -545,6 +620,9 @@ function build({ buf, text, translate, td }) {
     const wsLevels = [0, ...groups.map((g) => ws.filter((n) => n.group <= g).reduce((s, n) => s + (Number(n.skillParam) || 0), 0))];
 
     // farm work: jobs with their rating range, buildings for this size, talents
+    // pet_home_talent.laborScoreLimit is the range at world level 1; a Kibo obtained at a higher
+    // world level rolls in a raised range (Nexon's KR rate notice: the same offsets for every Kibo)
+    const WORLD_TIERS = [['1', 0, 0], ['2', 2, 3], ['3', 9, 11], ['4–7', 15, 18]];
     let farm = null;
     if (home) {
       const size = home.sizeType;
@@ -564,13 +642,16 @@ function build({ buf, text, translate, td }) {
               const v = e && e[params[n]];
               return v ? `+${+(v / 100).toFixed(1)}%` : '';
             };
-            const range = (n) => (lo ? eff(lo, n) + (hi && hi !== lo ? ` → ${eff(hi, n)}` : '') : '');
+            const top = hi && hi !== lo ? hi + WORLD_TIERS[WORLD_TIERS.length - 1][2] : 0;
+            const range = (n) => (lo ? eff(lo, n) + (top ? ` → ${eff(Math.min(top, efficiency.size), n)}` : '') : '');
             const names = String(j[`buildingNamePetSize${size}`] || '').split(/\n|\|/).filter(real).map((x) => clean(tr(x)));
             const iconsOf = list(String(j[`buildingIconPetSize${size}`] || '').split(',').join('|'));
             return {
               n: tr(j.name),
               ic: firstIcon(j.icon),
               rating: lo ? (hi && hi !== lo ? `${lo}–${hi}` : String(lo)) : '',
+              // [world level, rating range] when the rating is rolled
+              tiers: lo && hi && hi !== lo ? WORLD_TIERS.map(([w, a, b]) => [w, `${lo + a}–${hi + b}`]) : [],
               // a text of several lines has one line per parameter, each with its own {0}
               effect: clean(tr(j.desc))
                 .split('\n')
@@ -614,12 +695,18 @@ function build({ buf, text, translate, td }) {
       icons: { variant: { ic: FORM.variant }, starlight: { ic: FORM.starlight }, shiny: { ic: FORM.shiny } },
     };
 
-    // where it comes from: caught, its own egg, evolved (which Kibo the element eggs hatch is
-    // decided by drop pools the tables do not spell out, so they are left out)
+    // where it comes from: caught, the eggs that can hatch it, evolved, a character's bond
     const sources = [];
     if (p.IsCatch) sources.push('Catching');
-    for (const e of eggs.filter((x) => x.name === `${p.name}のタマゴ`)) sources.push({ ic: firstIcon(e.eggImg), n: tr(e.name) });
+    const from = hatchedBy.get(p.id) || new Set();
+    const eggNames = new Set(); // some eggs share a name (and look)
+    for (const e of eggs.filter((x) => from.has(x.id) || x.name === `${p.name}のタマゴ`)) {
+      if (eggNames.has(tr(e.name))) continue;
+      eggNames.add(tr(e.name));
+      sources.push({ ic: firstIcon(e.eggImg), n: tr(e.name) });
+    }
     if (evolvesFrom.has(p.id)) sources.push('Evolution');
+    for (const c of bondKibo.get(p.id) || []) sources.push(c);
 
     add({
       t: 'Kibo',
@@ -662,7 +749,7 @@ function build({ buf, text, translate, td }) {
         skills: {
           combat,
           duel: { tags: duelTagList, skills: duelSkills },
-          mount: mountSkill.length || mount ? { skills: mountSkill, type: mount ? tr(mount.moveDesc) : '', speeds: mountSpeeds.map((s) => [`${speedOf(s.min)}~${speedOf(s.max)}`, `×${(s.min / 10000).toFixed(3)}~${(s.max / 10000).toFixed(3)}`, `${((s.weight / speedWeight) * 100).toFixed(2)}%`]) } : null,
+          mount: mountSkill.length || mount ? { skills: mountSkill, type: mount ? tr(mount.moveDesc) : '', ...(mount ? mountSpeed(mount) : { base: [], fixed: false, speeds: [] }) } : null,
           farm,
         },
         wellspring: groups.length ? { lv: [0, ...groups], skill: wsLevels } : null,
