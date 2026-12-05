@@ -144,8 +144,11 @@ function window({ electron, modDir, dataDir, dir, settings, log }) {
       const score = !first ? 3 : byNo || name.startsWith(first) ? 0 : name.includes(first) ? 1 : words.every((w) => name.includes(w)) ? 1 : 2;
       out.push({ i, t: e.t, ic: e.ic, n: e.n, no: e.no, tg: e.tg || [], hit: words.every((w) => name.includes(w)) ? null : hit(e, words), score });
     });
-    out.sort((a, b) => a.score - b.score || a.n.length - b.n.length || a.n.localeCompare(b.n));
-    return out.slice(0, 80);
+    // Kibo in book order (equally good matches), the ones without a number after
+    const no = (r) => (r.t === 'Kibo' ? r.no || 1e9 : 0);
+    out.sort((a, b) => a.score - b.score || no(a) - no(b) || a.n.length - b.n.length || a.n.localeCompare(b.n));
+    // the Kibo tab lists the whole book
+    return type === 'Kibo' ? out : out.slice(0, 80);
   }
 
   // where the window was left (wiki-window.json), kept between runs; a place no longer on any
