@@ -16,10 +16,11 @@ const iconCandidates = (id) => [
   ...ICON_ROOTS.map((r) => ({ path: `${r}HeroM/tex_icon_hero_m_${id}.png`, face: false })),
 ];
 // The square of a face icon shown in the round frame (a share of the texture, from its top): the
-// face sits in the upper middle of the texture, which fades out toward its edges.
-const FACE = { size: 0.78, top: 0.06 };
+// face sits in the upper middle of the texture, which fades out toward its edges; a close crop of
+// it, so the face fills the small round icon.
+const FACE = { size: 0.6, top: 0.14 };
 
-/** Character icons (64 px PNGs) into `out`: <id>.png, or <id>.none when the game has none. */
+/** Character icons (128 px PNGs) into `out`: <id>.png, or <id>.none when the game has none. */
 function icons(A, ids, out) {
   const textures = require('./textures');
   fs.mkdirSync(out, { recursive: true });
@@ -48,7 +49,7 @@ function icons(A, ids, out) {
         const side = Math.round(Math.min(image.w, image.h) * FACE.size);
         r = { x: Math.round((image.w - side) / 2), y: Math.max(0, image.h - side - Math.round(image.h * FACE.top)), width: side, height: side };
       }
-      fs.writeFileSync(path.join(out, `${id}.png`), textures.png(crop(image, r, 64)));
+      fs.writeFileSync(path.join(out, `${id}.png`), textures.png(crop(image, r, 128)));
       made++;
     } catch (e) {
       fs.writeFileSync(path.join(out, `${id}.none`), String(e.message));

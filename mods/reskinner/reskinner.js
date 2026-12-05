@@ -1195,11 +1195,11 @@ const calls = {
   /** Character icons (face close-ups) as PNG bytes, { <character id>: bytes | null }, made once from the game. */
   async icons({ dir, log }, ids) {
     const { own } = where(dir);
-    const out = path.join(own, 'faces');
+    const out = path.join(own, 'faces2'); // 2: closer and sharper
     const wanted = (Array.isArray(ids) ? ids : []).map(String).filter((id) => /^\d{1,12}$/.test(id));
     const missing = wanted.filter((id) => !fs.existsSync(path.join(out, `${id}.png`)) && !fs.existsSync(path.join(out, `${id}.none`)));
     if (missing.length) {
-      fs.rmSync(path.join(own, 'icons'), { recursive: true, force: true }); // the earlier bust icons
+      for (const old of ['icons', 'faces']) fs.rmSync(path.join(own, old), { recursive: true, force: true }); // earlier icons
       await work(dir, 'icons', { ids: missing, out }, log);
     }
     const result = {};
