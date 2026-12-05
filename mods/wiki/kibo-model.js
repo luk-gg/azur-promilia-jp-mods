@@ -46,6 +46,22 @@ function hiddenMeshes(A, b) {
 }
 
 /**
+ * The parts' effect meshes (mesh_bodyeffect: Rainy's glowing water, an additive effect shader the
+ * viewer cannot draw; as a plain mesh it would hide the body under a white shell).
+ */
+function effectMeshes(A, parts) {
+  const out = [];
+  for (const asset of parts) {
+    const b = A.at(asset);
+    for (const o of b.objects) {
+      if (o.cls !== 114) continue;
+      for (const md of A.read(b, o).meshDatas || []) if (/effect/i.test(md.meshName || '')) out.push(md.meshName);
+    }
+  }
+  return out;
+}
+
+/**
  * Bones the Kibo's Idle animation shrinks away (a constant scale near 0, e.g. Krisha's wheat), as
  * Map(crc32 of the bone path -> that scale) for models.js; null when there are none.
  */
@@ -245,7 +261,7 @@ function kiboModel(A, { prefab, variants = [], modDir }) {
     if (look.body && v.body.diffuseName && v.body.diffuseName !== look.body.diffuseName) alt.diffuse = looks(A, tx, vb, vd, { parts }).body.diffuse;
     return alt;
   });
-  return { glb, body: look.body || null, starlit: look.starlit || null, variants: alts, hidden: hiddenMeshes(A, b) };
+  return { glb, body: look.body || null, starlit: look.starlit || null, variants: alts, hidden: [...hiddenMeshes(A, b), ...effectMeshes(A, parts)] };
 }
 
 module.exports = { open, kiboModel, starlitTexture };

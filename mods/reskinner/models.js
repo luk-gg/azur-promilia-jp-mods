@@ -192,13 +192,15 @@ function exportGlb(A, parts, opts = {}) {
   const { meshes, world, byPath } = collect(A, parts, opts.boneScales);
 
   const out = { prims: [], images: [], materials: [], textureOf: new Map(), params: matParams(A, opts.prefab) };
+  const face = faceWeights(A, opts.prefab);
   for (const { b, md, partType } of meshes) {
     const ref = A.resolve(b, md.mesh);
     if (!ref) continue;
     const mesh = A.read(ref.b, ref.obj);
     const vd = vertexData(A, ref.b, mesh);
-    const pos = vd.read(0);
+    let pos = vd.read(0);
     if (!pos) continue;
+    if (face) pos = shaped(mesh, pos, face);
     const nrm = vd.read(1);
     const uv = vd.read(4);
     const uvDims = vd.dims(4);
@@ -597,6 +599,80 @@ function pack(doc, chunks, length) {
 }
 
 /**
+ * The character's resting face: its idle face animation's blend shape weights, Map(shape name hash
+ * -> weight, 0-100), or null. The Starborn rest with mouth_daily (their mouth's base shape is a
+ * pucker); most characters rest on their base shapes. Constant and first-frame (dense) values.
+ */
+function faceWeights(A, prefab) {
+  const id = prefab && (/\/pre_\d+_\d+_(\d+)((?:_[a-z]+\d*)?)\.prefab$/.exec(prefab) || null);
+  if (!id) return null;
+  const root = 'Assets/Arts/Character/Animation/3C/';
+  const IDLE = /\/(Head|Face)\/[^/]+\/anim_[^/@]+@([^/@]*_)?Idle\.anim$/;
+  let clipPath = null;
+  for (const dir of [`${root}${id[1]}${id[2]}/`, `${root}${id[1]}/`]) {
+    for (const p of A.paths.keys ? A.paths.keys() : A.paths) {
+      if (p.startsWith(dir) && IDLE.test(p) && (!clipPath || p.length < clipPath.length)) clipPath = p;
+    }
+    if (clipPath) break;
+  }
+  if (!clipPath) return null;
+  try {
+    const b = A.at(clipPath);
+    const o = b.objects.find((x) => x.cls === 74);
+    const c = o && A.read(b, o);
+    const clip = c && c.m_MuscleClip.m_Clip.data;
+    if (!clip) return null;
+    const streamed = clip.m_StreamedClip.curveCount;
+    const dense = clip.m_DenseClip.m_CurveCount;
+    const first = clip.m_DenseClip.m_SampleArray || [];
+    const constant = clip.m_ConstantClip.data || [];
+    const SIZE = { 1: 3, 2: 4, 3: 3, 4: 3 }; // transform position, rotation, scale, euler
+    const out = new Map();
+    let at = 0;
+    for (const g of c.m_ClipBindingConstant.genericBindings || []) {
+      const type = Number(g.typeID);
+      if (type === 137 && at >= streamed) {
+        const v = at < streamed + dense ? first[at - streamed] : constant[at - streamed - dense];
+        if (Number(v)) out.set(Number(g.attribute) >>> 0, Number(v));
+      }
+      at += type === 4 ? SIZE[Number(g.attribute)] || 1 : 1;
+    }
+    return out.size ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A mesh's positions with the face weights' blend shapes added (a copy; the same array when none
+ * apply). The normals stay: the shapes' normal changes shade the cheeks in dark smears here.
+ */
+function shaped(mesh, pos, weights) {
+  const s = mesh.m_Shapes;
+  const channels = (s && s.channels) || [];
+  let P = pos;
+  for (const ch of channels) {
+    const w = weights.get(ch.nameHash >>> 0);
+    if (!w || !ch.frameCount) continue;
+    // the frame at or above the weight (a single full frame for these faces), scaled
+    let f = ch.frameIndex;
+    while (f < ch.frameIndex + ch.frameCount - 1 && s.fullWeights[f] < w) f++;
+    const shape = s.shapes[f];
+    const k = w / (s.fullWeights[f] || 100);
+    if (!shape) continue;
+    if (P === pos) P = Float32Array.from(pos);
+    for (let i = shape.firstVertex; i < shape.firstVertex + shape.vertexCount; i++) {
+      const v = s.vertices[i];
+      const at = v.index * 3;
+      P[at] += v.vertex.x * k;
+      P[at + 1] += v.vertex.y * k;
+      P[at + 2] += v.vertex.z * k;
+    }
+  }
+  return P;
+}
+
+/**
  * What the game sets on a character's materials at runtime (its prefab's CustomMatParamAsset):
  * [{ partType (a mask of part types), renderers (mesh names, none = all), colors: Map, textures:
  * Map(name -> texture ref), floats: Map }], or [] (no prefab, or none there).
@@ -684,6 +760,14 @@ function material(A, b, pptr, out, use = {}) {
         // blue its rim
         const eye = slot === '_DiffuseMap' && !tinted && floats.get('_UseDiffuse') === 0 && colors.has('_ColorMin') && colors.has('_ColorMax');
         if (eye) eyeColors(image.rgba, colors, floats);
+        // an eye's highlights (the white glints), added over it
+        if (slot === '_DiffuseMap' && envs.has('_HighLightTex1')) {
+          for (const k of [1, 2, 3]) {
+            const h = texOf(`_HighLightTex${k}`);
+            const strength = floats.has(`_HighlightIntensity${k}`) ? floats.get(`_HighlightIntensity${k}`) : 1;
+            if (h && strength > 0) addLight(A, h, image, Math.min(strength, 1.5));
+          }
+        }
         // a face's makeup: its dye map's red, green and blue mark where each dye colour goes
         const dye = texOf('_DyeingTex');
         if (dye && colors.has('_DyeingColorR')) dyeColors(A, dye, image, ['_DyeingColorR', '_DyeingColorG', '_DyeingColorB'].map((k) => colors.get(k)), DYE_STRENGTH);
@@ -718,6 +802,10 @@ function material(A, b, pptr, out, use = {}) {
       // the toon shadow tone: the dark end of the ramp's first (skin) row (v = 0); previews shade with it
       const shade = average(rampImage, 0, rampImage.w >> 3, 0, 1);
       entry.extras = { shade: shade.map((v) => Math.round(v * 1000) / 1000) };
+      // a face (shaded in the game by its SDF map, evenly lit from the front) is not toon-shaded:
+      // a shadow edge from its surface would cross the cheeks
+      const ilm = texOf('_ILMMap');
+      if (ilm && /sdf/i.test(A.read(ilm.b, ilm.obj).m_Name || '')) entry.extras.shade = [1, 1, 1];
       // a flat colour map (dropped): the average of the shading ramp's lit half
       if (!entry.pbrMetallicRoughness.baseColorTexture && !isSkin) {
         entry.pbrMetallicRoughness.baseColorFactor = average(rampImage, rampImage.w >> 1, rampImage.w, 0, rampImage.h).concat(1);
@@ -764,6 +852,24 @@ function dyeColors(A, dye, image, tints, strength) {
         rgba[i + 1] = Math.round(rgba[i + 1] * (1 - k + k * t.g));
         rgba[i + 2] = Math.round(rgba[i + 2] * (1 - k + k * t.b));
       });
+    }
+  }
+}
+
+/** Adds a glow map (an eye highlight) to a decoded image, in place, times `strength`. */
+function addLight(A, ref, image, strength) {
+  const tv = A.read(ref.b, ref.obj);
+  const data = pixelsOf(A, ref.b, tv);
+  const level = textures.previewLevel(tv.m_Width, tv.m_Height, tv.m_MipCount, image.w);
+  const light = data && textures.decode(tv.m_TextureFormat, data, tv.m_Width, tv.m_Height, level);
+  if (!light) return;
+  const { rgba, w, h } = image;
+  for (let y = 0; y < h; y++) {
+    const ly = Math.min(light.h - 1, Math.floor((y * light.h) / h));
+    for (let x = 0; x < w; x++) {
+      const li = (ly * light.w + Math.min(light.w - 1, Math.floor((x * light.w) / w))) * 4;
+      const i = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) rgba[i + c] = Math.min(255, Math.round(rgba[i + c] + light.rgba[li + c] * strength));
     }
   }
 }
