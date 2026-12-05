@@ -19,6 +19,8 @@ const CUTOUT = /eyebrow|eyelash|trans/i;
 // a face's dye map: red is the eyelid line, green the soft shading around the eyes (lit by the
 // game's lighting, too strong baked in whole), blue the lips
 const DYE_STRENGTH = [1, 0.3, 1];
+// eye meshes (mesh_eyel, mesh_eyer)
+const EYE = /^mesh_eye[lr]?$/i;
 // an outfit colour map's alpha is a material id; skin is 38 (of 255)
 const SKIN_ALPHA = [30, 46];
 const PREVIEW_TEXTURE = 256; // largest texture side in a preview (a mip level up to it); the edit project keeps 2048
@@ -597,7 +599,7 @@ function pack(doc, chunks, length) {
 /**
  * What the game sets on a character's materials at runtime (its prefab's CustomMatParamAsset):
  * [{ partType (a mask of part types), renderers (mesh names, none = all), colors: Map, textures:
- * Map(name -> texture ref) }], or [] (no prefab, or none there).
+ * Map(name -> texture ref), floats: Map }], or [] (no prefab, or none there).
  */
 function matParams(A, prefab) {
   if (!prefab) return [];
@@ -617,10 +619,12 @@ function matParams(A, prefab) {
       const out = [];
       for (const d of A.read(r.b, r.obj).data || []) {
         const rule = (e) => ({ partType: e.partType | 0, renderers: e.rendererNames || [] });
-        for (const c of d.customColors || []) out.push({ ...rule(c), colors: new Map([[c.key, c.value]]), textures: new Map() });
+        const none = { colors: new Map(), textures: new Map(), floats: new Map() };
+        for (const c of d.customColors || []) out.push({ ...rule(c), ...none, colors: new Map([[c.key, c.value]]) });
+        for (const f of d.customFloats || []) out.push({ ...rule(f), ...none, floats: new Map([[f.key, +f.value]]) });
         for (const t of d.customTextures || []) {
           const tex = String(t.value.m_PathID) !== '0' && A.resolve(r.b, t.value);
-          if (tex) out.push({ ...rule(t), colors: new Map(), textures: new Map([[t.key, tex]]) });
+          if (tex) out.push({ ...rule(t), ...none, textures: new Map([[t.key, tex]]) });
         }
       }
       return out;
@@ -632,7 +636,9 @@ function matParams(A, prefab) {
 /** The glTF material index of a Unity material (made once per material and runtime overrides). */
 function material(A, b, pptr, out, use = {}) {
   const ref = pptr && A.resolve(b, pptr);
-  const rules = (out.params || []).filter((p) => (p.partType & use.partType) && (!p.renderers.length || p.renderers.includes(use.renderer)));
+  // the eyes sit in the lashes' part but take the eye (16) settings
+  const partType = (use.partType | 0) | (EYE.test(use.renderer || '') ? 16 : 0);
+  const rules = (out.params || []).filter((p) => (p.partType & partType) && (!p.renderers.length || p.renderers.includes(use.renderer)));
   const key = (ref ? `${ref.b.id}/${ref.obj.pathId}` : 'none') + (rules.length ? `|${use.partType}|${use.renderer}` : '');
   if (out.textureOf.has(key)) return out.textureOf.get(key);
   const entry = { pbrMetallicRoughness: { metallicFactor: 0, roughnessFactor: 0.8 }, doubleSided: true };
@@ -641,6 +647,7 @@ function material(A, b, pptr, out, use = {}) {
     entry.name = mat.m_Name;
     const envs = new Map((mat.m_SavedProperties.m_TexEnvs || []).map((e) => [e.first, e.second]));
     const colors = new Map((mat.m_SavedProperties.m_Colors || []).map((e) => [e.first, e.second]));
+    const floats = new Map((mat.m_SavedProperties.m_Floats || []).map((e) => [e.first, +e.second]));
     // a texture slot's texture (null when empty); the runtime overrides win, for the properties
     // the material's shader has (the game sets them on every renderer of the part: an eye ignores
     // the face map)
@@ -648,6 +655,7 @@ function material(A, b, pptr, out, use = {}) {
     for (const r of rules) {
       for (const [k, c] of r.colors) if (colors.has(k)) colors.set(k, c);
       for (const [k, t] of r.textures) if (envs.has(k)) given.set(k, t);
+      for (const [k, f] of r.floats) if (floats.has(k)) floats.set(k, f);
     }
     const texOf = (name) => given.get(name) || (envs.has(name) && String(envs.get(name).m_Texture.m_PathID) !== '0' ? A.resolve(ref.b, envs.get(name).m_Texture) : null);
     let slot = BASE_COLOR.find((s) => texOf(s));
@@ -672,6 +680,10 @@ function material(A, b, pptr, out, use = {}) {
         // the hair diffuse holds a red-channel tint ramp, not final colours
         const tinted = slot === '_DiffuseMap' && colors.has('_ColorMinR') && colors.has('_ColorMaxR');
         if (tinted) hairColors(image.rgba, colors.get('_ColorMinR'), colors.get('_ColorMaxR'), colors.get('_PartColor'));
+        // an eye's map is painted (_UseDiffuse 1) or coded: red the iris shade, green its glint,
+        // blue its rim
+        const eye = slot === '_DiffuseMap' && !tinted && floats.get('_UseDiffuse') === 0 && colors.has('_ColorMin') && colors.has('_ColorMax');
+        if (eye) eyeColors(image.rgba, colors, floats);
         // a face's makeup: its dye map's red, green and blue mark where each dye colour goes
         const dye = texOf('_DyeingTex');
         if (dye && colors.has('_DyeingColorR')) dyeColors(A, dye, image, ['_DyeingColorR', '_DyeingColorG', '_DyeingColorB'].map((k) => colors.get(k)), DYE_STRENGTH);
@@ -683,7 +695,7 @@ function material(A, b, pptr, out, use = {}) {
         if (bare && bare.a > 0 && /cloth|ear/i.test(mat.m_Name || '')) skinColors(image.rgba, bare);
         const s = stats(image.rgba);
         coverage = s.opaque > 0.25;
-        flat = !tinted && s.range < 24;
+        flat = !tinted && !eye && s.range < 24;
         if (!(flat && envs.has('_ColorRamp'))) {
           out.images.push(textures.png(out.topDown ? flipRows(image) : image));
           entry.pbrMetallicRoughness.baseColorTexture = { index: out.images.length - 1 };
@@ -805,6 +817,29 @@ function stats(rgba) {
     range = Math.max(range, hi - lo);
   }
   return { opaque: opaque / n, range };
+}
+
+/**
+ * An eye's coded map, as the eye shader reads it: red is the iris shade, from _ColorMin to
+ * _ColorMax between _Min and _Max (and darkens it towards the pupil); green and blue blend in
+ * _ColorG and _ColorB.
+ */
+function eyeColors(rgba, colors, floats) {
+  const C = (k) => { const c = colors.get(k); return c ? [c.r, c.g, c.b] : [1, 1, 1]; };
+  const F = (k, d) => (floats.has(k) ? floats.get(k) : d);
+  const L = C('_ColorMin'), H = C('_ColorMax'), G = C('_ColorG'), B = C('_ColorB');
+  const lo = F('_Min', 0), hi = Math.max(F('_Max', 1), lo + 1e-3);
+  const gk = F('_GLerpIntensity', 1), bk = F('_BLerpIntensity', 1);
+  for (let i = 0; i < rgba.length; i += 4) {
+    const r = rgba[i] / 255, g = (rgba[i + 1] / 255) * gk, b = (rgba[i + 2] / 255) * bk;
+    const t = Math.min(1, Math.max(0, (r - lo) / (hi - lo)));
+    for (let c = 0; c < 3; c++) {
+      let v = (L[c] + t * (H[c] - L[c])) * Math.min(1, r * 1.4);
+      v = v * (1 - b) + B[c] * b;
+      v = v * (1 - g) + G[c] * g;
+      rgba[i + c] = Math.round(Math.min(1, Math.max(0, v)) * 255);
+    }
+  }
 }
 
 function hairColors(rgba, low, high, part) {

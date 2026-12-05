@@ -84,7 +84,7 @@ function partAsset(A, part) {
   return null;
 }
 
-function png(A, tx, ref, stats) {
+function png(A, tx, ref) {
   if (!ref) return null;
   const tv = A.read(ref.b, ref.obj);
   let pixels = tv['image data'];
@@ -92,12 +92,6 @@ function png(A, tx, ref, stats) {
   if (!pixels) return null;
   const level = tx.previewLevel(tv.m_Width, tv.m_Height, tv.m_MipCount, MAX_TEXTURE);
   const image = tx.decode(tv.m_TextureFormat, pixels, tv.m_Width, tv.m_Height, level);
-  if (image && stats) {
-    // per channel: whether it is on (255) everywhere, i.e. not a mask
-    const full = [true, true, true, true];
-    for (let i = 0; i < image.rgba.length; i += 4) for (let c = 0; c < 4; c++) if (image.rgba[i + c] < 250) full[c] = false;
-    stats.full = full;
-  }
   return image ? tx.png(image) : null;
 }
 
@@ -194,11 +188,9 @@ function looks(A, tx, b, data, { textures = true, parts = [] } = {}) {
         colors: dyeOn ? colors : null,
       };
       if (textures) {
-        const st = {};
         out.body.diffuse = png(A, tx, diffuse);
-        out.body.dye = dyeOn ? png(A, tx, tex('_DyeingTex'), st) : null;
-        // a dye channel on everywhere is no mask: its colour is left out
-        if (out.body.dye && st.full) out.body.unused = st.full;
+        // a dye channel on everywhere tints the whole body (Fifi's red over a white colour map)
+        out.body.dye = dyeOn ? png(A, tx, tex('_DyeingTex')) : null;
       }
     } else if (d.colorType === 17 && textures) {
       const matRef = d.customMaterials[0] && A.resolve(mp.b, d.customMaterials[0].value);

@@ -175,7 +175,9 @@ section > .sh .ctl input[type=range] { width:110px; accent-color:var(--accent); 
 .statgrid img { width:18px; height:18px; object-fit:contain; }
 .statgrid .v { margin-left:auto; font-weight:600; }
 .note { color:var(--dim); font-size:11px; font-weight:450; }
-section:not(.closed) { margin-bottom:22px; }
+section:not(.closed) { margin-bottom:34px; }
+.statctl { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:10px; color:var(--dim); font-size:12px; font-weight:450; }
+.statctl input[type=range] { width:140px; accent-color:var(--accent); }
 .wsrow { display:flex; align-items:center; gap:10px; margin:0 0 8px; color:var(--dim); font-weight:450; }
 .wsrow input { width:180px; accent-color:var(--accent); }
 .kskill .notes { color:var(--dim); font-size:11px; font-weight:450; }
@@ -787,7 +789,7 @@ function kiboView(e, d) {
     lv.type = 'range';
     lv.disabled = true;
     lv.title = 'Stat values are not available yet';
-    const sctl = el('div');
+    const sctl = el('div', 'statctl');
     sctl.append(letters, el('span', '', 'Kibo Lv'), lv);
     const modes = el('div', 'tabs');
     for (const [name, on] of [['Stat values', false], ['Rank multipliers', true]]) {
@@ -802,7 +804,11 @@ function kiboView(e, d) {
       modes.appendChild(lab);
     }
     draw();
-    d.appendChild(section({ h: 'Stats' }, sctl, [modes, grid]));
+    const body = [sctl, modes, grid];
+    // the rank letters' score ranges go with them
+    const rank = (e.x || []).find((x) => x.h === 'Rank (score)');
+    if (rank && rank.table) body.push(el('div', 'subh', rank.h), table(rank.table));
+    d.appendChild(section({ h: 'Stats' }, null, body));
   }
 
   // Appearances: the 3D model with Variant, Starlit and Shiny as its controls
@@ -816,7 +822,7 @@ function kiboView(e, d) {
     d.appendChild(section({ h: 'Appearances' }, null, out));
   }
 
-  for (const x of e.x || []) d.appendChild(section(x));
+  for (const x of e.x || []) if (!(k.ratings && x.h === 'Rank (score)')) d.appendChild(section(x));
 }
 
 /**
@@ -1444,8 +1450,7 @@ function kvDraw(gl, prog, M, view, look, preset, time, w, h) {
   gl.uniform1f(u.uShinyOn, look.shiny ? 1 : 0);
   gl.uniform3fv(u.uLight, KV_LIGHT);
   const variant = look.variant >= 0 ? M.variants[look.variant] : null;
-  const unused = (M.body && M.body.unused) || [];
-  const dye = new Float32Array(((variant && variant.colors) || (M.body && M.body.colors) || [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]).flatMap((x, i) => (unused[i] ? [1, 1, 1] : x)));
+  const dye = new Float32Array(((variant && variant.colors) || (M.body && M.body.colors) || [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]).flat());
   const bind = (unit, tex, loc, has) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, tex);

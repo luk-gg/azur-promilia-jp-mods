@@ -20,7 +20,7 @@ const childProcess = require('child_process');
 const APPEARANCE = /^[A-Za-z0-9_.-]{1,120}$/;
 const OUTFIT = /^(?:v:[A-Za-z0-9_.-]{1,120}|e:[A-Za-z0-9_.-]{1,120}#\d{1,4})$/; // e: a custom version, <variant>#<n>
 const CATALOG_VERSION = 7; // bump when catalog.js changes what it lists (5: outfits that borrow a unit, 6: the Starborn is wardrobe-dressed, 7: the Starborn's default face for previews)
-const MODEL_VERSION = 4; // bump when models.js changes the previews (2: 256 px textures, 3: the game's runtime face maps and colours, 4: hair not cut out, outfit dyes, the Starborn's face)
+const MODEL_VERSION = 5; // bump when models.js changes the previews (2: 256 px textures, 3: the game's runtime face maps and colours, 4: hair not cut out, outfit dyes, the Starborn's face, 5: coded eye colours)
 const MODELS_CAP = 100 * 1024 * 1024; // preview files kept (least recently shown removed first)
 const PREVIEW_IDLE = 60 * 1000; // preview workers close this long after the last request
 
