@@ -2875,7 +2875,7 @@ HPシールド,HP ​Shield
 ふんっ。,Hmph.
 僕に任せて。,Leave it to me.
 ボアラーガ,Boaraga
-アズドラーン,Azudran
+アズドラーン,Drazure
 ツーモ,Tsumo
 ツリィフ,Tsulief
 サラマンド,Salamand
@@ -7795,7 +7795,7 @@ Break ​Efficiency ​+8%."
 精神集中,Mental ​Focus
 タイダレスト系,Tidalest Family
 イグネスト系,Ignest Family
-アズドラーン系,Azudran Family
+アズドラーン系,Drazure Family
 ブレイオス系,Breios Family
 ギガンシャウラ系,Giganshaula Family
 ツルネフィ系,Tsurnefi series
@@ -11150,7 +11150,7 @@ Everlight Icescale Eggs, Everlight Golden Grain Eggs, and Everlight Sweet Rain E
 True to their name, their sharp horns and hard claws pierce an enemy's defenses with ease."
 グランザロスは宝探しの能力に極めて優れ、地中の貴金属や貴重な宝石を掘り出すことができる。飼いならして友情を築ければ、思いがけない富を手にできるかもしれない。ただし時には探し求める宝物が、単に興味を惹かれただけのガラクタにすぎないこともある。,"Granzalos are exceptionally good at treasure hunting, digging precious metals and rare gems from underground. Tame and befriend one, and you may find yourself unexpectedly wealthy. Sometimes, though, its idea of treasure is just a piece of junk that caught its eye."
 "幻想的で優雅な竜族で、ウッドエルフとは非常に親密な関係。
-竜族の血筋ゆえ、キボだけでなく一部の知的種族でさえもアズドラーンを前にすると、本能的に畏敬の念を抱く。","Azudran is an ethereal, graceful dragon with close ties to the Forest Elf people.
+竜族の血筋ゆえ、キボだけでなく一部の知的種族でさえもアズドラーンを前にすると、本能的に畏敬の念を抱く。","Drazure is an ethereal, graceful dragon with close ties to the Forest Elf people.
 Its dragon blood inspires instinctive awe in Kibo and even in some of the sapient peoples who encounter it."
 チョノコはかわいらしい見た目をしていて、攻撃性はない。だが、かわいいチョノコを見かけたからといって、軽はずみな行動は慎むべきだ。そばではボアラーガの大軍がチョノコの安全を見守っているかもしれない。,"Chonoko are adorable and nonaggressive. Even so, don't act rashly just because you've spotted a cute little Chonoko. A whole army of Boaraga might be close by, keeping it safe."
 ホークルの羽毛はとてもふわふわで、特にふたつに分かれたしっぽとトサカは気流の変化を敏感に感じ取ることができる。羽ばたいて飛び立つときに、この『採集器』で風向きを捉え、バランスを取ることができる。,"Hawkle's feathers are wonderfully fluffy. Its forked tail and crest are particularly sensitive to changes in air currents. As it beats its wings to take off, these ""sensors"" tell it which way the wind is blowing and help it keep its balance."
@@ -22124,7 +22124,7 @@ Perhaps Abby and some Kibo have more in common than you'd think..."
 要注意監視ターゲット,One to Watch
 幼いころのアビィは、『貴重な宝石を拾い食いする』、『夢を見ながら木の枝をへし折る』、『キボを脅して遊びに付き合わせる』といった数々の罪状により、要注意監視ターゲットとしてマークされていた。,"As a child, Abby was flagged for close watch on a number of charges, including ""eating precious gems off the ground,"" ""snapping branches in her sleep,"" and ""scaring Kibo into playing with her."""
 先祖返り,Ancestral Throwback
-アズドラーンは竜人の亜種だが、すべての個体が人と竜の姿を自由に行き来できるわけではない。アビィが人形態を獲得したのは、一種の先祖返りとされている。だが、アビィは自分の特異性を特に気にしていないようだ。,"Azudran are a subspecies of dragonkin, but only some can shift freely between human and dragon form. Abby's human form is thought to be a throwback to an ancestral trait. Abby herself doesn't seem particularly concerned about what makes her different."
+アズドラーンは竜人の亜種だが、すべての個体が人と竜の姿を自由に行き来できるわけではない。アビィが人形態を獲得したのは、一種の先祖返りとされている。だが、アビィは自分の特異性を特に気にしていないようだ。,"Drazure are a subspecies of dragonkin, but only some can shift freely between human and dragon form. Abby's human form is thought to be a throwback to an ancestral trait. Abby herself doesn't seem particularly concerned about what makes her different."
 ガキ大将,Leader of the Pack
 村民は口を揃えてこう言う。「子どもと一緒に遊んでると、子どもより夢中になっちゃうんだ」。テララはだれもが認める大人気のガキ大将。そして、当のテララはそれを自慢に思っている。「それって、遊ぶのが一番うまいってことだろ？」,"Every villager says the same thing: ""When she plays with the kids, she gets more carried away than they do."" Terara is the undisputed leader of the pack and proud of it. ""That just means I'm the best at playing, right?"""
 腰に下げた角笛,The Horn at Her Hip
@@ -25920,10 +25920,10 @@ A little bustle like this can be quite nice, can't it?"
 
 想像できないかもしれませんが、小さいころのアズドラーンは、
 雲のような色をしていて、まるで大きな白猫みたいでした……
-ふふっ、成長したいまもかわいいんですけどね。","Azudran are our most dependable companions.
+ふふっ、成長したいまもかわいいんですけどね。","Drazure are our most dependable companions.
 You might call them Yggdrasil's miracle to the Forest Elves.
 
-It might be hard to imagine, but young Azudran
+It might be hard to imagine, but young Drazure
 are the color of clouds, like big white cats...
 Hehe, they're still quite adorable when they grow up, though."
 「努力は必ず報われる」ですね。,"As they say, ""Hard work always pays off."""
@@ -29800,7 +29800,7 @@ Sozanka's Ladders once stood throughout the valley, built to commune with a grea
 シードロの共鳴,Seadro Resonance
 シードロ、シーロックの源脈の育成に使用できる。,Used to develop the Wellspring of Seadro or Searock.
 ラズリンの共鳴,Lazulin Resonance
-ラズリン、ラザドゥーナ、アズドラーンの源脈の育成に使用できる。,"Used to develop the Wellspring of Lazulin, Lazaduna, or Azudran."
+ラズリン、ラザドゥーナ、アズドラーンの源脈の育成に使用できる。,"Used to develop the Wellspring of Lazulin, Lazaduna, or Drazure."
 アイシィの共鳴,Icy Resonance
 アイシィ、アイシエル、フローゼストの源脈の育成に使用できる。,"Used to develop the Wellspring of Icy, Icel, or Frozest."
 キラミィの共鳴,Kirami Resonance
@@ -30970,8 +30970,8 @@ However, in front of close relatives, they may show some arrogance and selfish b
 スーニヤに完全に侵蝕されたオータミット。外見にはスーニヤの侵蝕を受けるまえの特徴がある程度残っており、かつての習性や性格、記憶も一部そのままだ。しかし、生命の在り方そのものはすっかり変わってしまっている。あらゆる面で原生の凶獣とほぼ同一の特性を示す。,"An Autamit completely corrupted by Sunya. It retains some features from before Sunya's Erosion, along with a few old habits, quirks, and memories, but the very nature of its life has changed. In almost every respect, its traits are those of a true fiendbeast."
 狂化レオバーンド,Berserk Leoburn
 スーニヤに完全に侵蝕されたレオバーンド。外見にはスーニヤの侵蝕を受けるまえの特徴がある程度残っており、かつての習性や性格、記憶も一部そのままだ。しかし、生命の在り方そのものはすっかり変わってしまっている。あらゆる面で原生の凶獣とほぼ同一の特性を示す。,"Leoburn, completely eroded by Sunya. His appearance retains some of the traits he had before Sunya's erosion, along with some of his past habits, personality, and memories. However, the very nature of life has completely changed. He exhibits characteristics nearly identical to those of native beasts in every aspect."
-狂化アズドラーン,Berserk Azudran
-スーニヤに完全に侵蝕されたアズドラーン。外見にはスーニヤの侵蝕を受けるまえの特徴がある程度残っており、かつての習性や性格、記憶も一部そのままだ。しかし、生命の在り方そのものはすっかり変わってしまっている。あらゆる面で原生の凶獣とほぼ同一の特性を示す。,"An Azudran completely corrupted by Sunya. It retains some features from before Sunya's Erosion, along with a few old habits, quirks, and memories, but the very nature of its life has changed. In almost every respect, its traits are those of a true fiendbeast."
+狂化アズドラーン,Berserk Drazure
+スーニヤに完全に侵蝕されたアズドラーン。外見にはスーニヤの侵蝕を受けるまえの特徴がある程度残っており、かつての習性や性格、記憶も一部そのままだ。しかし、生命の在り方そのものはすっかり変わってしまっている。あらゆる面で原生の凶獣とほぼ同一の特性を示す。,"An Drazure completely corrupted by Sunya. It retains some features from before Sunya's Erosion, along with a few old habits, quirks, and memories, but the very nature of its life has changed. In almost every respect, its traits are those of a true fiendbeast."
 "蒜絨の飛行能力は比較的弱いが、体から振り落とされる羽粉は刺激臭を放つ。ぶつかったときに羽粉が大量に舞い落ちることでにおいはさらにきつくなる。蒜絨はこの方法を利用して、敵を退けている。
 性格は総じて適当で、大半の時間は土に潜って眠っている。解決困難な事態に遭遇するとあっさりと諦めるため、辰王朝の諺には事なかれ主義の者を蒜絨に喩えることがある。","Garlicfluff isn't a particularly strong flier, but the dust it sheds from its feathers gives off a pungent odor. A collision sends a cloud of dust into the air, making the smell even stronger. Garlicfluff uses this to drive off its enemies.
 Carefree by nature, it spends most of its time buried in the soil asleep. When it runs up against a problem it can't easily solve, it gives up at once. There's a saying in the Chen Dynasty comparing people who would rather avoid trouble to Garlicfluff."
@@ -38561,24 +38561,24 @@ HPのトーテム3,HP Totem 3
 ボアラーガの6種の潜在能力をすべてランクBにする,Raise all 6 of Boaraga's Talents to Rank B
 ボアラーガの6種の潜在能力をすべてランクAにする,Raise all 6 of Boaraga's Talents to Rank A
 ボアラーガの6種の潜在能力をすべてランクSにする,Raise all 6 of Boaraga's Talents to Rank S
-アズドラーンのアクティブスキルを3回発動する,Use Azudran's Active Skill 3 times
-アズドラーンのアクティブスキルを10回発動する,Use Azudran's Active Skill 10 times
-アズドラーンのアクティブスキルを15回発動する,Use Azudran's Active Skill 15 times
-アズドラーンのアクティブスキルを25回発動する,Use Azudran's Active Skill 25 times
-アズドラーンのアクティブスキルを50回発動する,Use Azudran's Active Skill 50 times
-アズドラーンのレベルを30にする,Raise Azudran to Lv. 30
-アズドラーンのレベルを50にする,Raise Azudran to Lv. 50
-アズドラーンのレベルを60にする,Raise Azudran to Lv. 60
-アズドラーンのレベルを70にする,Raise Azudran to Lv. 70
-アズドラーンのレベルを80にする,Raise Azudran to Lv. 80
-アズドラーンのレベルを90にする,Raise Azudran to Lv. 90
-アズドラーンのレベルを100にする,Raise Azudran to Lv. 100
-アズドラーンの6種の潜在能力をすべてランクEにする,Raise all 6 of Azudran's Talents to Rank E
-アズドラーンの6種の潜在能力をすべてランクDにする,Raise all 6 of Azudran's Talents to Rank D
-アズドラーンの6種の潜在能力をすべてランクCにする,Raise all 6 of Azudran's Talents to Rank C
-アズドラーンの6種の潜在能力をすべてランクBにする,Raise all 6 of Azudran's Talents to Rank B
-アズドラーンの6種の潜在能力をすべてランクAにする,Raise all 6 of Azudran's Talents to Rank A
-アズドラーンの6種の潜在能力をすべてランクSにする,Raise all 6 of Azudran's Talents to Rank S
+アズドラーンのアクティブスキルを3回発動する,Use Drazure's Active Skill 3 times
+アズドラーンのアクティブスキルを10回発動する,Use Drazure's Active Skill 10 times
+アズドラーンのアクティブスキルを15回発動する,Use Drazure's Active Skill 15 times
+アズドラーンのアクティブスキルを25回発動する,Use Drazure's Active Skill 25 times
+アズドラーンのアクティブスキルを50回発動する,Use Drazure's Active Skill 50 times
+アズドラーンのレベルを30にする,Raise Drazure to Lv. 30
+アズドラーンのレベルを50にする,Raise Drazure to Lv. 50
+アズドラーンのレベルを60にする,Raise Drazure to Lv. 60
+アズドラーンのレベルを70にする,Raise Drazure to Lv. 70
+アズドラーンのレベルを80にする,Raise Drazure to Lv. 80
+アズドラーンのレベルを90にする,Raise Drazure to Lv. 90
+アズドラーンのレベルを100にする,Raise Drazure to Lv. 100
+アズドラーンの6種の潜在能力をすべてランクEにする,Raise all 6 of Drazure's Talents to Rank E
+アズドラーンの6種の潜在能力をすべてランクDにする,Raise all 6 of Drazure's Talents to Rank D
+アズドラーンの6種の潜在能力をすべてランクCにする,Raise all 6 of Drazure's Talents to Rank C
+アズドラーンの6種の潜在能力をすべてランクBにする,Raise all 6 of Drazure's Talents to Rank B
+アズドラーンの6種の潜在能力をすべてランクAにする,Raise all 6 of Drazure's Talents to Rank A
+アズドラーンの6種の潜在能力をすべてランクSにする,Raise all 6 of Drazure's Talents to Rank S
 カメレウスのアクティブスキルを3回発動する,Use Camereus' Active Skill 3 times
 カメレウスのアクティブスキルを10回発動する,Use Camereus' Active Skill 10 times
 カメレウスのアクティブスキルを15回発動する,Use Camereus' Active Skill 15 times
@@ -44553,7 +44553,7 @@ Tenth Law: Speak not too loudly when thunder rolls."
 同胞たちと出会ったあと、俺は彼らの旅に加わり、肩を並べて戦い、力を合わせてさまざまな困難を乗り越え、最後にある谷で足を止めた。この美しく豊かな土地と、残りわずかとなった仲間たちを眺めていると、なぜだかあの酒場の店主の言葉が頭から離れなかった。
 「根を下ろすべき場所に出会えば、自然と足は止まるものだ」","<lbcenterDesc><b>In Search of the Lost Clan</b></lbcenterDesc>... I've left my footprints in deserts, across seas, in snowy mountains, and at oases.
 I've seen cities strung across islands and wonders floating in the sky, where calamity tides erode the world with a beauty as dangerous as it is breathtaking. I've also beheld Yggdrasil rising to pierce the heavens in the deep woodland paradise of the elves.
-It was a magnificent sight. Countless Azudran wheeled between Yggdrasil's vast, pale blue branches. Even the clouds looked faint beside that great tree. According to the elven high sage, its branches pierce the heavens and its roots spread across the world. It holds the wisdom of all creation and stands for wisdom, knowledge, and omniscience.
+It was a magnificent sight. Countless Drazure wheeled between Yggdrasil's vast, pale blue branches. Even the clouds looked faint beside that great tree. According to the elven high sage, its branches pierce the heavens and its roots spread across the world. It holds the wisdom of all creation and stands for wisdom, knowledge, and omniscience.
 As he spoke, I sampled a Forest Elf drink. The honey water was sweet enough to melt your teeth. I questioned their taste and worried for their teeth while smiling and nodding as the occasion demanded.
  
 Still, I wouldn't boast that I've ""unraveled every secret in the world."" My adventures aren't over. So when the tavernkeeper seriously asked me, ""Won't you rest?"" I gave him an uncharacteristically serious answer.
@@ -47939,9 +47939,9 @@ Open the cloud-patterned screen and pick spring peaches. Laughter fades into the
 ボアラーガの鞍,Boaraga Saddle
 ボアラーガに騎乗するための鞍。,A saddle for riding Boaraga.
 ボアラーガの体型に合わせて作られた鞍。ボアラーガの背中のラインにフィットし、乗り手とボアラーガが素晴らしい騎乗の旅を楽しめるようになっている。,A saddle tailored to Boaraga. It follows the curve of its back so rider and Kibo can enjoy the journey together.
-アズドラーンの鞍,Azudran Saddle
-アズドラーンに騎乗するための鞍。,A saddle for riding Azudran.
-アズドラーンの体型に合わせて作られた鞍。アズドラーンの背中のラインにフィットし、乗り手とアズドラーンがともに素晴らしい騎乗の旅を楽しめるようにしてくれる。,A saddle tailored to Azudran. It follows the curve of its back so rider and Kibo can enjoy the journey together.
+アズドラーンの鞍,Drazure Saddle
+アズドラーンに騎乗するための鞍。,A saddle for riding Drazure.
+アズドラーンの体型に合わせて作られた鞍。アズドラーンの背中のラインにフィットし、乗り手とアズドラーンがともに素晴らしい騎乗の旅を楽しめるようにしてくれる。,A saddle tailored to Drazure. It follows the curve of its back so rider and Kibo can enjoy the journey together.
 カメレウスの鞍,Camereus Saddle
 カメレウスに騎乗するための鞍。,A saddle for riding Camereus.
 カメレウスの体型に合わせて作られた鞍。カメレウスの背中のラインにフィットし、乗り手とカメレウスがともに素晴らしい騎乗の旅を楽しめるようにしてくれる。,A saddle tailored to Camereus. It follows the curve of its back so rider and Kibo can enjoy the journey together.
@@ -50018,7 +50018,7 @@ The Adventurer Guild has already prepared roast meat, a campfire (and bandages) 
 星彩のキャバード,Starlit Cabbird
 異彩のボアラーガ,Variant Boaraga
 星彩のボアラーガ,Starlit Boaraga
-星彩のアズドラーン,Starlit Azudran
+星彩のアズドラーン,Starlit Drazure
 異彩のカメレウス,Variant Camereus
 星彩のカメレウス,Starlit Camereus
 異彩のフラーメ,Variant Flamme
@@ -52681,7 +52681,7 @@ Can ​trigger ​while ​off-field.[6]"
 ボアラーガ-専用種まき,Boaraga ​- ​Exclusive ​Sowing
 ボアラーガ-専用収穫,Boaraga ​- ​Exclusive ​Harvesting
 激流連珠,Raging ​Current ​Volley
-アズドラーンの尻尾なぎ払い,Azudran's ​Tail ​Sweep
+アズドラーンの尻尾なぎ払い,Drazure's ​Tail ​Sweep
 水竜の渦潮,Water ​Dragon ​Whirlpool
 カメレウスの砕撃,Camereus's ​Crushing ​Strike
 森踏の震撃,Forest ​Tremor
@@ -54576,7 +54576,7 @@ Lumi suggested using its ability to search for treasure."
 遺跡の奥にいたのはアビィではなく、獰猛な厄位の凶獣だった……,"Deep in the ruins, the group found a ferocious Curse Class fiendbeast where they'd hoped to find Abby..."
 "シャドウブレイズと呼ばれる凶獣は膨大なスーニヤを放出し、一行は苦戦を強いられる。
 しかし、そこにアズドラーンのアビィが現れ、戦況は好転する。","The fiendbeast known as Shadow Blaze unleashed a torrent of Sunya, and the group struggled to fight it off.
-Then Abby the Azudran appeared, turning the battle in their favor."
+Then Abby the Drazure appeared, turning the battle in their favor."
 シャドウブレイズはあまりにも強かった。負傷したシンフォーリアを守るため、星臨者は身を挺して、致命的な一撃を受け止めた！,Shadow Blaze was overwhelmingly powerful. The Starborn threw themself in front of the wounded Symphoria and took a potentially fatal blow meant for her!
 "生死を分かつ瞬間、星臨者の目に懐かしい海が映った。
 白い衣をまとった謎の少女は、祝福と希望の言葉を告げ、
@@ -54726,7 +54726,7 @@ While the two argued, the Dur stopped playing dead and slipped away. Neither of 
 Symphoria had misgivings but decided to leave the village with the Starborn. Mitty, however, offered to show them around Windbreak Weir."
 翼人の武器屋には、防具が売られていない。彼らの戦いに対する考え方は、一風変わっているようだ……,The Wingfolk weapon shop sold no armor. They seemed to have an unusual approach to combat...
 翼人たちの食事は、最近大きく変化しているらしい。ミィティの表情は、どこか張り詰めている……,The Wingfolk's diet seemed to have changed a lot lately. Mitty looked strained somehow...
-傷の癒えていないリンカが、サトゥルの治療を受けていた。助けてもらった礼として、自分の食料である『タカ豆』を星臨者に渡してくれた。,"Satul was still treating Linka's wounds. To thank the Starborn for helping, Linka shared some ""Hawk Beans"" from her own rations."
+傷の癒えていないリンカが、サトゥルの治療を受けていた。助けてもらった礼として、自分の食料である『タカ豆』を星臨者に渡してくれた。,"Satul was still treating Linka's wounds. To thank the Starborn for helping, Linka shared some ""Hawk Beans"" from his own rations."
 スカイホークと翼人たちは、互いに相棒として行動している。一方、誇り高いパモーラは、鷹主の呼びかけにしか応じないらしい。,"Skyhawks and Wingfolk worked together as partners. The proud Pamora, however, answered only to the Hawkguard."
 "鷹神の像をめぐり、テララとミィティはまた口げんかをはじめた……
 一行が空にそびえる鷹神の像を見上げると、鷹神の影が空をよぎったように見えた。","Terara and Mitty started bickering again over the statue of the Hawk God...
@@ -55067,7 +55067,7 @@ Her friends came to bring her to the fire festival. Luruka was a little nervous 
 夕暮れのシャルル村の広場では、獣人と翼人が一堂に会し、タナの火祭りを祝っていた。,"At dusk, the Furrians and Wingfolk gathered in the square at Charlulu Village to celebrate Tana's Fire Festival."
 "火祭りの最中、星臨者は突如として吹雪の幻境へと引き込まれ、『輪廻の氷』の守護者であるミネイヴァと邂逅する。
 ミネイヴァは、みずからがタナに宿る残留意識にすぎないと語った。真の力はルダリスとの戦いのあとに進化教団に奪われており、教団の狙いこそが、大陸の星脈の力なのだといった。","In the middle of the festival, the Starborn was drawn into a vision of a blizzard and met Mineiva, guardian of the ""Ice of Reincarnation.""
-Mineiva explained that they were only a remnant of consciousness dwelling in Tana. The Evolutionary Order had stolen their true power after the fight with Rudalis. What the Order wanted was the power of the continent's Star Vessel."
+Mineiva explained that he was only a remnant of consciousness dwelling in Tana. The Evolutionary Order had stolen his true power after the fight with Rudalis. What the Order wanted was the power of the continent's Star Vessel."
 "星臨者が幻境から我に返ると、目のまえには神秘的な少女だけが残っていた。
 彼女は、星臨者がすでにつぎの旅路の行き先を知っていると察し、いつかの再会を願って微笑みながら見送るのだった。","When the Starborn came to, only the mysterious girl was still there.
 She could tell they already knew where they needed to go next. Smiling, she saw them off, hoping they'd meet again someday."
@@ -55298,7 +55298,7 @@ The Starborn cut Rex off in Harvest Valley. Realizing they'd uncovered his schem
 領主邸で、ナナチャはふたりがフリスの商業環境を守ってくれたことに感謝し、領主にも注意を促すと述べた。そして、必要なことがあれば遠慮なく言ってほしいと約束した。そこで星臨者は、その言葉に甘えて不躾なお願いを申し出るのだった。,"At the manor, Nanacha thanked the pair for protecting Fleece's businesses and said she'd bring the matter to Lady Helwen's attention. When she offered to help in return, the Starborn took the opportunity to ask a favor."
 シャルの料理の腕前を試すときがついにやってきた。メイメイハウスの入り口で、シャルはとてもためらっているようだった……,It was finally time to put Shalle's cooking to the test. She hesitated at the entrance to Mei Mei House...
 メイメイハウスがシャルのために貸し切られ、「シャルお嬢様の手料理をみんなに味わってもらう」という約束を果たすべく、一行は料理の手伝いに集まった。みんなのアドバイスを受けながら、シャルは次々と料理を出し、称賛を浴びた。みんなが去ったあと、星臨者はその味からシャルの料理の腕の上達を感じ取った。この食事が格別においしいのは、食べてくれる者を喜ばせたいという思いが込められているからだと、彼女に伝えるのだった。,"Mei Mei House was reserved for Shalle, and everyone gathered to help her keep the promise that everyone would get to try her cooking. With their advice, she served dish after dish to plenty of praise. Once the others had gone, the Starborn tasted how far she'd come and told her what made the meal so good: she'd cooked to make the people eating it happy."
-星臨者はエヴァーガーデンへ向かい、療養中のアビィを見舞った。メーツァは、アズドラーンの血脈のおかげでアビィの回復は早いものの、寂しがっているのでだれかがそばにいる必要があると説明した。そして星臨者に、アビィと一緒に3つのリハビリ訓練――たくさん運動し、よく食べよく飲み、ぐっすり眠ること――をやり遂げてほしいと頼むのだった。,"The Starborn visited Abby at the Garden of Evergreen. Metsa explained that Abby's Azudran blood helped her heal quickly, but she was lonely and needed company. Metsa asked the Starborn to help with three parts of her recovery: plenty of exercise, plenty to eat and drink, and a good night's sleep."
+星臨者はエヴァーガーデンへ向かい、療養中のアビィを見舞った。メーツァは、アズドラーンの血脈のおかげでアビィの回復は早いものの、寂しがっているのでだれかがそばにいる必要があると説明した。そして星臨者に、アビィと一緒に3つのリハビリ訓練――たくさん運動し、よく食べよく飲み、ぐっすり眠ること――をやり遂げてほしいと頼むのだった。,"The Starborn visited Abby at the Garden of Evergreen. Metsa explained that Abby's Drazure blood helped her heal quickly, but she was lonely and needed company. Metsa asked the Starborn to help with three parts of her recovery: plenty of exercise, plenty to eat and drink, and a good night's sleep."
 星臨者が見つけたとき、アビィはキラキラのキボを追いかけていた。たくさん運動してはやく回復できるよう、星臨者はまず彼女とかくれんぼをして遊ぶことにした。,"When the Starborn found Abby, she was chasing after a shiny Kibo. They decided to start with hide-and-seek to help her get enough exercise to recover."
 アビィは星臨者をかくれんぼにぴったりな林へ連れていき、自分はかくれんぼが得意だと自信満々に言った。そして数を数えはじめ、隠れた星臨者を捕まえようと待ち構えた。,"Abby led the Starborn to a grove perfect for hide-and-seek. She declared she was great at the game and started counting, ready to catch the Starborn."
 星臨者はすぐに、隠れていたアビィを見つけた。おしゃべりをしていると、アビィは近くのキャバードに気を取られた。友達になりたくて、おとなしくその葉をかじるのを我慢したが、それでもキャバードを驚かせて逃げられてしまった。,"The Starborn quickly found Abby in her hiding place. As they talked, a nearby Cabbird caught her attention. She wanted to make friends and resisted the urge to nibble its leaves, but she still startled it and it ran off."
@@ -55316,7 +55316,7 @@ The Starborn cut Rex off in Harvest Valley. Realizing they'd uncovered his schem
 アビィはルマとチルルに星臨者の行方を尋ねたが、ふたりは星臨者を見ていなかった。夢のなかのルマとチルルが、アビィがみんなのご飯を食べてしまったことや、焼き魚の木彫りをひと口で飲み込んでしまったことを何気ない笑い話にすると、アビィは自責の念に駆られてしまった。その耳元には、彼女を悪い子だと責め立てる声がかすかに響いていた。,"Abby asked Luma and Chilul where the Starborn was, but neither had seen them. When the dream versions of Luma and Chilul laughed about Abby eating everyone's dinner and swallowing the wooden fish, she felt awful. A faint voice whispered in her ear that she was a bad kid."
 アビィはラルとフィンヴォルフに星臨者の行方を尋ねたが、フィンヴォルフは相変わらず彼女を怖がっていた。その声が囁いた。みんなアビィを怖がっているのだと。アビィは、自分は本当に悪い子なのではないかと疑いはじめた。,"Abby asked Ral and the Luporime where the Starborn was, but the Luporime was still afraid of her. The voice whispered that everyone was scared of her. Abby began to wonder if she really was a bad kid."
 アビィはテララとルルカに星臨者の行方を尋ねたが、星臨者はシャルル村を去り、彼女のもとから離れていくのだと、あの声に突きつけられた。星臨者がいなくなるのを恐れたアビィは「言うことを聞くから」と必死に訴えるのだった。,"Abby asked Terara and Luruka where the Starborn was. The voice told her the Starborn was leaving Charlulu Village and leaving her behind. Afraid of losing the Starborn, Abby desperately promised to do as she was told."
-夢のなかで、アビィはいくつもの過去を思い出していた。精霊やアズドラーンと一緒に凶獣を討伐したかったのに、これは子どもの遊びではないと諭されたこともあった。声はそこにつけ込み、アビィは役に立たない子どもだと非難するのだった。,"In her dream, Abby revisited moments from her past. She remembered wanting to fight fiendbeasts alongside the spirits and the Azudran, only to be told it was no game for children. The voice seized on that memory and called her a useless child."
+夢のなかで、アビィはいくつもの過去を思い出していた。精霊やアズドラーンと一緒に凶獣を討伐したかったのに、これは子どもの遊びではないと諭されたこともあった。声はそこにつけ込み、アビィは役に立たない子どもだと非難するのだった。,"In her dream, Abby revisited moments from her past. She remembered wanting to fight fiendbeasts alongside the spirits and the Drazure, only to be told it was no game for children. The voice seized on that memory and called her a useless child."
 アビィはシンフォーリアと一緒にルダリスに立ち向かおうとしたが、ルミィは言うことを聞いておとなしく傷を治すよう諭した。大きな危機を前に、アビィは役に立てない自分を責めた。あの声はそれに乗じて、アビィの弱さを非難した。,"Abby had wanted to face Rudalis alongside Symphoria, but Lumi told her to listen and rest until her wounds healed. Abby blamed herself for being unable to help in the crisis, and the voice called her weak."
 アビィはメーツァに恩返しをしたいと思ったが、メーツァは留守番をしてしっかり休むよう言い残した。アビィはますます自分のことを疑うようになり、自分を役に立たない嫌われ者だと思い込んでしまった。そんなアビィに、よく知る声が告げた――「わたしはあなた」。夢のなかのアビィはその心の隙に付け入り、彼女を夢の森の奥深くへと導いて、「いい子」になるよう誘うのだった。,"Abby wanted to repay Metsa's kindness, but Metsa told her to stay behind and get plenty of rest. Abby doubted herself more and more, convinced that she was useless and nobody liked her. Then the familiar voice said, ""I am you."" Abby's dream double took advantage of her doubts, lured her deeper into the forest, and invited her to become a ""good girl."""
 アビィは夢の果てで『夢のなかのアビィ』に出会った。アビィが惑わされ、意識が夢の奥深くへと沈みかけたそのとき、星臨者の呼びかけがまばゆい光となって夢を照らし、彼女を目覚めさせた。かくれんぼをしたときのことを思い出したアビィは、星臨者ならきっと自分を見つけてくれると信じていた。,"At the far end of the dream, Abby met her dream double. Just as Abby was losing herself and sinking deeper into the dream, the Starborn's call lit it up and woke her. Remembering their game of hide-and-seek, she trusted that the Starborn would find her."
@@ -64194,7 +64194,7 @@ It may be farther back in the room."
 would need a nest that big?"
 "イグドラシルにも大型キボがいっぱい棲んでる。
 アズドラーンとか……あの子たちの巣はだいたいこのくらいなのだ。","Lots of large Kibo live in Yggdrasil, too.
-Azudran, for one. Their nests are about this big."
+Drazure, for one. Their nests are about this big."
 うわぁ……いつか見てみたいな……,Whoa... I'd love to see one someday...
 "世界中を旅してると、いつも違う景色に出会えるのだ。
 テララも旅に出てみたらいいんじゃないか？","Travel the world and there's always something new to see.
@@ -94599,7 +94599,7 @@ and those scary dreams will go away."
 メーツァ、アビィのケガの面倒を見てくれてありがとう。,"Metsa, thanks for taking care of Abby."
 "いいえ、私が面倒を見たというより、
 アズドラーンの血が作用したおかげなの。","I can't take much credit for that.
-It's the Azudran blood that helped her heal."
+It's the Drazure blood that helped her heal."
 "この子の体は普通ではないから。
 エヴァーガーデンの星脈エネルギーを取り込んで、
 みるみるうちに回復したわ。","Abby's body works differently from ours.
@@ -94977,13 +94977,13 @@ She taught Abby how to be good, too."
 "シンフォーリアを目標にしてるの？
 ウッドエルフとアズドラーンじゃ、
 いい子の基準もすこし違うかもしれないよ。","You want to be like Symphoria?
-A Forest Elf and an Azudran
+A Forest Elf and an Drazure
 might have different ideas about what makes someone good."
 アビィ……ほかのなかまとも、ちがう。,Abby... different from the others.
 パパとママが、アビィは……えっと、『せんぞがえり』だって。,"Mama and Papa say Abby's... um, a ""throwback."""
 "（先祖返り……？そういえばシンフォーリアが、
 人形態を持つアズドラーンはとてもめずらしいと言ってたっけ）","(A throwback...? Now that I think about it, Symphoria did say
-it's rare for an Azudran to have a human form.)"
+it's rare for an Drazure to have a human form.)"
 "アビィ、強くなって、いっぱいはむはむする。
 そうすると、キボたち……もっととおくに逃げちゃう。","Abby gets stronger, and Abby munches more.
 Then the Kibo run... even farther away."
@@ -108019,10 +108019,10 @@ After the break, we'll give it one more push, okay?"
 
 想像出来ないかもしれませんが、小さいころのアズドラーンは、
 雲のような色をしていて、まるで大きな白猫みたいでした……
-ふふっ、成長したいまもかわいいんですけどね。","Azudran is our most reliable companion.
+ふふっ、成長したいまもかわいいんですけどね。","Drazure is our most reliable companion.
 It's no exaggeration to say that Yggdrasil bestowed a miracle upon the Forest Elves.
 
-You might not be able to imagine it, but when Azudran was small,
+You might not be able to imagine it, but when Drazure was small,
 he was the color of clouds, just like a big white cat...
 Hehe, though he's still cute even now that he's grown."
 "ふんふふ〜ん♪……あ、星臨者さま……！
@@ -109786,7 +109786,7 @@ Building a bridge of understanding between Kibo and humans is also part of Xiaoy
 "シロロは行く手を阻まれていた。
 相手は、城門のように屈強な2人の傭兵だった。
 <color=#bd5576>（【洞察】、【勇気】、【縁結び】の判定を含みます。適切に対処すれば、「シロロ」との絆値が上がるかもしれません。）</color>","Shiroro's path was blocked.
-The ones in her way were two mercenaries as sturdy as castle gates.
+The ones in his way were two mercenaries as sturdy as castle gates.
 <color=#bd5576>(Includes 【Insight】, 【Courage】, and 【Matchmaking】 checks. Handling it well may increase your bond value with ""Shiroro."")</color>"
 "サクサクケーキ――サクサクケーキ――
 呼び声に誘われて小玉が様子を見に行くと、どうやらケーキの屋台の主が呼び売りしているわけではないようで……
@@ -110165,10 +110165,10 @@ Komugi not yet unlocked. Level 1 effect after unlocking: Gain 4 points of initia
 『コムギ』の初期絆値を4ポイント獲得。","The kind and compassionate Lady Komugi. Together with Xiaoyu, let's sever the ill fate troubling Fleece!
 Gain 4 initial Bond points for ""Komugi""."
 "真面目で責任感の強い警備員パミー。修行でも小玉に助言してくれるかもしれない。
-シロロは未解放。解放後のレベル1効果：『シロロ』の初期絆値を4ポイント獲得。","The serious and responsible guard Pammy. She might even give Xiaoyu advice during training.
+シロロは未解放。解放後のレベル1効果：『シロロ』の初期絆値を4ポイント獲得。","The serious and responsible guard Pammy. He might even give Xiaoyu advice during training.
 Shiroro is Not Unlocked. Level 1 effect after unlocking: Gain 4 initial Bond points for ""Shiroro""."
 "真面目で責任感の強い警備員パミー。修行でも小玉に助言してくれるかもしれない。
-『シロロ』の初期絆値を4ポイント獲得。","The serious and responsible guard Pammy. She might even give Xiaoyu advice during training.
+『シロロ』の初期絆値を4ポイント獲得。","The serious and responsible guard Pammy. He might even give Xiaoyu advice during training.
 Gain 4 initial Bond points for ""Shiroro""."
 "カラフルパレード団の人気占い師。いつも小玉に大きなひらめきを与えてくれる。
 パリリは未解放。解放後のレベル1効果：『パリリ』の初期絆値を4ポイント獲得。","A popular fortune teller of the Colorful Parade Troupe. She always gives Xiaoyu great inspiration.
@@ -110281,20 +110281,20 @@ Gain 12 initial Support Bonus from ""Shalle."""
 Gain 16 initial Support Bonus from ""Shalle.""
 Unlocks initial support companion ""Shalle."""
 "いつでもどこでも、真面目に捜査する保安官シロロ！容疑者逮捕の豊富な経験を生かし、千代を最後の真相へ導く。
-シロロは未解放。解放後のレベル1効果：『シロロ』の初期サポートボーナスを3ポイント獲得。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on her wealth of experience arresting suspects, she guides Chiyo to the final truth.
+シロロは未解放。解放後のレベル1効果：『シロロ』の初期サポートボーナスを3ポイント獲得。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on his wealth of experience arresting suspects, he guides Chiyo to the final truth.
 Shiroro is not yet unlocked. Level 1 effect once unlocked: Gain 3 points of initial Support Bonus from ""Shiroro."""
 "いつでもどこでも、真面目に捜査する保安官シロロ！豊富な容疑者逮捕の経験を活かし、千代が真相にたどり着けるよう導く。
-『シロロ』の初期サポートボーナスを3獲得する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on her wealth of experience arresting suspects, she guides Chiyo toward the truth.
+『シロロ』の初期サポートボーナスを3獲得する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on his wealth of experience arresting suspects, he guides Chiyo toward the truth.
 Gain 3 initial Support Bonus from ""Shiroro."""
 "いつでもどこでも、真面目に捜査する保安官シロロ！豊富な容疑者逮捕の経験を活かし、千代が真相にたどり着けるよう導く。
-『シロロ』の初期サポートボーナスを6獲得する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on her wealth of experience arresting suspects, she guides Chiyo toward the truth.
+『シロロ』の初期サポートボーナスを6獲得する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on his wealth of experience arresting suspects, he guides Chiyo toward the truth.
 Gain 6 initial Support Bonus from ""Shiroro."""
 "いつでもどこでも、真面目に捜査する保安官シロロ！豊富な容疑者逮捕の経験を活かし、千代が真相にたどり着けるよう導く。
-『シロロ』の初期サポートボーナスを9獲得する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on her wealth of experience arresting suspects, she guides Chiyo toward the truth.
+『シロロ』の初期サポートボーナスを9獲得する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on his wealth of experience arresting suspects, he guides Chiyo toward the truth.
 Gain 9 initial Support Bonus from ""Shiroro."""
 "いつでもどこでも、真面目に捜査する保安官シロロ！豊富な容疑者逮捕の経験を活かし、千代が真相にたどり着けるよう導く。
 『シロロ』の初期サポートボーナスを12獲得する。
-初期サポート仲間『シロロ』を解放する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on her wealth of experience arresting suspects, she guides Chiyo toward the truth.
+初期サポート仲間『シロロ』を解放する。","Sheriff Shiroro investigates earnestly, anytime and anywhere! Drawing on his wealth of experience arresting suspects, he guides Chiyo toward the truth.
 Gain 12 initial Support Bonus from ""Shiroro.""
 Unlocks initial support companion ""Shiroro."""
 "凶獣ハンター大会の主催者の看板娘。大会中に困ったことがあれば、なんでも親身になって答えてくれる。
@@ -115055,7 +115055,7 @@ With the Starborn's encouragement, Metsa resolved to try changing herself, and d
 Afterward, her companions came to welcome Luruka to the Fire Festival. With the ritual approaching, she was a little nervous, but the sudden appearance of Snowpup made her see Tana's likeness once more..."
 "火祭りの最中、星臨者は突如として吹雪の幻境へと引き込まれ、『輪廻の氷』の守護者であるミネイヴァと邂逅する。
 ミネイヴァは、自らがタナに宿る残留意識にすぎないと語った。真の力はルダリスとの戦いの後に進化教団に奪われており、教団の狙いこそが、大陸の星脈の力なのだといった。","During the Fire Festival, the Starborn was suddenly pulled into a snowstorm Illusory Realm and met Mineiva, guardian of the ""Ice of Reincarnation.""
-Mineiva said she was merely a residual consciousness dwelling in Tana. Her true power had been taken by the Evolutionary Order after the battle with Rudalis, and the Order's real aim was the power of the continent's Star Vessels."
+Mineiva said he was merely a residual consciousness dwelling in Tana. His true power had been taken by the Evolutionary Order after the battle with Rudalis, and the Order's real aim was the power of the continent's Star Vessels."
 "星臨者が幻境から我に返ると、目の前には神秘的な少女だけが残っていた。
 彼女は、星臨者がすでに次の旅路の行き先を知っていると察し、いつかの再会を願って微笑みながら見送るのだった。","When the Starborn came to from the Illusory Realm, only the Mysterious Girl remained before them.
 Sensing that the Starborn already knew where the next leg of the journey lay, she saw them off with a smile, hoping to meet again someday."
@@ -115133,7 +115133,7 @@ The Starborn blocked Rex's path in Harvest Valley. Realizing his scheme had been
 夢の中の森で、イタズラなキボが星臨者を探すアビィの行く手を阻んだ。アビィはそれをかくれんぼの邪魔をする悪い子だと思い、打ち倒した。,"In the dream forest, a mischievous Kibo blocked the way of Abby, who was searching for the Starborn. Abby decided it was a bad kid ruining the game of hide-and-seek and knocked it down."
 アビィはルマとチルルに星臨者の行方を尋ねたが、ふたりは星臨者を見ていなかった。夢の中のルマとチルルが、アビィがみんなのご飯を食べてしまったことや、焼き魚の木彫りをひと口で飲み込んでしまったことを何気ない笑い話にすると、アビィは自責の念に駆られてしまった。その耳元には、彼女を悪い子だと責め立てる声がかすかに響いていた。,"Abby asked Luma and Chilul where the Starborn had gone, but the two had not seen the Starborn. When the Luma and Chilul in the dream casually laughed about how Abby had eaten everyone's meals and swallowed a wooden carving of grilled fish in a single bite, Abby was overcome with self-reproach. Faintly echoing at her ear was a voice accusing her of being a bad child."
 アビィはラルとフィンヴォルフに星臨者の行方を尋ねたが、フィンヴォルフは相変わらず彼女を怖がっていた。その声が囁いた。みんなアビィを怖がっているのだと。アビィは、自分は本当に悪い子なのではないかと疑い始めた。,"Abby asked Ral and the Luporime where the Starborn was, but the Luporime was as afraid of her as ever. The voice whispered that everyone was afraid of Abby. Abby began to suspect she really was a bad child."
-夢の中で、アビィはいくつもの過去を思い出していた。精霊やアズドラーンと一緒に凶獣を討伐したかったのに、これは子どもの遊びではないと諭されたこともあった。声はそこにつけ込み、アビィは役に立たない子どもだと非難するのだった。,"In the dream, Abby recalled many pasts. She had wanted to subjugate fiendbeasts together with the spirits and the Azudrans, but was told this was no child's play. The voice seized upon this, condemning Abby as a useless child."
+夢の中で、アビィはいくつもの過去を思い出していた。精霊やアズドラーンと一緒に凶獣を討伐したかったのに、これは子どもの遊びではないと諭されたこともあった。声はそこにつけ込み、アビィは役に立たない子どもだと非難するのだった。,"In the dream, Abby recalled many pasts. She had wanted to subjugate fiendbeasts together with the spirits and the Drazures, but was told this was no child's play. The voice seized upon this, condemning Abby as a useless child."
 アビィはメーツァに恩返しをしたいと思ったが、メーツァは留守番をしてしっかり休むよう言い残した。アビィはますます自分のことを疑うようになり、自分は役に立たない嫌われ者だと思い込んでしまった。そんなアビィに、よく知るあの声が告げた――「わたしはあなた。」夢の中のアビィはその心の隙に付け入り、彼女を夢の森の奥深くへと導き、「いい子」になるよう誘うのだった。,"Abby wanted to repay Metsa for her kindness, but Metsa left word that she should stay behind and rest properly. Abby grew ever more doubtful of herself, convincing herself that she was a useless, disliked person. To such an Abby, that familiar voice spoke: ""I am you."" The Abby in the dream exploited the gap in her heart, guiding her deep into the dream forest and tempting her to become a ""good child."""
 アビィは夢の果てで『夢の中のアビィ』に出会った。アビィが惑わされ、意識が夢の奥深くへと沈みかけたそのとき、星臨者の呼びかけがまばゆい光となって夢を照らし、彼女を目覚めさせた。かくれんぼをしたときのことを思い出したアビィは、星臨者ならきっと自分を見つけてくれると信じていた。,"At the end of the dream, Abby met the ""Abby in the dream."" Just as Abby was being led astray and her consciousness began to sink deep into the dream, the Starborn's call shone as a dazzling light upon the dream and awakened her. Recalling their game of hide-and-seek, Abby believed that the Starborn would surely find her."
 遊び疲れたアビィは星臨者のそばでだんだんと眠りに落ち、寝言を言い始めた。星臨者は、かくれんぼのときには必ずアビィを見つけ出し、もう二度とひとりぼっちにはしないと約束したのだった。,"Worn out from playing, Abby gradually fell asleep beside the Starborn and began talking in her sleep. The Starborn promised to always find Abby in hide-and-seek and never leave her all alone again."
@@ -120048,7 +120048,7 @@ At a time like this, the future Fairy Fox can hardly pretend not to notice.
 "シロロは行く手を阻まれていた。
 相手は、城門のように屈強な2人の傭兵だった。
 <color=#bd5576>（【洞察】、【勇気】、【結縁】の判定を含みます。適切に対処すれば、『シロロ』との絆値が上がるかもしれません）</color>","Shiroro's path was blocked.
-The ones in her way were two mercenaries as sturdy as castle gates.
+The ones in his way were two mercenaries as sturdy as castle gates.
 <color=#bd5576>(Includes 【Insight】, 【Courage】, and 【Bonding】 checks. If handled properly, your bond value with ""Shiroro"" may increase.)</color>"
 "クリスピーケーキ――クリスピーケーキ――
 呼び声に誘われて小玉が様子を見に行くと、どうやらケーキの屋台の主が呼び売りしているわけではないようで……
@@ -120530,7 +120530,7 @@ To be fair, I think I'll cheer for every challenger at once!"
 With the Starborn's persuasion, Metsa resolved to try changing herself, and after confirming the safety of the Yggdrasil sapling, she decided to visit Charlulu Village again."
 "火祭りの最中、星臨者は突如として吹雪の幻境へと引き込まれ、『輪廻の氷』の守護者であるミネイヴァと邂逅する。
 ミネイヴァは、みずからがタナに宿る残留意識にすぎないと語った。真の力はルダリスとの戦いの後に進化教団に奪われており、教団の狙いこそが、大陸の星脈の力なのだといった。","During the Fire Festival, the Starborn is suddenly drawn into a snowstorm Illusory Realm and encounters Mineiva, guardian of the ""Ice of Reincarnation.""
-Mineiva said she was merely a residual consciousness dwelling in Tana. Her true power had been stolen by the Evolutionary Order after the battle with Rudalis, and the Order's aim was the power of the continent's Star Vessels."
+Mineiva said he was merely a residual consciousness dwelling in Tana. His true power had been stolen by the Evolutionary Order after the battle with Rudalis, and the Order's aim was the power of the continent's Star Vessels."
 積み上げられた石がもろくなっている箇所を見つけた一行。どうやってなかへ入ろうかと思案していると、一匹のアルマロが現れ、力を貸してくれたのだった。,"The party found a spot where the piled stones had grown brittle. As they pondered how to get inside, an Almaro appeared and lent them a hand."
 "戦闘の後、蘭香子は敗れた。星臨者が半分になった玉のブレスレットを蘭香子に返すと、過去の記憶が星臨者の脳裏にも流れ込んできた。
  記憶のなかで星臨者が見たのは、蘭香子が父親に従ってこの地に隠遁し、家臣たちとともに辰王から託された秘宝を守護してきた過去だった。","After the battle, Lan Xiangzi was defeated. When Starborn returned the half jade bracelet to Lan Xiangzi, memories of the past flowed into Starborn's mind as well.
