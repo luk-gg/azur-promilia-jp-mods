@@ -650,7 +650,7 @@
       });
       stage.addEventListener('pointermove', (e) => {
         if (!drag) return;
-        view.yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
+        view.yaw = drag.yaw - (e.clientX - drag.x) * 0.01; // the camera orbits: the model turns with the drag
         view.pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.008));
         kick();
       });
@@ -1077,6 +1077,7 @@
         image: tex && tex.source !== undefined ? tex.source : -1,
         cutoff: m.alphaMode === 'MASK' ? (m.alphaCutoff === undefined ? 0.5 : m.alphaCutoff) : m.alphaMode === 'BLEND' ? 0.02 : -1,
         blend: m.alphaMode === 'BLEND',
+        shade: (m.extras && m.extras.shade) || SHADE, // the toon shadow tone
       };
     };
 
@@ -1220,6 +1221,7 @@
 
   // ------------------------------------------------------------------ WebGL 2
 
+  const SHADE = [0.78, 0.74, 0.78]; // the shadow tone of a material with no shading ramp
   const VERTEX = `#version 300 es
 in vec3 aPos; in vec3 aNormal; in vec2 aUv;
 uniform mat4 uMvp;
@@ -1228,14 +1230,16 @@ void main() { vNormal = aNormal; vUv = aUv; gl_Position = uMvp * vec4(aPos, 1.0)
   const FRAGMENT = `#version 300 es
 precision mediump float;
 in vec3 vNormal; in vec2 vUv;
-uniform sampler2D uTex; uniform vec4 uColor; uniform float uUseTex; uniform float uCutoff; uniform float uBlend; uniform vec3 uLight;
+uniform sampler2D uTex; uniform vec4 uColor; uniform float uUseTex; uniform float uCutoff; uniform float uBlend; uniform vec3 uLight; uniform vec3 uShade;
 out vec4 outColor;
 void main() {
   vec4 c = uColor;
   if (uUseTex > 0.5) c *= texture(uTex, vUv);
   if (uCutoff >= 0.0 && c.a < uCutoff) discard;
   vec3 n = normalize(gl_FrontFacing ? vNormal : -vNormal);
-  float light = 0.62 + 0.5 * max(dot(n, uLight), 0.0) - 0.12 * max(-dot(n, uLight), 0.0);
+  // toon shading as in the game: lit parts keep their colour, the rest take the ramp's shadow tone
+  float lit = smoothstep(-0.05, 0.2, dot(n, uLight));
+  vec3 light = mix(uShade, vec3(1.0), lit) * (0.94 + 0.06 * lit);
   // an opaque material's alpha is often a mask (not transparency): only BLEND keeps it
   outColor = vec4(c.rgb * light, uBlend > 0.5 ? c.a : 1.0);
 }`;
@@ -1257,7 +1261,7 @@ void main() {
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const u = (name) => gl.getUniformLocation(p, name);
-    return { p, mvp: u('uMvp'), tex: u('uTex'), color: u('uColor'), useTex: u('uUseTex'), cutoff: u('uCutoff'), blend: u('uBlend'), light: u('uLight') };
+    return { p, mvp: u('uMvp'), tex: u('uTex'), color: u('uColor'), useTex: u('uUseTex'), cutoff: u('uCutoff'), blend: u('uBlend'), light: u('uLight'), shade: u('uShade') };
   }
 
   /** Buffers and textures of a parsed model. */
@@ -1305,7 +1309,7 @@ void main() {
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, part.indices, gl.STATIC_DRAW);
       gl.bindVertexArray(null);
       const mat = part.material;
-      return { vao, buffers, count: part.indices.length, color: mat.color, texture: textures[mat.image] || null, cutoff: mat.cutoff, blend: mat.blend };
+      return { vao, buffers, count: part.indices.length, color: mat.color, texture: textures[mat.image] || null, cutoff: mat.cutoff, blend: mat.blend, shade: mat.shade };
     });
     draws.sort((a, b) => a.blend - b.blend); // see-through parts last
     const center = [0, 1, 2].map((k) => (m.min[k] + m.max[k]) / 2);
@@ -1350,6 +1354,7 @@ void main() {
       gl.uniform1f(prog.useTex, d.texture ? 1 : 0);
       gl.uniform1f(prog.cutoff, d.cutoff);
       gl.uniform1f(prog.blend, d.blend ? 1 : 0);
+      gl.uniform3fv(prog.shade, d.shade);
       gl.bindTexture(gl.TEXTURE_2D, d.texture);
       gl.bindVertexArray(d.vao);
       gl.drawElements(gl.TRIANGLES, d.count, gl.UNSIGNED_INT, 0);

@@ -15,6 +15,11 @@ const textures = require('./textures');
 const BASE_COLOR = ['_BaseMap', '_MainTex', '_BaseColorMap', '_DiffuseMap', '_Albedo'];
 const FORMAT_SIZE = [4, 2, 1, 1, 2, 2, 1, 1, 2, 2, 4, 4];
 const CUTOUT = /hair|eyebrow|eyelash|trans/i;
+// a face's dye map: red is the eyelid line, green the soft shading around the eyes (lit by the
+// game's lighting, too strong baked in whole), blue the lips
+const DYE_STRENGTH = [1, 0.3, 1];
+// an outfit colour map's alpha is a material id; skin is 38 (of 255)
+const SKIN_ALPHA = [30, 46];
 const PREVIEW_TEXTURE = 256; // largest texture side in a preview (a mip level up to it); the edit project keeps 2048
 
 // ---- matrices (4x4, row-major arrays of 16)
@@ -132,7 +137,7 @@ function collect(A, parts, scales) {
           const rotation = euler(e.x, e.y, e.z);
           bones.set(bone.boneHash, { name: bone.boneName, parent: bone.parentHash, local: trs(bone.localPosition, rotation, bone.localScale), position: bone.localPosition, rotation, scale: bone.localScale });
         }
-        if (String(md.mesh.m_PathID) !== '0') meshes.push({ b, md, asset });
+        if (String(md.mesh.m_PathID) !== '0') meshes.push({ b, md, asset, partType: v.partType | 0 });
       }
     }
   }
@@ -175,15 +180,16 @@ function collect(A, parts, scales) {
 /**
  * The .glb of an appearance: `parts` are its part asset paths. Returns a Buffer.
  * The preview (default): every mesh skinned to the rest pose, no skeleton; opts.boneScales (Map(crc32
- * of a bone path -> factor)) scales bones, e.g. the ones a pose hides. `rigged`: the edit
- * project for Blender (exportRigged).
+ * of a bone path -> factor)) scales bones, e.g. the ones a pose hides; opts.prefab (the
+ * character prefab) adds what the game sets on the materials at runtime: the face map, skin and
+ * makeup colours (matParams). `rigged`: the edit project for Blender (exportRigged).
  */
 function exportGlb(A, parts, opts = {}) {
   if (opts.rigged) return exportRigged(A, parts, opts);
   const { meshes, world, byPath } = collect(A, parts, opts.boneScales);
 
-  const out = { prims: [], images: [], materials: [], textureOf: new Map() };
-  for (const { b, md } of meshes) {
+  const out = { prims: [], images: [], materials: [], textureOf: new Map(), params: matParams(A, opts.prefab) };
+  for (const { b, md, partType } of meshes) {
     const ref = A.resolve(b, md.mesh);
     if (!ref) continue;
     const mesh = A.read(ref.b, ref.obj);
@@ -269,7 +275,7 @@ function exportGlb(A, parts, opts = {}) {
         }
       }
       const matPtr = (md.materials || [])[i] || md.material;
-      out.prims.push({ P, N, U, idx, material: material(A, b, matPtr, out), name: md.meshName || mesh.m_Name });
+      out.prims.push({ P, N, U, idx, material: material(A, b, matPtr, out, { partType, renderer: md.meshName || mesh.m_Name }), name: md.meshName || mesh.m_Name });
     });
   }
   if (!out.prims.length) throw new Error('This outfit has no meshes to show.');
@@ -330,9 +336,9 @@ function invert(m) {
  * restores their game weights from the preview bindings), mesh nodes are named
  * "<part>:<mesh>", and each mesh names the CAB file it comes from (for the game builder).
  */
-function exportRigged(A, parts, { maxTexture = 2048, studio = false } = {}) {
+function exportRigged(A, parts, { maxTexture = 2048, studio = false, prefab = null } = {}) {
   const { bones, meshes, world, byPath } = collect(A, parts);
-  const out = { images: [], materials: [], textureOf: new Map(), maxTexture, topDown: true };
+  const out = { images: [], materials: [], textureOf: new Map(), maxTexture, topDown: true, params: matParams(A, prefab) };
   const nodes = [];
   const boneNode = new Map();
   for (const [h, bone] of bones) {
@@ -384,7 +390,7 @@ function exportRigged(A, parts, { maxTexture = 2048, studio = false } = {}) {
   };
 
   const groups = []; // { name, extras, P, N, U, J, W, skin: { joints, ibm } | null, prims: [{ idx, material }] }
-  for (const { b, md, asset } of meshes) {
+  for (const { b, md, asset, partType } of meshes) {
     const ref = A.resolve(b, md.mesh);
     if (!ref) continue;
     const mesh = A.read(ref.b, ref.obj);
@@ -493,7 +499,7 @@ function exportRigged(A, parts, { maxTexture = 2048, studio = false } = {}) {
           idx[k + to] = (wide ? ib.readUInt32LE(at) : ib.readUInt16LE(at)) + (sm.baseVertex || 0);
         }
       }
-      group.prims.push({ idx, material: material(A, b, (md.materials || [])[i] || md.material, out) });
+      group.prims.push({ idx, material: material(A, b, (md.materials || [])[i] || md.material, out, { partType, renderer: meshName }) });
     });
     if (group.prims.length) groups.push(group);
   }
@@ -587,10 +593,46 @@ function pack(doc, chunks, length) {
   return Buffer.concat([head, js, binHead, ...chunks]);
 }
 
-/** The glTF material index of a Unity material (made once per material). */
-function material(A, b, pptr, out) {
+/**
+ * What the game sets on a character's materials at runtime (its prefab's CustomMatParamAsset):
+ * [{ partType (a mask of part types), renderers (mesh names, none = all), colors: Map, textures:
+ * Map(name -> texture ref) }], or [] (no prefab, or none there).
+ */
+function matParams(A, prefab) {
+  if (!prefab) return [];
+  try {
+    const b = A.at(prefab);
+    for (const o of b.objects) {
+      if (o.cls !== 114) continue;
+      let v;
+      try {
+        v = A.read(b, o);
+      } catch {
+        continue;
+      }
+      const pptr = v && v.data && v.data.material && v.data.material.matParamAsset;
+      const r = pptr && String(pptr.m_PathID) !== '0' && A.resolve(b, pptr);
+      if (!r) continue;
+      const out = [];
+      for (const d of A.read(r.b, r.obj).data || []) {
+        const rule = (e) => ({ partType: e.partType | 0, renderers: e.rendererNames || [] });
+        for (const c of d.customColors || []) out.push({ ...rule(c), colors: new Map([[c.key, c.value]]), textures: new Map() });
+        for (const t of d.customTextures || []) {
+          const tex = String(t.value.m_PathID) !== '0' && A.resolve(r.b, t.value);
+          if (tex) out.push({ ...rule(t), colors: new Map(), textures: new Map([[t.key, tex]]) });
+        }
+      }
+      return out;
+    }
+  } catch {}
+  return [];
+}
+
+/** The glTF material index of a Unity material (made once per material and runtime overrides). */
+function material(A, b, pptr, out, use = {}) {
   const ref = pptr && A.resolve(b, pptr);
-  const key = ref ? `${ref.b.id}/${ref.obj.pathId}` : 'none';
+  const rules = (out.params || []).filter((p) => (p.partType & use.partType) && (!p.renderers.length || p.renderers.includes(use.renderer)));
+  const key = (ref ? `${ref.b.id}/${ref.obj.pathId}` : 'none') + (rules.length ? `|${use.partType}|${use.renderer}` : '');
   if (out.textureOf.has(key)) return out.textureOf.get(key);
   const entry = { pbrMetallicRoughness: { metallicFactor: 0, roughnessFactor: 0.8 }, doubleSided: true };
   if (ref) {
@@ -598,8 +640,15 @@ function material(A, b, pptr, out) {
     entry.name = mat.m_Name;
     const envs = new Map((mat.m_SavedProperties.m_TexEnvs || []).map((e) => [e.first, e.second]));
     const colors = new Map((mat.m_SavedProperties.m_Colors || []).map((e) => [e.first, e.second]));
-    let slot = BASE_COLOR.find((s) => envs.has(s) && String(envs.get(s).m_Texture.m_PathID) !== '0');
-    let tex = slot ? A.resolve(ref.b, envs.get(slot).m_Texture) : null;
+    // a texture slot's texture (null when empty); the runtime overrides win
+    const given = new Map();
+    for (const r of rules) {
+      for (const [k, c] of r.colors) colors.set(k, c);
+      for (const [k, t] of r.textures) given.set(k, t);
+    }
+    const texOf = (name) => given.get(name) || (envs.has(name) && String(envs.get(name).m_Texture.m_PathID) !== '0' ? A.resolve(ref.b, envs.get(name).m_Texture) : null);
+    let slot = BASE_COLOR.find((s) => texOf(s));
+    let tex = slot ? texOf(slot) : null;
     if (!tex) {
       for (const [, env] of envs) {
         const t = A.resolve(ref.b, env.m_Texture);
@@ -620,6 +669,12 @@ function material(A, b, pptr, out) {
         // the hair diffuse holds a red-channel tint ramp, not final colours
         const tinted = slot === '_DiffuseMap' && colors.has('_ColorMinR') && colors.has('_ColorMaxR');
         if (tinted) hairColors(image.rgba, colors.get('_ColorMinR'), colors.get('_ColorMaxR'), colors.get('_PartColor'));
+        // a face's makeup: its dye map's red, green and blue mark where each dye colour goes
+        const dye = texOf('_DyeingTex');
+        if (dye && colors.has('_DyeingColorR')) dyeColors(A, dye, image, ['_DyeingColorR', '_DyeingColorG', '_DyeingColorB'].map((k) => colors.get(k)), DYE_STRENGTH);
+        // an outfit's bare skin: its colour map's alpha marks it (about 0.15), tinted with the skin colour
+        const bare = colors.get('_SkinColor');
+        if (bare && bare.a > 0 && /cloth|ear/i.test(mat.m_Name || '')) skinColors(image.rgba, bare);
         const s = stats(image.rgba);
         coverage = s.opaque > 0.25;
         flat = !tinted && s.range < 24;
@@ -629,26 +684,25 @@ function material(A, b, pptr, out) {
         }
       }
     }
-    // faces (no colour map): their skin colour, else the average of the shading ramp's lit half
+    // the face's skin colour tints its (near-white) map, as the face shader does; a face with
+    // no colour map takes it whole
     const skin = colors.get('_SkinColor');
-    if (!entry.pbrMetallicRoughness.baseColorTexture && skin && /head|face|body/i.test(mat.m_Name || '')) {
-      entry.pbrMetallicRoughness.baseColorFactor = [skin.r, skin.g, skin.b, 1];
-    } else if (!entry.pbrMetallicRoughness.baseColorTexture && envs.has('_ColorRamp')) {
-      const ramp = A.resolve(ref.b, envs.get('_ColorRamp').m_Texture);
-      const rv = ramp && A.read(ramp.b, ramp.obj);
-      const data = rv && pixelsOf(A, ramp.b, rv);
-      const image = data && textures.decode(rv.m_TextureFormat, data, rv.m_Width, rv.m_Height, 0);
-      if (image) {
-        const sum = [0, 0, 0];
-        let n = 0;
-        for (let y = 0; y < image.h; y++) {
-          for (let x = image.w >> 1; x < image.w; x++) {
-            const i = (y * image.w + x) * 4;
-            for (let c = 0; c < 3; c++) sum[c] += image.rgba[i + c];
-            n++;
-          }
-        }
-        if (n) entry.pbrMetallicRoughness.baseColorFactor = sum.map((v) => v / n / 255).concat(1);
+    const isSkin = skin && skin.a > 0 && /head|face|body/i.test(mat.m_Name || '');
+    if (isSkin) entry.pbrMetallicRoughness.baseColorFactor = [skin.r, skin.g, skin.b, 1];
+    // brows: a grey map in the character's brow colour
+    const brow = colors.get('_DayColor');
+    if (brow && /eyebrow/i.test(mat.m_Name || '')) entry.pbrMetallicRoughness.baseColorFactor = [brow.r, brow.g, brow.b, 1];
+    const ramp = texOf('_ColorRamp');
+    const rv = ramp && A.read(ramp.b, ramp.obj);
+    const data = rv && pixelsOf(A, ramp.b, rv);
+    const rampImage = data && textures.decode(rv.m_TextureFormat, data, rv.m_Width, rv.m_Height, 0);
+    if (rampImage) {
+      // the toon shadow tone: the dark end of the ramp's first (skin) row (v = 0); previews shade with it
+      const shade = average(rampImage, 0, rampImage.w >> 3, 0, 1);
+      entry.extras = { shade: shade.map((v) => Math.round(v * 1000) / 1000) };
+      // a flat colour map (dropped): the average of the shading ramp's lit half
+      if (!entry.pbrMetallicRoughness.baseColorTexture && !isSkin) {
+        entry.pbrMetallicRoughness.baseColorFactor = average(rampImage, rampImage.w >> 1, rampImage.w, 0, rampImage.h).concat(1);
       }
     }
     // hair, brows, lashes and see-through parts are cut out where their alpha is coverage
@@ -660,6 +714,54 @@ function material(A, b, pptr, out) {
   out.materials.push(entry);
   out.textureOf.set(key, out.materials.length - 1);
   return out.materials.length - 1;
+}
+
+/** Multiplies the skin pixels of a colour map (alpha about 0.15) by the skin colour, in place. */
+function skinColors(rgba, skin) {
+  for (let i = 0; i < rgba.length; i += 4) {
+    if (rgba[i + 3] < SKIN_ALPHA[0] || rgba[i + 3] > SKIN_ALPHA[1]) continue;
+    rgba[i] = Math.round(rgba[i] * skin.r);
+    rgba[i + 1] = Math.round(rgba[i + 1] * skin.g);
+    rgba[i + 2] = Math.round(rgba[i + 2] * skin.b);
+  }
+}
+
+/** Multiplies a decoded image (in place) by up to three colours, each where its channel of the dye map is (times its strength). */
+function dyeColors(A, dye, image, tints, strength) {
+  const dv = A.read(dye.b, dye.obj);
+  const data = pixelsOf(A, dye.b, dv);
+  const level = textures.previewLevel(dv.m_Width, dv.m_Height, dv.m_MipCount, image.w);
+  const mask = data && textures.decode(dv.m_TextureFormat, data, dv.m_Width, dv.m_Height, level);
+  if (!mask) return;
+  const { rgba, w, h } = image;
+  for (let y = 0; y < h; y++) {
+    const my = Math.min(mask.h - 1, Math.floor((y * mask.h) / h));
+    for (let x = 0; x < w; x++) {
+      const mi = (my * mask.w + Math.min(mask.w - 1, Math.floor((x * mask.w) / w))) * 4;
+      const i = (y * w + x) * 4;
+      tints.forEach((t, c) => {
+        const k = t ? (mask.rgba[mi + c] / 255) * strength[c] : 0;
+        if (!k) return;
+        rgba[i] = Math.round(rgba[i] * (1 - k + k * t.r));
+        rgba[i + 1] = Math.round(rgba[i + 1] * (1 - k + k * t.g));
+        rgba[i + 2] = Math.round(rgba[i + 2] * (1 - k + k * t.b));
+      });
+    }
+  }
+}
+
+/** The mean colour (0-1) of an image's pixels in columns [x0, x1) and rows [y0, y1). */
+function average(image, x0, x1, y0, y1) {
+  const sum = [0, 0, 0];
+  let n = 0;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const i = (y * image.w + x) * 4;
+      for (let c = 0; c < 3; c++) sum[c] += image.rgba[i + c];
+      n++;
+    }
+  }
+  return sum.map((v) => (n ? v / n / 255 : 1));
 }
 
 /** A decoded (bottom-up) image with its rows top-down, as image editors show it. */
