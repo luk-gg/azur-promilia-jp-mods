@@ -19,8 +19,8 @@ const childProcess = require('child_process');
 
 const APPEARANCE = /^[A-Za-z0-9_.-]{1,120}$/;
 const OUTFIT = /^(?:v:[A-Za-z0-9_.-]{1,120}|e:[A-Za-z0-9_.-]{1,120}#\d{1,4})$/; // e: a custom version, <variant>#<n>
-const CATALOG_VERSION = 6; // bump when catalog.js changes what it lists (5: outfits that borrow a unit, 6: the Starborn is wardrobe-dressed)
-const MODEL_VERSION = 3; // bump when models.js changes the previews (2: 256 px textures, 3: the game's runtime face maps and colours)
+const CATALOG_VERSION = 7; // bump when catalog.js changes what it lists (5: outfits that borrow a unit, 6: the Starborn is wardrobe-dressed, 7: the Starborn's default face for previews)
+const MODEL_VERSION = 4; // bump when models.js changes the previews (2: 256 px textures, 3: the game's runtime face maps and colours, 4: hair not cut out, outfit dyes, the Starborn's face)
 const MODELS_CAP = 100 * 1024 * 1024; // preview files kept (least recently shown removed first)
 const PREVIEW_IDLE = 60 * 1000; // preview workers close this long after the last request
 
@@ -499,7 +499,7 @@ async function unpacked(dir, variant, log) {
     }
     // the newest request wins: requests not started yet are dropped (the page moved on)
     for (const j of previews.queue.splice(0)) for (const [, no] of j.waiters) no(new Error('Skipped for a newer preview.'));
-    previews.queue.push({ out: file, parts: row.parts, prefab: row.prefab, waiters: [[resolve, reject]] });
+    previews.queue.push({ out: file, parts: row.parts.concat(row.faceParts || []), prefab: row.prefab, waiters: [[resolve, reject]] });
     pump(dir, log);
   });
 }

@@ -948,7 +948,7 @@ function kiboStage(m, getLook) {
   stage.append(canvas, status);
   const presets = m.starlit || [];
   let gl = null, prog = null, model = null, raf = 0, started = false;
-  // facing the camera, still; drag turns it, middle-drag moves it (pan: share of the model's
+  // facing the camera, still; drag turns it, right-drag moves it (pan: share of the model's
   // size, up to KV_PAN_LIMIT), double-click faces it front again
   const FRONT = { yaw: 0, pitch: 0.06, zoom: 1, panX: 0, panY: 0 };
   const view = { ...FRONT, last: 0, perPixel: 0 };
@@ -978,10 +978,10 @@ function kiboStage(m, getLook) {
   io.observe(stage);
 
   let drag = null;
-  stage.addEventListener('mousedown', (ev) => { if (ev.button === 1) ev.preventDefault(); }); // no auto-scroll
+  stage.addEventListener('contextmenu', (ev) => ev.preventDefault());
   stage.addEventListener('pointerdown', (ev) => {
-    if (ev.button !== 0 && ev.button !== 1) return;
-    drag = { x: ev.clientX, y: ev.clientY, yaw: view.yaw, pitch: view.pitch, pan: ev.button === 1, panX: view.panX, panY: view.panY };
+    if (ev.button !== 0 && ev.button !== 2) return;
+    drag = { x: ev.clientX, y: ev.clientY, yaw: view.yaw, pitch: view.pitch, pan: ev.button === 2, panX: view.panX, panY: view.panY };
     stage.setPointerCapture(ev.pointerId);
   });
   stage.addEventListener('pointermove', (ev) => {
@@ -1387,7 +1387,7 @@ function kvMul(a, b) {
   return o;
 }
 
-const KV_PAN_LIMIT = 0.6; // how far middle-drag moves a Kibo, as a share of its size
+const KV_PAN_LIMIT = 0.6; // how far right-drag moves a Kibo, as a share of its size
 const KV_LIGHT = (() => { const l = [0.35, 0.8, 0.55], n = Math.hypot(...l); return l.map((x) => x / n); })();
 
 /** Set a Starlit material's numbers, then a Starlit colour's (pet_color) over them. */

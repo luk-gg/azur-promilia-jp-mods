@@ -74,6 +74,9 @@ function appearance(A, prefab) {
     const parts = [...new Set(entries.map((e) => String(e.partName || '')).filter((n) => /^1_\d{2}_[a-z]+_\d{3}$/.test(n) && !n.includes('_shadowproxy_')).map((n) => n.slice(2)))].sort();
     const cloth = parts.filter((p) => p.includes('_cloth_'));
     if (cloth.length !== 1) throw new Error('Prefab has no unique outfit part');
+    // the default face of a player-made character (the Starborn: "1_06_000_eyelash_003", its
+    // mouth): shown in previews only, never part of an outfit build
+    const faceParts = [...new Set(entries.map((e) => String(e.partName || '')).filter((n) => /^1_\d{2}_\d{3}_[a-z]+_\d{3}$/.test(n)))].sort().map((n) => partAsset(A, n.slice(2))).filter(Boolean);
     const assets = {};
     const missing = [];
     let rig = {};
@@ -121,6 +124,7 @@ function appearance(A, prefab) {
       skin: cloth[0],
       parts,
       partAssets: Object.values(assets),
+      faceParts,
       hasClothPhysics: A.paths.has(clothPhysicsAsset(assets[cloth[0]])),
       model: match[2],
       body: match[1],
@@ -286,7 +290,7 @@ function build(A, { log = () => {} }) {
   return {
     schema: SCHEMA,
     unavailable,
-    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, ...(r.borrows ? { borrows: r.borrows } : {}), ...(r.wardrobe ? { wardrobe: true } : {}), targets: r.targets })),
+    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, ...(r.borrows ? { borrows: r.borrows } : {}), ...(r.wardrobe ? { wardrobe: true } : {}), ...(r.faceParts && r.faceParts.length ? { faceParts: r.faceParts } : {}), targets: r.targets })),
   };
 }
 

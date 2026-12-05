@@ -607,7 +607,7 @@
     let model = null; // the GPU model on screen
     const gpu = new Map(); // key -> GPU model (a few kept)
     const files = new Map(); // key -> Promise<parsed model>
-    // facing the camera, still; drag turns it, middle-drag moves it (pan: share of the model's
+    // facing the camera, still; drag turns it, right-drag moves it (pan: share of the model's
     // height, up to PAN_LIMIT), double-click faces it front again
     const FRONT = { yaw: 0, pitch: 0.06, zoom: 1, panX: 0, panY: 0 };
     const PAN_LIMIT = 0.6;
@@ -620,7 +620,7 @@
       const stage = el('div', 'rsk-stage');
       const canvas = el('canvas');
       const status = el('div', 'rsk-status');
-      const hint = el('div', 'rsk-hint', 'Drag to turn · middle-drag to move · scroll to zoom · double-click to reset');
+      const hint = el('div', 'rsk-hint', 'Drag to turn · right-drag to move · scroll to zoom · double-click to reset');
       stage.append(canvas, hint, status);
       const foot = el('div', 'rsk-viewer-foot');
       const blender = el('button', 'rsk-blender', 'Edit in Blender');
@@ -642,14 +642,12 @@
       remove.addEventListener('click', () => deleteCustom());
       locate.addEventListener('click', () => locateBlender());
 
-      // drag to turn, middle-drag to move, wheel to zoom
+      // drag to turn, right-drag to move, wheel to zoom
       let drag = null;
-      stage.addEventListener('mousedown', (e) => {
-        if (e.button === 1) e.preventDefault(); // no auto-scroll
-      });
+      stage.addEventListener('contextmenu', (e) => e.preventDefault());
       stage.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 && e.button !== 1) return;
-        drag = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch, pan: e.button === 1, panX: view.panX, panY: view.panY };
+        if (e.button !== 0 && e.button !== 2) return;
+        drag = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch, pan: e.button === 2, panX: view.panX, panY: view.panY };
         view.spin = false;
         stage.setPointerCapture(e.pointerId);
         stage.classList.add('rsk-grabbing');

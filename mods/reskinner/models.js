@@ -14,7 +14,8 @@ const textures = require('./textures');
 
 const BASE_COLOR = ['_BaseMap', '_MainTex', '_BaseColorMap', '_DiffuseMap', '_Albedo'];
 const FORMAT_SIZE = [4, 2, 1, 1, 2, 2, 1, 1, 2, 2, 4, 4];
-const CUTOUT = /hair|eyebrow|eyelash|trans/i;
+// (hair maps' alpha is a mask, never coverage)
+const CUTOUT = /eyebrow|eyelash|trans/i;
 // a face's dye map: red is the eyelid line, green the soft shading around the eyes (lit by the
 // game's lighting, too strong baked in whole), blue the lips
 const DYE_STRENGTH = [1, 0.3, 1];
@@ -674,6 +675,9 @@ function material(A, b, pptr, out, use = {}) {
         // a face's makeup: its dye map's red, green and blue mark where each dye colour goes
         const dye = texOf('_DyeingTex');
         if (dye && colors.has('_DyeingColorR')) dyeColors(A, dye, image, ['_DyeingColorR', '_DyeingColorG', '_DyeingColorB'].map((k) => colors.get(k)), DYE_STRENGTH);
+        // an outfit's dye layer (the Starborn's outfits): red, green, blue and alpha of its dye map
+        // take the four dye colours
+        else if (dye && colors.has('_DyeingColor')) dyeColors(A, dye, image, ['_DyeingColor', '_DyeingColor2', '_DyeingColor3', '_DyeingColor4'].map((k) => colors.get(k)), [1, 1, 1, 1]);
         // an outfit's bare skin: its colour map's alpha marks it (about 0.15), tinted with the skin colour
         const bare = colors.get('_SkinColor');
         if (bare && bare.a > 0 && /cloth|ear/i.test(mat.m_Name || '')) skinColors(image.rgba, bare);
@@ -728,7 +732,7 @@ function skinColors(rgba, skin) {
   }
 }
 
-/** Multiplies a decoded image (in place) by up to three colours, each where its channel of the dye map is (times its strength). */
+/** Multiplies a decoded image (in place) by up to four colours, each where its channel of the dye map is (times its strength). */
 function dyeColors(A, dye, image, tints, strength) {
   const dv = A.read(dye.b, dye.obj);
   const data = pixelsOf(A, dye.b, dv);
