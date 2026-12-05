@@ -247,7 +247,9 @@
   const subOf = (r) => r.sub || (r.kind === 'default' ? 'Default outfit' : '');
 
   /** Outfits that can be replaced (those with a compatible replacement). */
-  const outfitSources = () => (S.rows || []).filter((r) => r.targets && r.targets.length).sort(byName).map((r) => ({ value: r.variant, row: r, name: r.name, sub: subOf(r), label: r.label }));
+  // the Starborn is listed but greyed out: the in-game wardrobe dresses them (catalog.js)
+  const outfitSources = () => (S.rows || []).filter((r) => (r.targets && r.targets.length) || (r.wardrobe && r.kind === 'default')).sort(byName)
+    .map((r) => ({ value: r.variant, row: r, name: r.name, sub: r.wardrobe ? `${subOf(r)} · change it in the in-game wardrobe` : subOf(r), label: r.label, off: !!r.wardrobe, title: r.wardrobe ? WARDROBE : '' }));
 
   /** Replace with: the outfit itself (no change), every compatible outfit, and their custom
    *  versions right below them ("Custom 1"). A custom version can be previewed, edited and
@@ -320,7 +322,7 @@
         why: source && source.wardrobe ? WARDROBE : '',
         choices: () => {
           const used = usedBy(item.character);
-          return outfitSources().map((c) => ({ ...c, off: used.has(c.value), sub: used.has(c.value) ? `${c.sub} · already replaced` : c.sub }));
+          return outfitSources().map((c) => (c.off ? c : { ...c, off: used.has(c.value), sub: used.has(c.value) ? `${c.sub} · already replaced` : c.sub }));
         },
         current: item.character,
         onPick: (c) => {
@@ -537,6 +539,7 @@
       shown.forEach((c, i) => {
         const row = el('div', 'rsk-option');
         if (c.off) row.classList.add('rsk-off');
+        if (c.title) row.title = c.title;
         if (c.custom) row.classList.add('rsk-custom');
         if (c.value === o.current) row.classList.add('rsk-chosen');
         const text = el('span', 'rsk-text');
