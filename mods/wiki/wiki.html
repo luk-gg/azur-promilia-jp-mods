@@ -31,6 +31,7 @@ main { display:grid; grid-template-columns:260px 1fr; min-height:0; border-top:1
 span.ico { display:block; }
 .item .txt { min-width:0; flex:1; }
 .item .n { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.no { color:var(--dim); font-weight:450; font-variant-numeric:tabular-nums; }
 .item .s { color:var(--dim); font-size:11px; font-weight:450; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .item .s img { width:16px; height:16px; object-fit:contain; vertical-align:middle; }
 .item .s mark { background:rgba(124,196,255,.22); color:#dbeafe; border-radius:2px; padding:0 1px; }
@@ -161,7 +162,6 @@ section > .sh .ctl input[type=range] { width:110px; accent-color:var(--accent); 
 .factors .tag { position:absolute; top:-8px; left:-6px; padding:1px 8px; border-radius:999px 999px 999px 2px; color:#fff; font-size:11px; background-size:100% 100%; background-color:#9cc3e6; text-shadow:0 1px 1px rgba(0,0,0,.25); }
 .factors .fw small { justify-self:end; color:var(--dim); font-size:11px; font-weight:450; }
 .factors p { margin:0; white-space:pre-line; font-weight:450; color:#c9cbd3; }
-.factors .dim { opacity:.4; }
 .passives { display:grid; grid-template-columns:max-content 1fr; gap:8px 12px; align-items:center; }
 .passives p { margin:0; white-space:pre-line; font-weight:450; color:#c9cbd3; }
 .passives .pill.line { justify-content:center; cursor:default; }
@@ -174,22 +174,40 @@ section > .sh .ctl input[type=range] { width:110px; accent-color:var(--accent); 
 .statgrid div { display:flex; align-items:center; gap:6px; padding:6px 10px; border-radius:6px; background:var(--section); border:1px solid var(--border); font-weight:450; }
 .statgrid img { width:18px; height:18px; object-fit:contain; }
 .statgrid .v { margin-left:auto; font-weight:600; }
-.art { display:flex; gap:16px; flex-wrap:wrap; }
-.art figure { margin:0; display:grid; justify-items:center; gap:4px; color:var(--dim); font-weight:450; }
-.art .big { width:220px; height:220px; object-fit:contain; }
-.art .px { width:44px; height:44px; object-fit:contain; image-rendering:pixelated; }
-.swatches { display:grid; grid-template-columns:repeat(auto-fill,40px); gap:8px; }
-.swatches div { width:40px; height:40px; border-radius:50%; border:2px solid rgba(255,255,255,.15); }
 .note { color:var(--dim); font-size:11px; font-weight:450; }
 section:not(.closed) { margin-bottom:22px; }
 .wsrow { display:flex; align-items:center; gap:10px; margin:0 0 8px; color:var(--dim); font-weight:450; }
 .wsrow input { width:180px; accent-color:var(--accent); }
 .kskill .notes { color:var(--dim); font-size:11px; font-weight:450; }
-.formh { display:flex; align-items:center; gap:8px; margin:12px 0 6px; font-size:13px; }
-.formh:first-child { margin-top:0; }
-.formh img { width:24px; height:24px; object-fit:contain; }
-.hl-shiny { display:inline-flex; align-items:center; gap:5px; margin-left:auto; color:var(--dim); font-size:11px; font-weight:450; cursor:pointer; }
-.hl-shiny input { accent-color:var(--accent); margin:0; }
+.kview { display:grid; gap:8px; margin-bottom:10px; max-width:560px; }
+.kv-stage { position:relative; height:320px; border-radius:8px; border:1px solid var(--border); background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.07), rgba(0,0,0,.18)); cursor:grab; touch-action:none; overflow:hidden; }
+.kv-stage:active { cursor:grabbing; }
+.kv-stage canvas { display:block; width:100%; height:100%; }
+.kv-status { position:absolute; inset:0; display:grid; place-items:center; padding:12px; text-align:center; color:var(--dim); font-weight:450; pointer-events:none; }
+.kv-status:empty { display:none; }
+.kd-row { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.kd-wrap { position:relative; min-width:0; }
+.kd { display:flex; align-items:center; gap:8px; width:100%; height:44px; padding:0 10px 0 6px; border-radius:6px; border:1px solid var(--border); background:var(--section); color:inherit; font:inherit; text-align:left; cursor:pointer; box-sizing:border-box; }
+.kd:hover:not(:disabled), .kd.open { border-color:var(--accent); }
+.kd:disabled { opacity:.45; cursor:default; }
+.kd > img { width:26px; height:26px; object-fit:contain; flex:none; }
+.kd-t { display:grid; min-width:0; flex:1; line-height:1.25; }
+.kd-t b { font-size:13px; font-weight:600; }
+.kd-v { display:flex; align-items:center; gap:5px; min-width:0; color:var(--dim); font-size:11px; font-weight:450; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kd-chev { flex:none; color:var(--dim); font-size:12px; }
+.kd input { flex:none; width:16px; height:16px; margin:0; accent-color:var(--accent); cursor:pointer; }
+.kd-sw { display:inline-block; flex:none; width:14px; height:14px; border-radius:50%; border:1px solid rgba(255,255,255,.2); }
+.kd-menu { position:absolute; z-index:20; left:0; top:calc(100% + 4px); min-width:100%; width:max-content; max-width:300px; box-sizing:border-box; max-height:260px; overflow:auto; padding:4px; border-radius:6px; border:1px solid var(--border); background:var(--control); box-shadow:0 6px 18px rgba(0,0,0,.35); }
+.kd-menu[hidden] { display:none; }
+.kd-opt { display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; cursor:pointer; font-weight:450; }
+.kd-opt:hover { background:var(--section); }
+.kd-opt.on { color:var(--accent); }
+.kd-opt img, .kd-noimg { width:28px; height:28px; object-fit:contain; flex:none; }
+.kd-opt .kd-sw { width:20px; height:20px; }
+.kd-chip { width:27px; height:15px; object-fit:contain; flex:none; }
+.kd-opt .kd-chip { width:43px; height:24px; }
+.kd-n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kd-sub { color:var(--dim); font-size:11px; }
 .spchart { position:relative; max-width:560px; }
 .spchart svg { display:block; width:100%; height:auto; }
 .spchart text { fill:var(--dim); font-size:10px; font-weight:450; }
@@ -227,6 +245,9 @@ const store = (() => { try { return window.localStorage; } catch { return null; 
 let opened = {};
 try { opened = JSON.parse((store && store.getItem('wiki-open')) || '{}') || {}; } catch {}
 const saveOpened = () => { try { store && store.setItem('wiki-open', JSON.stringify(opened)); } catch {} };
+
+/** A Kibo's number in the Kibo book: No.007. */
+const kiboNo = (n) => `No.${String(n).padStart(3, '0')}`;
 
 /** An <img> for an icon file name ('' -> nothing). */
 const icon = (file, cls) => {
@@ -319,7 +340,9 @@ function render() {
   results.forEach((r, k) => {
     const row = el('div', 'item' + (k === selected ? ' on' : ''));
     const txt = el('div', 'txt');
-    txt.append(el('span', 't', r.t), el('div', 'n', r.n));
+    const nm = el('div', 'n', r.n);
+    if (r.no) nm.append(' ', el('span', 'no', kiboNo(r.no)));
+    txt.append(el('span', 't', r.t), nm);
     const sub = el('div', 's');
     if (r.hit) {
       // what on the page matched the search, the matching words highlighted
@@ -607,6 +630,7 @@ function kiboView(e, d) {
   head.appendChild(slot(e.ic));
   const titles = el('div');
   const h = el('h1', '', e.n);
+  if (e.no) h.append(' ', el('span', 'no', kiboNo(e.no)));
   if (e.j && e.j !== e.n) h.append(' ', el('span', 'jp', e.j));
   const pills = el('div', 'pills');
   for (const t of k.tags || []) {
@@ -711,7 +735,6 @@ function kiboView(e, d) {
   if (tabs.length) d.appendChild(section({ h: 'Skills' }, null, [bar, pane]));
 
   // Factors
-  const shinyRows = [];
   if (k.factors && k.factors.length) {
     const g = el('div', 'factors');
     for (const f of k.factors) {
@@ -732,7 +755,6 @@ function kiboView(e, d) {
       }
       if (f.src === 'Shiny only') w.appendChild(el('small', '', 'Shiny only'));
       const p = el('p', '', f.d || '');
-      if (f.src === 'Shiny only') shinyRows.push(w, p);
       g.append(w, p);
     }
     d.appendChild(section({ h: 'Factors' }, null, [g]));
@@ -783,52 +805,720 @@ function kiboView(e, d) {
     d.appendChild(section({ h: 'Stats' }, sctl, [modes, grid]));
   }
 
-  // Appearances: Variant, Starlight and Shiny, all listed
+  // Appearances: the 3D model with Variant, Starlit and Shiny as its controls
   const a = k.appearances;
   if (a) {
-    const formHead = (id, name, extra) => {
-      const hd = el('div', 'formh');
-      const fi = a.icons && icon(a.icons[id].ic);
-      if (fi) hd.appendChild(fi);
-      hd.append(name);
-      if (extra) hd.appendChild(extra);
-      return hd;
-    };
-    const fig = (art, px, name) => {
-      const f = el('figure');
-      const big = art && icon(art.ic, 'big');
-      if (big) f.appendChild(big);
-      const p = px && icon(px.ic, 'px');
-      if (p) f.appendChild(p);
-      f.appendChild(el('span', '', name));
-      return f;
-    };
-    const out = [];
-    // Variant: the base form beside its variant
-    const row = el('div', 'art');
-    row.appendChild(fig(a.art, k.pixel, e.n));
-    if (a.variant) row.appendChild(fig(a.variant.art, a.variant.px, a.variant.n));
-    out.push(formHead('variant', 'Variant'), row);
-    // Starlight: its colours
-    out.push(formHead('starlight', a.starlight && a.starlight.n ? a.starlight.n : 'Starlight'));
-    if (a.starlight) {
-      const sw = el('div', 'swatches');
-      for (const [c1, c2] of a.starlight.colors) { const sd = el('div'); sd.style.background = `linear-gradient(135deg, ${c1} 0 50%, ${c2 || c1} 50% 100%)`; sw.appendChild(sd); }
-      out.push(sw);
-    } else out.push(el('div', 'note', 'This Kibo has no Starlight colours.'));
-    // Shiny: the factors only Shiny Kibo can have (the checkbox highlights them)
-    const cb = el('input');
-    cb.type = 'checkbox';
-    cb.title = 'Highlight the Shiny only factors';
-    const cl = el('label', 'hl-shiny');
-    cl.append(cb, 'Highlight its factors');
-    out.push(formHead('shiny', 'Shiny', a.shiny ? cl : null));
-    out.push(el('div', 'note', a.shiny ? 'Shiny Kibo can also have the factors marked "Shiny only".' : 'This Kibo has no Shiny only factors.'));
-    cb.onchange = () => d.querySelectorAll('.factors > *').forEach((n) => n.classList.toggle('dim', cb.checked && !shinyRows.includes(n)));
+    const variants = a.variants || [];
+    // several variants of one name are told apart by number
+    const vName = (v, i) => (variants.length > 1 && variants.every((x) => x.n === variants[0].n) ? `${v.n} ${i + 1}` : v.n);
+    const out = [appearanceView(e, a, vName)];
+    out.push(el('div', 'note foot', 'Appearance is simulated and may differ from in-game.'));
     d.appendChild(section({ h: 'Appearances' }, null, out));
   }
 
   for (const x of e.x || []) d.appendChild(section(x));
+}
+
+/**
+ * A box like a form heading (icon, name, current value) that opens a list; hovering an option
+ * previews it (`preview(i)`, `preview(null)` when the pointer leaves), clicking picks it.
+ * options: [{ n, img?, swatch?, sub? }].
+ */
+function pickBox({ ic, label, options, selected, preview, pick, disabled, why }) {
+  const wrap = el('div', 'kd-wrap');
+  const box = el('button', 'kd');
+  const value = el('span', 'kd-v');
+  const show = (i) => {
+    const o = options[i];
+    value.replaceChildren();
+    const ch = o && o.chip && icon(o.chip, 'kd-chip');
+    if (ch) value.appendChild(ch);
+    else if (o && o.swatch) { const s = el('i', 'kd-sw'); s.style.background = o.swatch; value.appendChild(s); }
+    value.append(o ? o.n : '');
+  };
+  const fi = icon(ic);
+  if (fi) box.appendChild(fi);
+  const text = el('span', 'kd-t');
+  text.append(el('b', '', label), value);
+  box.append(text, el('span', 'kd-chev', '▾'));
+  box.disabled = !!disabled;
+  if (disabled) box.title = why;
+  show(selected);
+  const menu = el('div', 'kd-menu');
+  menu.hidden = true;
+  const close = () => {
+    menu.hidden = true;
+    box.classList.remove('open');
+    preview(null);
+    document.removeEventListener('pointerdown', outside, true);
+  };
+  const outside = (ev) => { if (!wrap.contains(ev.target)) close(); };
+  options.forEach((o, i) => {
+    const row = el('div', 'kd-opt');
+    if (o.img) { const im = icon(o.img); row.appendChild(im || el('span', 'kd-noimg')); }
+    const ch = o.chip && icon(o.chip, 'kd-chip');
+    if (ch) row.appendChild(ch);
+    else if (o.swatch) { const s = el('i', 'kd-sw'); s.style.background = o.swatch; row.appendChild(s); }
+    row.appendChild(el('span', 'kd-n', o.n));
+    if (o.sub) row.appendChild(el('span', 'kd-sub', o.sub));
+    row.onpointerenter = () => preview(i);
+    row.onclick = () => {
+      selected = i;
+      show(i);
+      menu.querySelectorAll('.kd-opt').forEach((x, k) => x.classList.toggle('on', k === i));
+      pick(i);
+      close();
+    };
+    row.classList.toggle('on', i === selected);
+    menu.appendChild(row);
+  });
+  menu.onpointerleave = () => preview(null);
+  box.onclick = () => {
+    if (!menu.hidden) return close();
+    menu.hidden = false;
+    box.classList.add('open');
+    document.addEventListener('pointerdown', outside, true);
+  };
+  wrap.append(box, menu);
+  return wrap;
+}
+
+/**
+ * Appearances: the Kibo's 3D model (read from the game when it first comes into view) with its
+ * looks as controls: Variant and Starlit pick boxes, previewed on hover, and a Shiny checkbox.
+ * Starlit and Shiny are the game's animated effects, drawn here after them (see KV_FS).
+ */
+function appearanceView(e, a, vName) {
+  const m = a.model && window.wiki && window.wiki.kiboModel ? a.model : null;
+  const box = el('div', 'kview');
+  const look = { variant: -1, preset: -1, shiny: false };
+  let hover = null;
+  const viewer = m ? kiboStage(m, () => (hover ? { ...look, ...hover } : look)) : null;
+  const kick = () => viewer && viewer.kick();
+  const ic = (id) => (a.icons && a.icons[id] ? a.icons[id].ic : '');
+  const variants = a.variants || [];
+  const colors = (a.starlight && a.starlight.colors) || [];
+  const controls = el('div', 'kd-row');
+  controls.append(
+    pickBox({
+      ic: ic('variant'),
+      label: 'Variant',
+      options: [{ n: 'Normal', img: e.ic || '' }, ...variants.map((v, i) => ({ n: vName(v, i), img: v.ic, sub: v.chance }))],
+      selected: 0,
+      disabled: !variants.length,
+      why: 'This Kibo has no Variant',
+      preview: (i) => { hover = i === null ? null : { variant: i - 1 }; kick(); },
+      pick: (i) => { look.variant = i - 1; kick(); },
+    }),
+    pickBox({
+      ic: ic('starlight'),
+      label: 'Starlit',
+      options: [{ n: 'None' }, ...colors.map(({ c1, c2, ic: chip }, i) => ({ n: `Colour ${i + 1}`, chip, swatch: `linear-gradient(135deg, ${c1} 0 50%, ${c2 || c1} 50% 100%)` }))],
+      selected: 0,
+      disabled: !colors.length,
+      why: 'This Kibo has no Starlit colours',
+      preview: (i) => { hover = i === null ? null : { preset: i - 1 }; kick(); },
+      pick: (i) => { look.preset = i - 1; kick(); },
+    }),
+  );
+  // Shiny: the same box, a checkbox at its end
+  const sh = el('label', 'kd');
+  const si = icon(ic('shiny'));
+  if (si) sh.appendChild(si);
+  const st = el('span', 'kd-t');
+  const sv = el('span', 'kd-v', 'Off');
+  st.append(el('b', '', 'Shiny'), sv);
+  const cb = el('input');
+  cb.type = 'checkbox';
+  cb.onchange = () => { look.shiny = cb.checked; sv.textContent = cb.checked ? 'On' : 'Off'; kick(); };
+  sh.append(st, cb);
+  const shw = el('div', 'kd-wrap');
+  shw.appendChild(sh);
+  controls.appendChild(shw);
+  if (viewer) box.appendChild(viewer.el);
+  box.appendChild(controls);
+  return box;
+}
+
+/** The 3D stage: `getLook()` -> { variant: -1 | i, preset: -1 | i, shiny }. Returns { el, kick }. */
+function kiboStage(m, getLook) {
+  const stage = el('div', 'kv-stage');
+  const canvas = el('canvas');
+  const status = el('div', 'kv-status', 'Loading the model…');
+  stage.append(canvas, status);
+  const presets = m.starlit || [];
+  let gl = null, prog = null, model = null, raf = 0, started = false;
+  // facing the camera, still; drag turns it, double-click faces it front again
+  const FRONT = { yaw: 0, pitch: 0.06, zoom: 1 };
+  const view = { ...FRONT, last: 0 };
+  const t0 = performance.now();
+
+  function kick() { if (!raf && model) raf = requestAnimationFrame(frame); }
+
+  async function start() {
+    if (started) return;
+    started = true;
+    gl = canvas.getContext('webgl2', { antialias: true, premultipliedAlpha: true });
+    if (!gl) { status.textContent = '3D is not available on this computer (no WebGL 2).'; return; }
+    try {
+      prog = kvProgram(gl);
+      prog.sparks = kvProgram(gl, KV_SPARK_VS, KV_SPARK_FS);
+      prog.star = kvProgram(gl, KV_VS, KV_STAR_FS);
+      const r = await window.wiki.kiboModel(m.prefab, m.variants || []);
+      model = await kvUpload(gl, r);
+      status.textContent = '';
+      kick();
+    } catch (err) {
+      status.textContent = `No model: ${String((err && err.message) || err).replace(/^Error invoking remote method '[^']+': (Error: )?/, '')}`;
+    }
+  }
+  // read the model once the stage is on screen (its section open)
+  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); } });
+  io.observe(stage);
+
+  let drag = null;
+  stage.addEventListener('pointerdown', (ev) => {
+    drag = { x: ev.clientX, y: ev.clientY, yaw: view.yaw, pitch: view.pitch };
+    stage.setPointerCapture(ev.pointerId);
+  });
+  stage.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    view.yaw = drag.yaw + (ev.clientX - drag.x) * 0.01;
+    view.pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + (ev.clientY - drag.y) * 0.008));
+    kick();
+  });
+  const up = () => { drag = null; };
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('dblclick', () => { Object.assign(view, FRONT); kick(); });
+  stage.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    view.zoom = Math.max(0.35, Math.min(2.5, view.zoom * Math.exp(ev.deltaY * 0.0012)));
+    kick();
+  }, { passive: false });
+
+  function frame(now) {
+    raf = 0;
+    if (!canvas.isConnected || !model) return;
+    // paused while hidden (section closed, another entry open); resumed on the next interaction
+    if (!canvas.offsetParent) { view.last = 0; setTimeout(kick, 400); return; }
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    view.last = now;
+    const look = getLook();
+    const preset = presets[look.preset];
+    // a Starlit colour's picture, the first time it is shown
+    const nebula = model.star && model.star.nebula;
+    if (preset && preset.tex && nebula && !(preset.tex in nebula)) {
+      nebula[preset.tex] = null;
+      window.wiki.starlitTexture(preset.tex)
+        .then((png) => kvTexture(gl, png, true))
+        .then((t) => { nebula[preset.tex] = t; kick(); })
+        .catch(() => {});
+    }
+    kvDraw(gl, prog, model, view, look, preset, (now - t0) / 1000, w, h);
+    if (look.preset >= 0 || look.shiny || drag) kick();
+    else view.last = 0;
+  }
+  return { el: stage, kick };
+}
+
+// ---- the stage's drawing (WebGL 2)
+
+const KV_VS = `#version 300 es
+in vec3 aPos; in vec3 aNrm; in vec2 aUv;
+uniform mat4 uP, uMV; uniform float uGrow;
+out vec3 vN; out vec2 vUv; out vec3 vV; out vec3 vObj; out vec3 vObjN;
+void main() {
+  vec3 p = aPos + aNrm * uGrow;
+  vec4 mv = uMV * vec4(p, 1.0);
+  vV = mv.xyz; vN = mat3(uMV) * aNrm; vUv = aUv; vObj = aPos; vObjN = aNrm;
+  gl_Position = uP * mv;
+}`;
+// the body (mode 0, with its dye colours and Shiny's warm rim) and Shiny's yellow outline (mode 2)
+const KV_FS = `#version 300 es
+precision highp float;
+uniform int uMode;            // 0 body, 2 Shiny outline shell
+uniform sampler2D uTex, uDye;
+uniform bool uHasTex, uHasDye, uBlend;
+uniform vec4 uBase; uniform vec3 uDyeC[4]; uniform float uCut, uTime, uWeight, uSoft, uShinyOn;
+uniform vec3 uLight;
+in vec3 vN; in vec2 vUv; in vec3 vV;
+out vec4 o;
+const vec3 SHINY = vec3(1.0, 0.84, 0.28);
+void main() {
+  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+  float ndv = clamp(dot(n, normalize(-vV)), 0.0, 1.0);
+  if (uMode == 2) {
+    // the outline: the body's back faces pushed out a few pixels, behind it
+    float a = uWeight * (uSoft > 0.5 ? pow(ndv, 1.3) : 1.0) * (0.9 + 0.1 * sin(uTime * 2.2));
+    o = vec4(SHINY * a, a);
+    return;
+  }
+  vec4 c = uBase;
+  if (uHasTex) c *= texture(uTex, vUv);
+  if (c.a < uCut) discard;
+  if (uHasDye) {
+    vec4 k = texture(uDye, vUv);
+    c.rgb *= mix(vec3(1), uDyeC[0], k.r) * mix(vec3(1), uDyeC[1], k.g) * mix(vec3(1), uDyeC[2], k.b) * mix(vec3(1), uDyeC[3], k.a);
+  }
+  float lit = 0.62 + 0.38 * smoothstep(0.0, 0.5, dot(n, uLight));
+  vec3 col = c.rgb * lit;
+  if (uShinyOn > 0.5) col = col * vec3(1.05, 1.02, 0.94) + SHINY * pow(1.0 - ndv, 3.0) * 0.28;
+  float al = uBlend ? c.a : 1.0;
+  o = vec4(col * al, al);
+}`;
+// Starlit: the game's "Lens Render Pipeline/Effect/Crystal" (its forward pass, keywords _FLOWMAP_ON
+// _MULTIPARALLAX _NORMAL_MAP_ON), drawn over a body mesh and blended by its mask. Step for step
+// as the game's compiled shader, but for its normal map (left out) and its tangent frame (made here
+// from the screen derivatives). Colours are linear, as in the game; the result is tone-mapped.
+const KV_STAR_FS = `#version 300 es
+precision highp float;
+uniform sampler2D uMask, uNeb, uStars, uFlow;   // sRGB textures: read as linear
+uniform int uMaskCh;
+uniform mat4 uMV;
+uniform float uTime;
+uniform vec3 uOrigin, uLight;                    // the model's origin, the light (view space)
+uniform float uInnerDepth1, uInnerDepth2, uInnerDepth3, uInnerDepth4, uFlowDepth, uInnerTex1Contrast1, uInnerTex1Hue, uInnerTex1Saturation, uInnerTex1Value,
+  uInnerTex1Smoothness, uInnerTex2Smoothness, uInnerTex1OffsetTime, uInnerTex2OffsetTime, uInnerTex1UseVsUV, uInnerTex2UseVsUV, uInnerTex2UVMirror, uFlowUseVsUV, uFlowUVMirror,
+  uLayer2Mode, uInner1UseGradualColor, uLayer1GradualScale, uLayer1GradualMin, uLayer1GradualMax, uUseNoiseMask, uNoiseScale, uNoiseSpeed, uNoiseIntensity,
+  uFlowSpeed, uFlowFadeIntensity, uTintRange, uRimPower, uRimIntensity, uScaleOffset, uCutoff, uAlphaClipOn;
+uniform vec4 uInnerLayerColor1, uInnerLayerColor2, uInnerLayerColor3, uInnerLayerColor4, uFlowColor, uTintColor, uLayer1GradualColor1, uLayer1GradualColor2, uDarkSideColor;
+uniform vec4 uLayer1GradualVector, uInnerScaleOffset3, uInnerScaleOffset4, uST_BaseMap, uST_InnerTex1, uST_InnerTex2, uST_InnerFlowTex;
+in vec3 vN; in vec2 vUv; in vec3 vV; in vec3 vObj; in vec3 vObjN;
+out vec4 o;
+const vec3 LUM = vec3(0.212673, 0.715152, 0.072175);
+bool on(float x) { return x >= 0.5; }
+float sstep(float lo, float hi, float x) { float t = clamp((x - lo) / (hi - lo), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+float hash(vec3 c) { return fract(sin(dot(sin(c), vec3(12.9898, 78.233, 37.719))) * 143758.546875); }
+float vnoise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), b = mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x);
+  float c = mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), d = mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x);
+  return mix(mix(a, b, f.y), mix(c, d, f.y), f.z);
+}
+vec3 rgb2hsv(vec3 c) {
+  vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+  vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+  vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+  float d = q.x - min(q.w, q.y);
+  return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + 1e-10)), d / (q.x + 1e-10), q.x);
+}
+vec3 aces(vec3 x) { return clamp(x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+vec3 toSrgb(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+void main() {
+  vec4 mk = texture(uMask, vUv * uST_BaseMap.xy + uST_BaseMap.zw);
+  float a = uMaskCh == 0 ? mk.r : uMaskCh == 1 ? mk.g : uMaskCh == 2 ? mk.b : mk.a;
+  if (on(uAlphaClipOn) && a < uCutoff) discard;
+  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+  vec3 v = normalize(-vV);
+  // the view direction in the surface's tangent frame: the parallax of the layers
+  vec3 dp1 = dFdx(vV), dp2 = dFdy(vV);
+  vec2 du1 = dFdx(vUv), du2 = dFdy(vUv);
+  vec3 r1 = cross(dp2, n), r2 = cross(n, dp1);
+  vec3 T = r1 * du1.x + r2 * du2.x, B = r1 * du1.y + r2 * du2.y;
+  float im = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-20));
+  vec2 par = normalize(vec3(dot(T * im, v), dot(B * im, v), dot(n, v))).xy * 0.77;
+  // screen-space UVs about the model's origin, at its distance
+  vec2 vs = (vV.xy / -vV.z * max(-uOrigin.z, 1.0) - uOrigin.xy) / max(uScaleOffset, 1e-5);
+  float t1 = on(uInnerTex1OffsetTime) ? uTime : 1.0, t2 = on(uInnerTex2OffsetTime) ? uTime : 1.0;
+  // layer 1: the Starlit colour's picture, its contrast, saturation, hue and value changed...
+  vec2 uv1 = ((on(uInnerTex1UseVsUV) ? vs : vUv) - par * uInnerDepth1) * uST_InnerTex1.xy + uST_InnerTex1.zw * t1;
+  vec3 c = texture(uNeb, uv1, uInnerTex1Smoothness * 7.0).rgb;
+  c = (c - 0.217638) * (uInnerTex1Contrast1 + 1.0) + 0.217638;
+  float l = dot(c, LUM);
+  c = l + (c - l) * (uInnerTex1Saturation + 1.0);
+  vec3 h = rgb2hsv(c);
+  h.x += uInnerTex1Hue;
+  h.z += abs(uInnerTex1Value) * (uInnerTex1Value - h.z);
+  c = h.z * mix(vec3(1.0), clamp(abs(fract(h.x + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0), h.y);
+  // ...its brightness in the gradient's colours, which wander over a 3D noise through the model
+  vec3 op = vObj / max(abs(uScaleOffset), 1e-5);
+  float g = sstep(uLayer1GradualMin, uLayer1GradualMax, vnoise(abs(op) * uLayer1GradualScale + uTime * uLayer1GradualVector.xyz));
+  vec3 inner = on(uInner1UseGradualColor) ? mix(uLayer1GradualColor1.rgb, uLayer1GradualColor2.rgb, g) * dot(c, LUM) : c * uInnerLayerColor1.rgb;
+  // layers 2-4: the star map's R, G and B at three depths, under a moving noise
+  float nm = on(uUseNoiseMask) ? sstep(uNoiseIntensity, 1.0, vnoise(op * uNoiseScale + uTime * uNoiseSpeed)) : 1.0;
+  vec2 b2 = on(uInnerTex2UseVsUV) ? (on(uInnerTex2UVMirror) ? abs(vs) : vs) : vUv;
+  float s2 = uInnerTex2Smoothness * 7.0;
+  float sr = texture(uStars, (b2 - par * uInnerDepth2) * uST_InnerTex2.xy + uST_InnerTex2.zw * t2 * 0.8, s2).r;
+  float sg = texture(uStars, (b2 - par * uInnerDepth3) * uInnerScaleOffset3.xy + uInnerScaleOffset3.zw * t2 * 0.5, s2).g;
+  float sb = texture(uStars, (b2 - par * uInnerDepth4) * uInnerScaleOffset4.xy + uInnerScaleOffset4.zw * t2 * 0.2, s2).b;
+  vec4 stars = nm * (sr * uInnerLayerColor2 + sg * uInnerLayerColor3 + sb * uInnerLayerColor4);
+  vec3 col = on(uLayer2Mode) ? mix(inner, stars.rgb, stars.w * uInnerLayerColor2.w) : inner + stars.rgb;
+  // the flow: a scrolling noise in the flow colour, faded where the surface turns away
+  vec2 bf = on(uFlowUseVsUV) ? (on(uFlowUVMirror) ? abs(vs) : vs) : vUv;
+  float ft = uTime * uFlowSpeed;
+  ft = ft >= 0.0 ? fract(ft) : -fract(-ft);
+  vec3 flow = texture(uFlow, (bf - par * uFlowDepth) * uST_InnerFlowTex.xy + ft * uST_InnerFlowTex.zw).rgb * uFlowColor.rgb;
+  vec3 ov = normalize(transpose(mat3(uMV)) * v);
+  float fy = min(abs(ov.y * vObjN.y) * 1.111111, 1.0);
+  float fd = max(dot(normalize(ov.xz), normalize(vObjN.xz)), fy * fy * (3.0 - 2.0 * fy));
+  flow *= 1.0 + uFlowFadeIntensity * (fd * fd * fd * fd * fd - 1.0);
+  // the tint colour at the rim
+  float ndv = clamp(dot(n, v), 1e-4, 1.0);
+  float rim = sstep(uRimPower, 1.0, 1.0 - pow(ndv, uTintRange)) * uTintColor.w * uRimIntensity;
+  col = mix(col, uTintColor.rgb, rim) + flow * uFlowColor.w;
+  // its dark side
+  col *= mix(uDarkSideColor.rgb, vec3(1.0), sstep(0.6, 0.8, clamp(dot(n, uLight) * 0.5 + 0.5, 0.0, 1.0)));
+  o = vec4(toSrgb(aces(col)) * a, a);
+}`;
+// Shiny's sparkles: white dots and a few gold four-point stars that drift around the body
+// (aPos/aNrm: a surface point; aUv: two random numbers)
+const KV_SPARK_VS = `#version 300 es
+in vec3 aPos; in vec3 aNrm; in vec2 aUv;
+uniform mat4 uP, uMV; uniform float uTime, uSize, uPx;
+out float vA; out float vStar;
+void main() {
+  float life = fract(uTime * (0.12 + 0.1 * aUv.y) + aUv.x);
+  vStar = step(0.78, aUv.y);
+  vec3 p = aPos + aNrm * uSize * (0.06 + 0.22 * fract(aUv.x * 7.3))
+    + vec3(sin(uTime * 0.7 + aUv.x * 40.0), 0.0, cos(uTime * 0.6 + aUv.y * 40.0)) * uSize * 0.03
+    + vec3(0.0, uSize * 0.12 * life, 0.0);
+  vec4 mv = uMV * vec4(p, 1.0);
+  gl_Position = uP * mv;
+  vA = smoothstep(0.0, 0.25, life) * smoothstep(1.0, 0.6, life) * (0.6 + 0.4 * sin(uTime * 5.0 + aUv.y * 60.0));
+  gl_PointSize = max(2.0, uPx * uSize * (vStar > 0.5 ? 0.06 : 0.022) / -mv.z);
+}`;
+const KV_SPARK_FS = `#version 300 es
+precision highp float;
+in float vA; in float vStar;
+out vec4 o;
+void main() {
+  vec2 c = gl_PointCoord * 2.0 - 1.0;
+  float r = length(c);
+  float i;
+  vec3 col;
+  if (vStar > 0.5) {
+    // a gold four-point star
+    i = max(0.0, 1.0 - r) * (exp(-abs(c.x) * 14.0) + exp(-abs(c.y) * 14.0)) + exp(-r * r * 18.0);
+    col = vec3(1.0, 0.82, 0.35);
+  } else {
+    i = exp(-r * r * 6.0);
+    col = vec3(1.0, 0.98, 0.92);
+  }
+  i *= vA;
+  o = vec4(col * i, i);
+}`;
+
+function kvProgram(gl, vs = KV_VS, fs = KV_FS) {
+  const sh = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+  gl.bindAttribLocation(p, 0, 'aPos');
+  gl.bindAttribLocation(p, 1, 'aNrm');
+  gl.bindAttribLocation(p, 2, 'aUv');
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {};
+  for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+    const name = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, '');
+    u[name] = gl.getUniformLocation(p, name);
+  }
+  return { p, u };
+}
+
+/** A .glb (the reskinner's preview export: meshes already posed, named by their game mesh). */
+function kvParse(bytes) {
+  const buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+  const dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('not a model file');
+  let json = null, bin = 0;
+  for (let at = 12; at + 8 <= buf.byteLength;) {
+    const len = dv.getUint32(at, true), type = dv.getUint32(at + 4, true);
+    if (type === 0x4e4f534a) json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, at + 8, len)));
+    else if (type === 0x004e4942) bin = at + 8;
+    at += 8 + len;
+  }
+  const N = { SCALAR: 1, VEC2: 2, VEC3: 3 };
+  const read = (i) => {
+    const a = json.accessors[i], bv = json.bufferViews[a.bufferView];
+    const off = bin + (bv.byteOffset || 0) + (a.byteOffset || 0), n = a.count * N[a.type];
+    if (a.componentType === 5126) return new Float32Array(buf.slice(off, off + n * 4));
+    if (a.componentType === 5125) return new Uint32Array(buf.slice(off, off + n * 4));
+    return Uint32Array.from(new Uint16Array(buf.slice(off, off + n * 2)));
+  };
+  const images = (json.images || []).map((im) => {
+    const bv = json.bufferViews[im.bufferView];
+    return new Blob([new Uint8Array(buf, bin + (bv.byteOffset || 0), bv.byteLength)], { type: im.mimeType || 'image/png' });
+  });
+  const parts = [];
+  for (const node of json.nodes || []) {
+    if (node.mesh === undefined) continue;
+    const mesh = json.meshes[node.mesh];
+    for (const prim of mesh.primitives) {
+      const mat = (json.materials || [])[prim.material] || {};
+      const pbr = mat.pbrMetallicRoughness || {};
+      const tex = pbr.baseColorTexture && json.textures[pbr.baseColorTexture.index];
+      parts.push({
+        name: mesh.name || '',
+        pos: read(prim.attributes.POSITION), nrm: read(prim.attributes.NORMAL),
+        uv: prim.attributes.TEXCOORD_0 !== undefined ? read(prim.attributes.TEXCOORD_0) : null,
+        idx: read(prim.indices),
+        base: pbr.baseColorFactor || [1, 1, 1, 1],
+        image: tex ? tex.source : -1,
+        cut: mat.alphaMode === 'MASK' ? (mat.alphaCutoff === undefined ? 0.5 : mat.alphaCutoff) : -1,
+      });
+    }
+  }
+  return { parts, images };
+}
+
+/** A texture from PNG bytes (or a Blob); `srgb`: colours the shader reads as linear. */
+async function kvTexture(gl, blob, srgb = false) {
+  if (!blob) return null;
+  const bmp = await createImageBitmap(blob instanceof Blob ? blob : new Blob([blob], { type: 'image/png' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  return t;
+}
+
+async function kvUpload(gl, r) {
+  const hidden = new Set(r.hidden || []);
+  const { parts: all, images } = kvParse(r.glb);
+  const parts = all.filter((p) => !hidden.has(p.name)); // the ones the game switches off
+  const texture = (blob) => kvTexture(gl, blob);
+  const glbTex = await Promise.all(images.map(texture));
+  const body = r.body || null;
+  const bodyTex = body ? { diffuse: await texture(body.diffuse), dye: await texture(body.dye) } : null;
+  // each variant: its dye colours, and its colour map when it has its own
+  const variants = await Promise.all((r.variants || []).map(async (v) => (v ? { colors: v.colors, diffuse: v.diffuse ? await texture(v.diffuse) : null } : null)));
+  // Starlit: its material's numbers and textures (sRGB, as the game has them); each colour's own
+  // picture (nebula) is fetched when it is first shown
+  let star = null;
+  if (r.starlit) {
+    const masks = {};
+    for (const [k, png] of Object.entries(r.starlit.masks || {})) masks[k] = await kvTexture(gl, png, true);
+    star = { ...r.starlit, masks, stars: await kvTexture(gl, r.starlit.stars, true), flow: await kvTexture(gl, r.starlit.flow, true), nebula: {} };
+  }
+  const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  const out = [];
+  for (const p of parts) {
+    for (let i = 0; i < p.pos.length; i += 3) for (let k = 0; k < 3; k++) { min[k] = Math.min(min[k], p.pos[i + k]); max[k] = Math.max(max[k], p.pos[i + k]); }
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const attr = (loc, data, size) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    };
+    attr(0, p.pos, 3);
+    attr(1, p.nrm, 3);
+    attr(2, p.uv || new Float32Array((p.pos.length / 3) * 2), 2);
+    const ib = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, p.idx, gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    const isBody = !!(body && body.renderers.includes(p.name));
+    const layer = star && star.parts.find((x) => x.renderers.includes(p.name));
+    out.push({
+      vao, count: p.idx.length, base: p.base, cut: p.cut,
+      tex: isBody && bodyTex.diffuse ? bodyTex.diffuse : glbTex[p.image] || null,
+      body: isBody,
+      star: layer ? { mask: star.masks[layer.mask] || null, channel: layer.channel } : null,
+      blend: /trans/i.test(p.name),
+    });
+  }
+  const center = min.map((v, i) => (v + max[i]) / 2);
+  const radius = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2 || 1;
+  // Shiny's sparkles start on the surface: random vertices of the solid parts
+  const solid = parts.filter((p) => !/trans/i.test(p.name));
+  const total = solid.reduce((t, p) => t + p.pos.length / 3, 0);
+  const SPARKS = 40;
+  const sp = new Float32Array(SPARKS * 3), sn = new Float32Array(SPARKS * 3), ss = new Float32Array(SPARKS * 2);
+  for (let k = 0; k < SPARKS && total; k++) {
+    let v = Math.floor(Math.random() * total);
+    const p = solid.find((x) => (v < x.pos.length / 3 ? true : ((v -= x.pos.length / 3), false)));
+    sp.set(p.pos.subarray(v * 3, v * 3 + 3), k * 3);
+    sn.set(p.nrm.subarray(v * 3, v * 3 + 3), k * 3);
+    ss[k * 2] = Math.random();
+    ss[k * 2 + 1] = Math.random();
+  }
+  const sparks = gl.createVertexArray();
+  gl.bindVertexArray(sparks);
+  [[sp, 3], [sn, 3], [ss, 2]].forEach(([data, size], loc) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  });
+  gl.bindVertexArray(null);
+  // for framing: a sample of its points, around its centre
+  const count = parts.reduce((t, p) => t + p.pos.length / 3, 0);
+  const step = Math.max(1, Math.floor(count / 4000));
+  const fitPts = [];
+  for (const p of parts) for (let i = 0; i < p.pos.length / 3; i += step) fitPts.push(p.pos[i * 3] - center[0], p.pos[i * 3 + 1] - center[1], p.pos[i * 3 + 2] - center[2]);
+  return { parts: out, center, radius, fitPts, fit: null, body, bodyTex, star, variants, sparks: { vao: sparks, count: total ? SPARKS : 0 } };
+}
+
+function kvMul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    let s = 0;
+    for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+    o[c * 4 + r] = s;
+  }
+  return o;
+}
+
+const KV_LIGHT = (() => { const l = [0.35, 0.8, 0.55], n = Math.hypot(...l); return l.map((x) => x / n); })();
+
+/** Set a Starlit material's numbers, then a Starlit colour's (pet_color) over them. */
+function kvStarUniforms(gl, u, st, preset) {
+  for (const [k, x] of Object.entries(st.f)) if (u['u' + k]) gl.uniform1f(u['u' + k], x);
+  for (const [k, x] of Object.entries({ ...st.c, ...st.v })) if (u['u' + k]) gl.uniform4fv(u['u' + k], x);
+  for (const [k, x] of Object.entries(st.st)) if (u['uST_' + k]) gl.uniform4fv(u['uST_' + k], x);
+  const [hue, sat, val] = preset.hsv || [st.f.InnerTex1Hue, st.f.InnerTex1Saturation, st.f.InnerTex1Value];
+  gl.uniform1f(u.uInnerTex1Hue, hue);
+  gl.uniform1f(u.uInnerTex1Saturation, sat);
+  gl.uniform1f(u.uInnerTex1Value, val);
+  gl.uniform4fv(u.uLayer1GradualColor1, [...preset.c1, 1]);
+  gl.uniform4fv(u.uLayer1GradualColor2, [...preset.c2, 1]);
+  gl.uniform4fv(u.uFlowColor, [...preset.flow, st.c.FlowColor[3]]);
+  gl.uniform4fv(u.uTintColor, [...preset.tint, 1]);
+  gl.uniform1f(u.uTintRange, preset.range);
+}
+
+function kvDraw(gl, prog, M, view, look, preset, time, w, h) {
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const { p, u } = prog;
+  gl.useProgram(p);
+  const fov = 0.6, aspect = w / h, near = M.radius * 0.05, far = M.radius * 20;
+  const f = 1 / Math.tan(fov / 2);
+  const P = new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
+  const tf = Math.tan(fov / 2);
+  // framed from the front: the nearest the camera can be with every point in view
+  if (!M.fit || M.fit.aspect !== aspect) {
+    let d = 0;
+    for (let i = 0; i < M.fitPts.length; i += 3) {
+      const [x, y, z] = [M.fitPts[i], M.fitPts[i + 1], M.fitPts[i + 2]];
+      d = Math.max(d, z + Math.abs(x) / (tf * aspect), z + Math.abs(y) / tf);
+    }
+    M.fit = { aspect, d: d || M.radius * 2 };
+  }
+  const dist = M.fit.d * 1.07 * view.zoom;
+  const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+  const T = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -M.center[0], -M.center[1], -M.center[2], 1]);
+  const Ry = new Float32Array([cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]);
+  const Rx = new Float32Array([1, 0, 0, 0, 0, cp, sp, 0, 0, -sp, cp, 0, 0, 0, 0, 1]);
+  const D = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -dist, 1]);
+  const MV = kvMul(D, kvMul(Rx, kvMul(Ry, T)));
+  gl.uniformMatrix4fv(u.uP, false, P);
+  gl.uniformMatrix4fv(u.uMV, false, MV);
+  gl.uniform1f(u.uTime, time);
+  gl.uniform1f(u.uGrow, 0);
+  gl.uniform1f(u.uWeight, 1);
+  gl.uniform1f(u.uSoft, 0);
+  gl.uniform1f(u.uShinyOn, look.shiny ? 1 : 0);
+  gl.uniform3fv(u.uLight, KV_LIGHT);
+  const variant = look.variant >= 0 ? M.variants[look.variant] : null;
+  const unused = (M.body && M.body.unused) || [];
+  const dye = new Float32Array(((variant && variant.colors) || (M.body && M.body.colors) || [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]).flatMap((x, i) => (unused[i] ? [1, 1, 1] : x)));
+  const bind = (unit, tex, loc, has) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(loc, unit);
+    if (has) gl.uniform1i(has, tex ? 1 : 0);
+  };
+  const drawPart = (part, mode) => {
+    gl.uniform1i(u.uMode, mode);
+    if (mode === 0) {
+      bind(0, part.body && variant && variant.diffuse ? variant.diffuse : part.tex, u.uTex, u.uHasTex);
+      bind(1, part.body && M.bodyTex ? M.bodyTex.dye : null, u.uDye, u.uHasDye);
+      gl.uniform3fv(u.uDyeC, dye);
+      gl.uniform4fv(u.uBase, part.base);
+      gl.uniform1f(u.uCut, part.cut);
+      gl.uniform1i(u.uBlend, part.blend ? 1 : 0);
+    }
+    gl.bindVertexArray(part.vao);
+    gl.drawElements(gl.TRIANGLES, part.count, gl.UNSIGNED_INT, 0);
+  };
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  gl.disable(gl.CULL_FACE);
+  gl.disable(gl.BLEND);
+  gl.depthMask(true);
+  for (const part of M.parts) if (!part.blend) drawPart(part, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthMask(false);
+  // Starlit: its material drawn again over the body meshes it covers, blended by its mask
+  const S = M.star;
+  const neb = preset && S && S.nebula[preset.tex];
+  if (neb && prog.star) {
+    const s = prog.star;
+    gl.useProgram(s.p);
+    gl.uniformMatrix4fv(s.u.uP, false, P);
+    gl.uniformMatrix4fv(s.u.uMV, false, MV);
+    gl.uniform1f(s.u.uGrow, 0);
+    gl.uniform1f(s.u.uTime, time);
+    gl.uniform3fv(s.u.uLight, KV_LIGHT);
+    gl.uniform3fv(s.u.uOrigin, [MV[12], MV[13], MV[14]]);
+    kvStarUniforms(gl, s.u, S, preset);
+    bind(1, neb, s.u.uNeb);
+    bind(2, S.stars, s.u.uStars);
+    bind(3, S.flow, s.u.uFlow);
+    for (const part of M.parts) {
+      if (!part.star || !part.star.mask) continue;
+      bind(0, part.star.mask, s.u.uMask);
+      gl.uniform1i(s.u.uMaskCh, part.star.channel);
+      gl.bindVertexArray(part.vao);
+      gl.drawElements(gl.TRIANGLES, part.count, gl.UNSIGNED_INT, 0);
+    }
+    gl.useProgram(p);
+  }
+  for (const part of M.parts) if (part.blend) drawPart(part, 0);
+  if (look.shiny) {
+    // the outline: back faces pushed out a few pixels (a crisp line, then a soft glow); the
+    // brightest wins where they overlap
+    const px = (2 * dist * tf) / h; // a pixel, in model units, at the model
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.FRONT);
+    gl.blendEquation(gl.MAX);
+    for (const [grow, weight, soft] of [[2.2, 0.95, 0], [6, 0.45, 1]]) {
+      gl.uniform1f(u.uGrow, grow * px * (window.devicePixelRatio || 1));
+      gl.uniform1f(u.uWeight, weight);
+      gl.uniform1f(u.uSoft, soft);
+      for (const part of M.parts) if (!part.blend) drawPart(part, 2);
+    }
+    gl.blendEquation(gl.FUNC_ADD);
+    gl.disable(gl.CULL_FACE);
+    gl.uniform1f(u.uGrow, 0);
+    // the sparkles, hidden where the body is in front of them
+    const s = prog.sparks;
+    if (s && M.sparks.count) {
+      gl.useProgram(s.p);
+      gl.uniformMatrix4fv(s.u.uP, false, P);
+      gl.uniformMatrix4fv(s.u.uMV, false, MV);
+      gl.uniform1f(s.u.uTime, time);
+      gl.uniform1f(s.u.uSize, M.radius);
+      gl.uniform1f(s.u.uPx, h / 2 / tf);
+      gl.bindVertexArray(M.sparks.vao);
+      gl.drawArrays(gl.POINTS, 0, M.sparks.count);
+      gl.useProgram(p);
+    }
+  }
+  gl.depthMask(true);
+  gl.disable(gl.BLEND);
+  gl.bindVertexArray(null);
 }
 
 /** Mount speed rolls as a histogram: rows are [speed 'lo~hi', multiplier, probability 'n%']; hover a bar. */

@@ -16,7 +16,7 @@ const HOTKEYS = [
   { value: 'CommandOrControl+Shift+F', label: 'Ctrl+Shift+F' },
   { value: 'F10', label: 'F10' },
 ];
-const INDEX_VERSION = 15; // bump when build-index.js changes what it writes (15: all mount base speeds)
+const INDEX_VERSION = 17; // bump when build-index.js changes what it writes (17: Kibo 3D models, Starlit textures)
 
 // ---------------------------------------------------------------- in the launcher
 
@@ -139,8 +139,10 @@ function window({ electron, modDir, dataDir, dir, settings, log }) {
       if (!words.every((w) => e.k.includes(w))) return;
       const name = `${e.n} ${e.j}`.toLowerCase();
       const first = words[0] || '';
-      const score = !first ? 3 : name.startsWith(first) ? 0 : name.includes(first) ? 1 : words.every((w) => name.includes(w)) ? 1 : 2;
-      out.push({ i, t: e.t, ic: e.ic, n: e.n, tg: e.tg || [], hit: words.every((w) => name.includes(w)) ? null : hit(e, words), score });
+      // a Kibo's book number typed alone finds it first
+      const byNo = e.no && words.length === 1 && first.replace(/^(no\.?|#)/, '').replace(/^0+/, '') === String(e.no);
+      const score = !first ? 3 : byNo || name.startsWith(first) ? 0 : name.includes(first) ? 1 : words.every((w) => name.includes(w)) ? 1 : 2;
+      out.push({ i, t: e.t, ic: e.ic, n: e.n, no: e.no, tg: e.tg || [], hit: words.every((w) => name.includes(w)) ? null : hit(e, words), score });
     });
     out.sort((a, b) => a.score - b.score || a.n.length - b.n.length || a.n.localeCompare(b.n));
     return out.slice(0, 80);
@@ -233,6 +235,61 @@ function window({ electron, modDir, dataDir, dir, settings, log }) {
   ipcMain.handle('wiki:ref', (_e, key) => (byRef.has(key) ? byRef.get(key) : -1));
   const iconBase = `${require('url').pathToFileURL(path.join(dataDir, 'wiki-icons')).href}/`;
   ipcMain.handle('wiki:state', () => ({ ...state, hotkey: hotkeyLabel(hotkey), iconBase }));
+
+  // A Kibo's 3D look (kibo-model.js), made in a worker that keeps the game files open; the last
+  // few are kept. Only prefabs and Starlit textures the index names are asked for.
+  let modelWorker = null;
+  const modelWaits = new Map();
+  const modelCache = new Map();
+  let modelSeq = 0;
+  const models = () => (index ? index.entries : []).map((e) => e.kibo && e.kibo.appearances && e.kibo.appearances.model).filter(Boolean);
+  function kiboModel(prefab, variants) {
+    const key = JSON.stringify([prefab, variants]);
+    if (modelCache.has(key)) return modelCache.get(key);
+    if (!models().some((m) => JSON.stringify([m.prefab, m.variants || []]) === key)) return Promise.reject(new Error('Unknown Kibo model.'));
+    const p = modelWork({ prefab, variants });
+    modelCache.set(key, p);
+    p.catch(() => modelCache.delete(key));
+    while (modelCache.size > 6) modelCache.delete(modelCache.keys().next().value);
+    return p;
+  }
+  // a Starlit colour's texture (a few, shared by every Kibo)
+  const starlitCache = new Map();
+  function starlitTexture(texture) {
+    if (starlitCache.has(texture)) return starlitCache.get(texture);
+    if (!models().some((m) => (m.starlit || []).some((s) => s.tex === texture))) return Promise.reject(new Error('Unknown Starlit texture.'));
+    const p = modelWork({ texture });
+    starlitCache.set(texture, p);
+    p.catch(() => starlitCache.delete(texture));
+    return p;
+  }
+  function modelWork(msg) {
+    if (!modelWorker) {
+      const gameDir = settings().all.gameDir;
+      modelWorker = new Worker(path.join(dir, 'kibo-model.js'), { workerData: { op: 'kibo-model', modDir, gameDir } });
+      modelWorker.on('message', ({ id, result, error }) => {
+        const w = modelWaits.get(id);
+        if (!w) return;
+        modelWaits.delete(id);
+        if (error) w.reject(new Error(error));
+        else w.resolve(result);
+      });
+      const fail = (e) => {
+        for (const w of modelWaits.values()) w.reject(e instanceof Error ? e : new Error(`The model reader stopped (${e}).`));
+        modelWaits.clear();
+        modelWorker = null;
+      };
+      modelWorker.on('error', fail);
+      modelWorker.on('exit', fail);
+    }
+    const id = ++modelSeq;
+    return new Promise((resolve, reject) => {
+      modelWaits.set(id, { resolve, reject });
+      modelWorker.postMessage({ id, ...msg });
+    });
+  }
+  ipcMain.handle('wiki:kibo-model', (_e, prefab, variants) => kiboModel(String(prefab || ''), Array.isArray(variants) ? variants.map(String) : []));
+  ipcMain.handle('wiki:starlit-texture', (_e, texture) => starlitTexture(String(texture || '')));
   ipcMain.on('wiki:hide', () => win && win.hide());
 
   create();

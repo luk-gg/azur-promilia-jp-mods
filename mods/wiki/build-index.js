@@ -325,7 +325,9 @@ function build({ buf, text, translate, td }) {
     }
     const seen = new Set();
     e.m = m.filter(([l, t]) => t && t !== '–' && !/^★+$/.test(t) && !seen.has(`${l}\u0000${t}`) && seen.add(`${l}\u0000${t}`));
-    e.k = [e.n, e.j, e.s, ...e.m.map((x) => x[1])].filter(Boolean).join(' ').toLowerCase();
+    // a Kibo is also found by its book number (56, 056, no.056)
+    const no = e.no ? `no.${String(e.no).padStart(3, '0')} ${String(e.no).padStart(3, '0')}` : '';
+    e.k = [e.n, e.j, no, e.s, ...e.m.map((x) => x[1])].filter(Boolean).join(' ').toLowerCase();
     // e.tg: what a search result shows under the name: icons (role, element) or plain words, no stars
     if (!e.tg) e.tg = String(e.s || '').split(' · ').filter((x) => x && !/^★+$/.test(x));
     entries.push(e);
@@ -480,6 +482,7 @@ function build({ buf, text, translate, td }) {
   const sizes = byId('pet_home_size', 'sizeType');
   const duelTags = byId('kibo_duel_tag');
   const colors = byId('pet_color', 'starcolorId');
+  const unitRows = byId('unit');
   const eggs = T('pet_egg');
   // Kibo id → the eggs that can hatch it: egg_poolitem (one row per egg) names up to four
   // egg_pooltype pools and a guaranteed group, each a list of petId#weight
@@ -679,19 +682,54 @@ function build({ buf, text, translate, td }) {
     }
 
     // appearances: Variant art, Starlight colours, Shiny
-    const starColors = list(p.petColorParam).map((x) => colors.get(Number(x.split('#')[0]))).filter(Boolean).map((c) => {
+    const starPresets = list(p.petColorParam).map((x) => colors.get(Number(x.split('#')[0]))).filter(Boolean);
+    const starColors = starPresets.map((c) => {
       const rgb = (s) => {
         const [r, g, b] = String(s || '').split('|').map(Number);
         return Number.isFinite(r) ? `rgb(${r},${g},${b})` : '';
       };
-      return [rgb(c.colorRgb1), rgb(c.colorRgb2)];
+      // its two colours, and the picture the game's Starlit picker shows for it
+      return { c1: rgb(c.colorRgb1), c2: rgb(c.colorRgb2), ic: `UI/Icon/PetStarColor/tex_petillustrative_btn_starlight_${c.starcolorId}.png` };
     });
+    // the 3D viewer: the prefab (and its variants' prefabs), and each Starlit colour as numbers
+    // (r|g|b|a|intensity: 0-255 and an HDR exponent, colour x 2^intensity)
+    const hdr = (s) => {
+      const [r, g, b, , i] = String(s || '').split('|').map(Number);
+      // as the shader gets it: the game turns these into linear colours, then applies the intensity
+      const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return Number.isFinite(r) ? [r, g, b].map((v) => +(lin(v / 255) * 2 ** (i || 0)).toFixed(4)) : [1, 1, 1];
+    };
+    const prefab = (() => {
+      const rel = String((unitRows.get(p.unitId) || {}).model || '').split(',').find((x) => x && !x.endsWith('_instance.prefab'));
+      return rel ? `Assets/ResourcesAssets/${rel}` : '';
+    })();
+    // its variants: petSpecial numbers them (n: the pre_..._s<n> prefab, its icons' _s<n>); the *Sp
+    // fields list one per variant ("|"), petSpecialWeight their odds among themselves (n#weight)
     const art = (s) => list(String(s || '').split(',').join('|')).find((x) => /_card_kibo_/.test(x)) || '';
+    const numbered = list(p.petSpecial).map(Number).filter((n) => n > 0);
+    const spNums = real(p.nameSp) || firstIcon(p.petIconSp) ? (numbered.length ? numbered : [1]) : [];
+    const spWeight = new Map(pairs(p.petSpecialWeight).map(([n, w]) => [Number(n), Number(w) || 0]));
+    const spTotal = spNums.reduce((t, n) => t + (spWeight.get(n) || 0), 0);
+    const spNames = String(p.nameSp || '').split('\n');
+    const variants = spNums.map((n, i) => ({
+      n: real(spNames[i] || spNames[0]) ? tr(spNames[i] || spNames[0]) : tr(p.name),
+      ic: firstIcon(list(p.petIconSp)[i]),
+      px: { ic: firstIcon(list(p.petPixelIconSp)[i]) },
+      art: { ic: art(list(p.kiboBoxCardIconSp)[i]) },
+      chance: spNums.length > 1 && spTotal ? `${+((100 * (spWeight.get(n) || 0)) / spTotal).toFixed(1)}%` : '',
+      prefab: prefab ? prefab.replace(/\.prefab$/, `_s${n}.prefab`) : null,
+    }));
+    const model = prefab ? {
+      prefab,
+      variants: variants.map((v) => v.prefab),
+      starlit: starPresets.map((c) => ({ tex: String(c.configId || ''), c1: hdr(c.colorRgb1), c2: hdr(c.colorRgb2), flow: hdr(c.FlowHsv), tint: hdr(c.tintColor), range: +Number(c.tintRange || 0).toFixed(3), hsv: String(c.colorHsv || '0|1|1').split('|').map(Number).slice(0, 3) })),
+    } : null;
     const appearances = {
       art: { ic: art(p.kiboBoxCardIcon) },
-      variant: real(p.nameSp) || firstIcon(p.petIconSp) ? { n: real(p.nameSp) ? tr(p.nameSp) : tr(p.name), ic: firstIcon(p.petIconSp), px: { ic: firstIcon(p.petPixelIconSp) }, art: { ic: art(p.kiboBoxCardIconSp) } } : null,
+      variants: variants.map(({ prefab: _, ...v }) => v),
       starlight: starColors.length ? { n: real(p.petColorName) ? tr(p.petColorName) : '', colors: starColors } : null,
       shiny: list(p.specialDna).length ? true : null,
+      model,
       icons: { variant: { ic: FORM.variant }, starlight: { ic: FORM.starlight }, shiny: { ic: FORM.shiny } },
     };
 
@@ -711,6 +749,8 @@ function build({ buf, text, translate, td }) {
     add({
       t: 'Kibo',
       id: p.id,
+      // its number in the Kibo book
+      no: p.iconographyshow && p.iconographyNum > 0 ? p.iconographyNum : undefined,
       ic: firstIcon(p.petIcon),
       n: tr(p.name),
       j: p.name,

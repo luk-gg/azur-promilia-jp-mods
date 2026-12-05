@@ -602,7 +602,9 @@
     let model = null; // the GPU model on screen
     const gpu = new Map(); // key -> GPU model (a few kept)
     const files = new Map(); // key -> Promise<parsed model>
-    const view = { yaw: 0.5, pitch: 0.12, zoom: 1, spin: true, last: 0 };
+    // facing the camera, still; drag turns it, double-click faces it front again
+    const FRONT = { yaw: 0, pitch: 0.06, zoom: 1 };
+    const view = { ...FRONT, spin: false, last: 0 };
     let raf = 0; // the requested animation frame
 
     function build() {
@@ -611,7 +613,7 @@
       const stage = el('div', 'rsk-stage');
       const canvas = el('canvas');
       const status = el('div', 'rsk-status');
-      const hint = el('div', 'rsk-hint', 'Drag to turn · scroll to zoom');
+      const hint = el('div', 'rsk-hint', 'Drag to turn · scroll to zoom · double-click to reset');
       stage.append(canvas, hint, status);
       const foot = el('div', 'rsk-viewer-foot');
       const blender = el('button', 'rsk-blender', 'Edit in Blender');
@@ -653,6 +655,10 @@
       };
       stage.addEventListener('pointerup', up);
       stage.addEventListener('pointercancel', up);
+      stage.addEventListener('dblclick', () => {
+        Object.assign(view, FRONT);
+        kick();
+      });
       stage.addEventListener('wheel', (e) => {
         e.preventDefault();
         view.zoom = Math.max(0.25, Math.min(2.5, view.zoom * Math.exp(e.deltaY * 0.0012)));
@@ -792,8 +798,7 @@
 
     function use(m, key) {
       model = m;
-      view.zoom = 1;
-      view.spin = true;
+      Object.assign(view, FRONT);
       status('');
       remember(key, m);
       buttons(); // the outfit is unpacked: Edit in Blender can export it
@@ -1300,7 +1305,7 @@ void main() {
     draws.sort((a, b) => a.blend - b.blend); // see-through parts last
     const center = [0, 1, 2].map((k) => (m.min[k] + m.max[k]) / 2);
     const size = [0, 1, 2].map((k) => m.max[k] - m.min[k]);
-    return { draws, textures: textures.filter(Boolean), center, height: size[1], radius: Math.hypot(...size) / 2 };
+    return { draws, textures: textures.filter(Boolean), center, size, height: size[1], radius: Math.hypot(...size) / 2 };
   }
 
   function release(gl, model) {
@@ -1314,8 +1319,10 @@ void main() {
 
   function drawModel(gl, prog, model, view, aspect) {
     const fov = 0.6;
-    const fit = Math.max(model.height / 2 / Math.tan(fov / 2), (model.radius / Math.tan(fov / 2)) * 0.75 / Math.max(aspect, 0.4));
-    const dist = fit * 1.12 * view.zoom;
+    // framed from the front: its height or its width fills most of the view, whichever is tighter
+    const [sx, sy, sz] = model.size;
+    const fit = Math.max(sy / 2 / Math.tan(fov / 2), sx / 2 / (Math.tan(fov / 2) * aspect)) + sz / 2;
+    const dist = fit * 1.08 * view.zoom;
     const t = model.center;
     const eye = [t[0] + dist * Math.cos(view.pitch) * Math.sin(view.yaw), t[1] + dist * Math.sin(view.pitch), t[2] + dist * Math.cos(view.pitch) * Math.cos(view.yaw)];
     const mvp = mul(perspective(fov, aspect, dist / 100, dist * 10), lookAt(eye, t));

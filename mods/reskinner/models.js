@@ -114,8 +114,9 @@ function half(h) {
 /**
  * The bones and meshes of an appearance's parts: { bones: Map(hash -> { name, parent, local,
  * position, rotation, scale }), meshes: [{ b, md, asset }], world(hash), byPath: Map(crc -> hash) }.
+ * `scales` (optional): Map(crc32 of a bone path -> scale factor) applied on top of the rest pose.
  */
-function collect(A, parts) {
+function collect(A, parts, scales) {
   const bones = new Map();
   const meshes = [];
   for (const asset of parts) {
@@ -162,17 +163,24 @@ function collect(A, parts) {
   };
   const byPath = new Map();
   for (const h of bones.keys()) byPath.set(crc32(Buffer.from(pathOf(h), 'utf8')), h);
+  if (scales) {
+    for (const [crc, f] of scales) {
+      const bone = bones.get(byPath.get(crc));
+      if (bone) bone.local = mul(bone.local, trs({ x: 0, y: 0, z: 0 }, [0, 0, 0, 1], { x: f, y: f, z: f }));
+    }
+  }
   return { bones, meshes, world, byPath };
 }
 
 /**
  * The .glb of an appearance: `parts` are its part asset paths. Returns a Buffer.
- * The preview (default): every mesh skinned to the rest pose, no skeleton. `rigged`: the edit
+ * The preview (default): every mesh skinned to the rest pose, no skeleton; opts.boneScales (Map(crc32
+ * of a bone path -> factor)) scales bones, e.g. the ones a pose hides. `rigged`: the edit
  * project for Blender (exportRigged).
  */
 function exportGlb(A, parts, opts = {}) {
   if (opts.rigged) return exportRigged(A, parts, opts);
-  const { meshes, world, byPath } = collect(A, parts);
+  const { meshes, world, byPath } = collect(A, parts, opts.boneScales);
 
   const out = { prims: [], images: [], materials: [], textureOf: new Map() };
   for (const { b, md } of meshes) {
@@ -261,7 +269,7 @@ function exportGlb(A, parts, opts = {}) {
         }
       }
       const matPtr = (md.materials || [])[i] || md.material;
-      out.prims.push({ P, N, U, idx, material: material(A, b, matPtr, out) });
+      out.prims.push({ P, N, U, idx, material: material(A, b, matPtr, out), name: md.meshName || mesh.m_Name });
     });
   }
   if (!out.prims.length) throw new Error('This outfit has no meshes to show.');
@@ -736,7 +744,7 @@ function glb({ prims, images, materials }) {
     // 16-bit indices when the mesh allows (every game mesh so far): half the size
     const small = p.P.length / 3 <= 65535;
     const idx = small ? Uint16Array.from(p.idx) : p.idx;
-    meshes.push({ primitives: [{ attributes: shared.get(p.P), indices: accessor(idx, 'SCALAR', small ? 5123 : 5125, p.idx.length), material: p.material }] });
+    meshes.push({ ...(p.name ? { name: p.name } : {}), primitives: [{ attributes: shared.get(p.P), indices: accessor(idx, 'SCALAR', small ? 5123 : 5125, p.idx.length), material: p.material }] });
   }
   const imageEntries = images.map((png) => ({ bufferView: view(png), mimeType: 'image/png' }));
   const doc = {

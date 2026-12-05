@@ -150,6 +150,171 @@ function dxtBlock(src, at, out, w, h, x0, y0, dxt5) {
   }
 }
 
+// ---- Crunch (format 28, DXT1 crunched): the file is unpacked to plain DXT1 blocks. This follows
+// Unity's crunch (its crn_decomp.h): canonical Huffman codes, a palette of endpoint pairs and one
+// of selectors, and per level each block's endpoints by reference (new, left or above) and its
+// selectors by palette index.
+
+/** Bits MSB first, zeros past the end. */
+function crnBits(buf, start, end) {
+  let p = start * 8;
+  const bit = () => {
+    const i = p >> 3;
+    const v = i < end ? (buf[i] >> (7 - (p & 7))) & 1 : 0;
+    p++;
+    return v;
+  };
+  const bits = (n) => {
+    let v = 0;
+    for (let i = 0; i < n; i++) v = v * 2 + bit();
+    return v;
+  };
+  return { bit, bits };
+}
+
+/** A decoder for the canonical code with these code lengths (one per symbol). */
+function crnHuffman(sizes) {
+  const count = new Array(17).fill(0);
+  for (const s of sizes) count[s]++;
+  count[0] = 0;
+  const first = [];
+  const offset = [];
+  let code = 0;
+  let off = 0;
+  for (let n = 1; n <= 16; n++) {
+    first[n] = code;
+    offset[n] = off;
+    off += count[n];
+    code = (code + count[n]) << 1;
+  }
+  const order = [];
+  for (let n = 1; n <= 16; n++) sizes.forEach((s, i) => s === n && order.push(i));
+  return (r) => {
+    let c = 0;
+    for (let n = 1; n <= 16; n++) {
+      c = c * 2 + r.bit();
+      if (c - first[n] < count[n]) return order[offset[n] + c - first[n]];
+    }
+    throw new Error('Crunch: bad Huffman code');
+  };
+}
+
+const CRN_LENGTH_ORDER = [17, 18, 19, 20, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15, 16];
+
+/** A Huffman model as crunch sends it: code lengths, themselves coded. */
+function crnModel(r) {
+  const total = r.bits(14);
+  if (!total) return null;
+  const lengths = new Array(21).fill(0);
+  const n = r.bits(5);
+  for (let i = 0; i < n; i++) lengths[CRN_LENGTH_ORDER[i]] = r.bits(3);
+  const lengthCode = crnHuffman(lengths);
+  const sizes = new Array(total).fill(0);
+  let at = 0;
+  while (at < total) {
+    const c = lengthCode(r);
+    if (c <= 16) sizes[at++] = c;
+    else if (c === 17) at += r.bits(3) + 3;
+    else if (c === 18) at += r.bits(7) + 11;
+    else {
+      const len = c === 19 ? r.bits(2) + 3 : r.bits(6) + 7;
+      for (let i = 0; i < len; i++) sizes[at + i] = sizes[at - 1];
+      at += len;
+    }
+  }
+  if (at !== total) throw new Error('Crunch: bad code lengths');
+  return crnHuffman(sizes);
+}
+
+/** Mip level `level` of a crunched DXT1 texture, as plain DXT1 blocks (null for other kinds). */
+function crunchToDxt1(buf, level = 0) {
+  if (buf.length < 74 || buf.readUInt16BE(0) !== 0x4878) return null;
+  const u24 = (o) => buf.readUIntBE(o, 3);
+  const width = buf.readUInt16BE(12);
+  const height = buf.readUInt16BE(14);
+  const levels = buf[16];
+  const faces = buf[17];
+  const format = buf[18];
+  if (format !== 0 || faces !== 1 || level >= levels) return null; // DXT1, one face
+  const pal = (o) => ({ ofs: u24(o), size: u24(o + 3), num: buf.readUInt16BE(o + 6) });
+  const endpointsP = pal(33);
+  const selectorsP = pal(41);
+  const tablesSize = buf.readUInt16BE(65);
+  const tablesOfs = u24(67);
+  const levelOfs = (i) => buf.readUInt32BE(70 + 4 * i);
+
+  let r = crnBits(buf, tablesOfs, tablesOfs + tablesSize);
+  const refCode = crnModel(r);
+  const endpointDelta = crnModel(r);
+  const selectorCode = crnModel(r);
+
+  r = crnBits(buf, endpointsP.ofs, endpointsP.ofs + endpointsP.size);
+  const d5 = crnModel(r);
+  const d6 = crnModel(r);
+  const endpoints = new Uint32Array(endpointsP.num);
+  let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0;
+  for (let i = 0; i < endpointsP.num; i++) {
+    a = (a + d5(r)) & 31;
+    b = (b + d6(r)) & 63;
+    c = (c + d5(r)) & 31;
+    d = (d + d5(r)) & 31;
+    e = (e + d6(r)) & 63;
+    f = (f + d5(r)) & 31;
+    endpoints[i] = (c | (b << 5) | (a << 11) | (f << 16) | (e << 21) | (d << 27)) >>> 0;
+  }
+
+  r = crnBits(buf, selectorsP.ofs, selectorsP.ofs + selectorsP.size);
+  const sm = crnModel(r);
+  const selectors = new Uint32Array(selectorsP.num);
+  let s = 0;
+  for (let i = 0; i < selectorsP.num; i++) {
+    for (let j = 0; j < 32; j += 4) s = (s ^ (sm(r) << j)) >>> 0;
+    // linear order (0..3 from the first colour to the second) to DXT1's (0, 1 the ends)
+    selectors[i] = ((((s ^ (s << 1)) & 0xaaaaaaaa) | ((s >>> 1) & 0x55555555)) >>> 0);
+  }
+
+  const w = Math.max(1, width >> level);
+  const h = Math.max(1, height >> level);
+  const bw = (w + 3) >> 2;
+  const bh = (h + 3) >> 2;
+  const start = levelOfs(level);
+  const end = level + 1 < levels ? levelOfs(level + 1) : buf.length;
+  r = crnBits(buf, start, end);
+  const out = Buffer.alloc(bw * bh * 8);
+  const W2 = (bw + 1) & ~1;
+  const H2 = (bh + 1) & ~1;
+  const aboveRef = new Uint8Array(W2);
+  const aboveIdx = new Uint32Array(W2);
+  let idx = 0;
+  let group = 0;
+  for (let y = 0; y < H2; y++) {
+    for (let x = 0; x < W2; x++) {
+      if (!(y & 1) && !(x & 1)) group = refCode(r);
+      let ref;
+      if (y & 1) ref = aboveRef[x];
+      else {
+        ref = group & 3;
+        group >>= 2;
+        aboveRef[x] = group & 3;
+        group >>= 2;
+      }
+      if (ref === 0) {
+        idx += endpointDelta(r);
+        if (idx >= endpoints.length) idx -= endpoints.length;
+        aboveIdx[x] = idx;
+      } else if (ref === 1) aboveIdx[x] = idx;
+      else idx = aboveIdx[x];
+      const sel = selectorCode(r);
+      if (x < bw && y < bh) {
+        const o = (y * bw + x) * 8;
+        out.writeUInt32LE(endpoints[idx], o);
+        out.writeUInt32LE(selectors[sel], o + 4);
+      }
+    }
+  }
+  return { data: out, w, h };
+}
+
 const BLOCK = { 10: 8, 12: 16, 25: 16 };
 const PIXEL = { 1: 1, 3: 3, 4: 4, 5: 4 };
 
@@ -161,6 +326,10 @@ function levelSize(format, w, h) {
 
 /** RGBA of mip level `level` of a texture: { rgba, w, h }, or null for an unknown format. */
 function decode(format, data, width, height, level = 0) {
+  if (format === 28) {
+    const t = crunchToDxt1(Buffer.from(data.buffer, data.byteOffset, data.length), level);
+    return t && decode(10, t.data, t.w, t.h);
+  }
   if (!BLOCK[format] && !PIXEL[format]) return null;
   let at = 0;
   let w = width;

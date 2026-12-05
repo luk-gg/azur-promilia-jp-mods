@@ -7,6 +7,8 @@ contextBridge.exposeInMainWorld('wiki', {
   entry: (i) => ipcRenderer.invoke('wiki:entry', i),
   ref: (key) => ipcRenderer.invoke('wiki:ref', key),
   state: () => ipcRenderer.invoke('wiki:state'),
+  kiboModel: (prefab, variants) => ipcRenderer.invoke('wiki:kibo-model', prefab, variants),
+  starlitTexture: (texture) => ipcRenderer.invoke('wiki:starlit-texture', texture),
   hide: () => ipcRenderer.send('wiki:hide'),
   onState: (fn) => ipcRenderer.on('wiki:state', (_e, s) => fn(s)),
   onFocus: (fn) => ipcRenderer.on('wiki:focus', () => fn()),
