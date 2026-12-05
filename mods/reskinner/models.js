@@ -640,11 +640,13 @@ function material(A, b, pptr, out, use = {}) {
     entry.name = mat.m_Name;
     const envs = new Map((mat.m_SavedProperties.m_TexEnvs || []).map((e) => [e.first, e.second]));
     const colors = new Map((mat.m_SavedProperties.m_Colors || []).map((e) => [e.first, e.second]));
-    // a texture slot's texture (null when empty); the runtime overrides win
+    // a texture slot's texture (null when empty); the runtime overrides win, for the properties
+    // the material's shader has (the game sets them on every renderer of the part: an eye ignores
+    // the face map)
     const given = new Map();
     for (const r of rules) {
-      for (const [k, c] of r.colors) colors.set(k, c);
-      for (const [k, t] of r.textures) given.set(k, t);
+      for (const [k, c] of r.colors) if (colors.has(k)) colors.set(k, c);
+      for (const [k, t] of r.textures) if (envs.has(k)) given.set(k, t);
     }
     const texOf = (name) => given.get(name) || (envs.has(name) && String(envs.get(name).m_Texture.m_PathID) !== '0' ? A.resolve(ref.b, envs.get(name).m_Texture) : null);
     let slot = BASE_COLOR.find((s) => texOf(s));

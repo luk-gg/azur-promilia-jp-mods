@@ -607,9 +607,11 @@
     let model = null; // the GPU model on screen
     const gpu = new Map(); // key -> GPU model (a few kept)
     const files = new Map(); // key -> Promise<parsed model>
-    // facing the camera, still; drag turns it, double-click faces it front again
-    const FRONT = { yaw: 0, pitch: 0.06, zoom: 1 };
-    const view = { ...FRONT, spin: false, last: 0 };
+    // facing the camera, still; drag turns it, middle-drag moves it (pan: share of the model's
+    // height, up to PAN_LIMIT), double-click faces it front again
+    const FRONT = { yaw: 0, pitch: 0.06, zoom: 1, panX: 0, panY: 0 };
+    const PAN_LIMIT = 0.6;
+    const view = { ...FRONT, spin: false, last: 0, perPixel: 0 };
     let raf = 0; // the requested animation frame
 
     function build() {
@@ -618,7 +620,7 @@
       const stage = el('div', 'rsk-stage');
       const canvas = el('canvas');
       const status = el('div', 'rsk-status');
-      const hint = el('div', 'rsk-hint', 'Drag to turn · scroll to zoom · double-click to reset');
+      const hint = el('div', 'rsk-hint', 'Drag to turn · middle-drag to move · scroll to zoom · double-click to reset');
       stage.append(canvas, hint, status);
       const foot = el('div', 'rsk-viewer-foot');
       const blender = el('button', 'rsk-blender', 'Edit in Blender');
@@ -640,18 +642,29 @@
       remove.addEventListener('click', () => deleteCustom());
       locate.addEventListener('click', () => locateBlender());
 
-      // drag to turn, wheel to zoom
+      // drag to turn, middle-drag to move, wheel to zoom
       let drag = null;
+      stage.addEventListener('mousedown', (e) => {
+        if (e.button === 1) e.preventDefault(); // no auto-scroll
+      });
       stage.addEventListener('pointerdown', (e) => {
-        drag = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch };
+        if (e.button !== 0 && e.button !== 1) return;
+        drag = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch, pan: e.button === 1, panX: view.panX, panY: view.panY };
         view.spin = false;
         stage.setPointerCapture(e.pointerId);
         stage.classList.add('rsk-grabbing');
       });
       stage.addEventListener('pointermove', (e) => {
         if (!drag) return;
-        view.yaw = drag.yaw - (e.clientX - drag.x) * 0.01; // the camera orbits: the model turns with the drag
-        view.pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.008));
+        if (drag.pan) {
+          // the model follows the pointer
+          const limit = (v) => Math.max(-PAN_LIMIT, Math.min(PAN_LIMIT, v));
+          view.panX = limit(drag.panX - (e.clientX - drag.x) * view.perPixel);
+          view.panY = limit(drag.panY + (e.clientY - drag.y) * view.perPixel);
+        } else {
+          view.yaw = drag.yaw - (e.clientX - drag.x) * 0.01; // the camera orbits: the model turns with the drag
+          view.pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.008));
+        }
         kick();
       });
       const up = () => {
@@ -1332,7 +1345,10 @@ void main() {
     const [sx, sy, sz] = model.size;
     const fit = Math.max(sy / 2 / Math.tan(fov / 2), sx / 2 / (Math.tan(fov / 2) * aspect)) + sz / 2;
     const dist = fit * 1.08 * view.zoom;
-    const t = model.center;
+    // the point looked at, moved in the view's plane by the pan (a share of the model's height)
+    const c = model.center;
+    const t = [c[0] + Math.cos(view.yaw) * view.panX * sy, c[1] + view.panY * sy, c[2] - Math.sin(view.yaw) * view.panX * sy];
+    view.perPixel = (2 * dist * Math.tan(fov / 2)) / (gl.canvas.getBoundingClientRect().height || 1) / (sy || 1); // pointer px -> pan
     const eye = [t[0] + dist * Math.cos(view.pitch) * Math.sin(view.yaw), t[1] + dist * Math.sin(view.pitch), t[2] + dist * Math.cos(view.pitch) * Math.cos(view.yaw)];
     const mvp = mul(perspective(fov, aspect, dist / 100, dist * 10), lookAt(eye, t));
     const light = norm3([eye[0] - t[0] + model.radius * 0.6, eye[1] - t[1] + model.radius * 1.2, eye[2] - t[2]]);
