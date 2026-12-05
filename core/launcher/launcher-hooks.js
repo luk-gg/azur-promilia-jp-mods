@@ -754,7 +754,41 @@ function injectWindow(win) {
  * otherwise the Mods button says "Updates available". Later checks (hourly, and when the popup
  * opens) install mod-only updates with Auto-update on, and only notify about core updates.
  */
+/**
+ * First boot: a mod's firstDefaults({ locales, dir }) may pick settings from the system (the
+ * Localization mod picks the game text language from the system language). They are saved for the
+ * settings the user has not set, before the first build applies them. Only on a first install (no
+ * build has run yet), so an existing install keeps what it has been using.
+ */
+function firstBootDefaults() {
+  if (fs.existsSync(path.join(dataDir, 'state.json'))) return;
+  const s = settings();
+  let locales = [];
+  try {
+    locales = electron.app.getPreferredSystemLanguages ? electron.app.getPreferredSystemLanguages() : [];
+  } catch {}
+  if (!locales.length) locales = [electron.app.getLocale()];
+  let changed = false;
+  for (const mod of mods) {
+    if (typeof mod.module.firstDefaults !== 'function') continue;
+    const saved = s.mods[mod.id] || {};
+    const picked = call(mod, 'firstDefaults', { locales, dir: mod.dir }) || {};
+    for (const [key, value] of Object.entries(picked)) {
+      if (key in saved || value === undefined) continue;
+      s.mods[mod.id] = { ...(s.mods[mod.id] || {}), [key]: value };
+      changed = true;
+      log(`First start: ${mod.id} ${key} = ${value} (system languages: ${locales.join(', ')}).`);
+    }
+  }
+  if (changed) folder.saveSettings(modDir, s);
+}
+
 async function startupCheck() {
+  try {
+    firstBootDefaults();
+  } catch (e) {
+    log(`First-start defaults failed: ${e.message}`);
+  }
   checkGameLog(); // before a build moves state.updated past the session it ran with
   try {
     await applyAll({ reason: 'launcher start' });

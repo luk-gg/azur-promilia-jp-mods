@@ -85,7 +85,9 @@
 .lukmods-icon.lukmods-unset { opacity:.4; cursor:default; }
 .lukmods-icon.lukmods-unset:hover { color:var(--dim); background:none; }
 
-.lukmods-body { display:grid; gap:8px; padding:0 8px 8px; }
+.lukmods-body { display:grid; gap:8px; padding:0 8px; }
+/* the status line and Apply/Discard stay in view at the bottom while the sections scroll */
+.lukmods-bottom { position:sticky; bottom:0; display:grid; gap:8px; padding:8px 0; background:var(--surface); z-index:1; }
 .lukmods-sections { display:grid; gap:8px; }
 .lukmods-section { padding:10px; border-radius:8px; background:var(--section); border:1px solid var(--border); box-shadow:var(--raised); }
 .lukmods-section > summary { display:flex; align-items:center; gap:4px; list-style:none; cursor:pointer; user-select:none; }
@@ -275,7 +277,9 @@
     const apply = el('button', 'lukmods-btn lukmods-primary lukmods-apply', 'Apply changes');
     apply.addEventListener('click', () => applyChanges());
     footer.append(discard, apply);
-    body.append(el('div', 'lukmods-sections'), el('div', 'lukmods-note'), footer);
+    const bottom = el('div', 'lukmods-bottom');
+    bottom.append(el('div', 'lukmods-note'), footer);
+    body.append(el('div', 'lukmods-sections'), bottom);
     popup.append(head, body);
     document.querySelector('.app-container').appendChild(popup);
     document.addEventListener('click', () => toggle(false));
@@ -341,7 +345,7 @@
   // Which sections are open; kept in the launcher's page storage when it allows it.
   // Before the user opens or closes a section, only these start open (first boot); the rest collapsed.
   const OPEN_KEY = 'lukmods-open-sections';
-  const OPEN_FIRST = ['General', 'Game text language'];
+  const OPEN_FIRST = ['General'];
   let open = {};
   try {
     open = JSON.parse(localStorage.getItem(OPEN_KEY) || '{}') || {};

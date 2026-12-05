@@ -52,6 +52,19 @@ function badge({ settings, dir }) {
   return `Text: ${nameOf(dir, settings.language || ORIGINAL)}`;
 }
 
+/**
+ * First boot: the game text language from the system's preferred languages: Japanese keeps the
+ * original text, a language with a translation gets it, anything else English.
+ */
+function firstDefaults({ locales, dir }) {
+  const codes = [ORIGINAL, ...languages(dir).map((l) => l.code)];
+  for (const locale of locales || []) {
+    const code = String(locale || '').toLowerCase().split(/[-_]/)[0];
+    if (codes.includes(code)) return { language: code };
+  }
+  return { language: 'en' };
+}
+
 /** A few words for its collapsed section in the Mods popup. */
 /** On while a translation is picked (its files download then). */
 const active = ({ settings }) => !!settings.language && settings.language !== ORIGINAL;
@@ -166,4 +179,4 @@ function extractJapaneseText({ game, pool, labels }) {
   return { rows: out, labelCount };
 }
 
-module.exports = { ORIGINAL, active, options, prepare, badge, brief, summary, edits, loadTranslation, extractJapaneseText };
+module.exports = { ORIGINAL, active, options, firstDefaults, prepare, badge, brief, summary, edits, loadTranslation, extractJapaneseText };
