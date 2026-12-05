@@ -274,14 +274,19 @@ function build(A, { log = () => {} }) {
     const d = rows.find((x) => x.id === r.id && x.kind === 'default' && x.units.length && x.body === r.body && x.animation === r.animation);
     if (d) r.borrows = d.variant;
   }
+  // The Starborn (the characters clothing_item dresses) is put together from the player's wardrobe
+  // item and looks, not from the unit table: a model swapped there does not show on them, and their
+  // character screen no longer finds its setup. Their outfits can still be worn by others.
+  const wardrobe = new Set(['199001', '199002']);
+  for (const r of rows) if (wardrobe.has(r.id)) r.wardrobe = true;
   // what can replace what (both need a unit row: the swap is made in the unit table)
-  for (const s of rows) s.targets = s.units.length ? rows.filter((t) => (t.units.length || t.borrows) && compatible(s, t)).map((t) => t.variant) : [];
+  for (const s of rows) s.targets = s.units.length && !s.wardrobe ? rows.filter((t) => (t.units.length || t.borrows) && compatible(s, t)).map((t) => t.variant) : [];
   log(`Reskinner catalog: ${names.size} characters, ${rows.length} complete appearances (${skipped} incomplete prefabs left out).`);
   for (const u of unavailable) log(`  left out: ${u.name} ${u.outfit || u.kind} (${u.variant}): ${u.reason}`);
   return {
     schema: SCHEMA,
     unavailable,
-    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, ...(r.borrows ? { borrows: r.borrows } : {}), targets: r.targets })),
+    appearances: rows.map((r) => ({ variant: r.variant, id: r.id, name: r.name, outfit: r.outfit, kind: r.kind, skin: r.skin, prefab: r.prefab, parts: r.partAssets, hasClothPhysics: r.hasClothPhysics, units: r.units, ...(r.borrows ? { borrows: r.borrows } : {}), ...(r.wardrobe ? { wardrobe: true } : {}), targets: r.targets })),
   };
 }
 

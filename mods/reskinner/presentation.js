@@ -199,6 +199,24 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
   };
 
   const has = (L, name) => L && L.col.has(name);
+  // A donor's path list as the replaced row's cell. A path the game does not have (the Starborn's
+  // icons are per look: tex_icon_hero_s_199001_1..6, not tex_icon_hero_s_199001) becomes the
+  // donor's first look, else the replaced row's own path at that place.
+  const pathsCell = (L, row, donor, name) => {
+    const value = raw(L, donor, name);
+    if (L.t.types[L.col.get(name)] !== 'string') return value;
+    const text = String(A.text(cell(L, donor, name)) || '');
+    const own = String(A.text(cell(L, row, name)) || '').split(',');
+    const merged = text.split(',').map((p, i) => {
+      if (!p || exists(p)) return p;
+      const first = p.replace(/(\.\w+)$/, '_1$1');
+      if (exists(first)) return first;
+      return own[i] && exists(own[i]) ? own[i] : p;
+    }).join(',');
+    if (merged === text) return value;
+    const id = stringId(merged) ?? (newString ? newString(merged) : undefined);
+    return id === undefined ? value : idCell(L, name, id);
+  };
   // The weapon goes with the character's skills, which stay the character's own: another
   // character's weapon (e.g. Shalle's polearm for Tushan) leaves those skills playing animations
   // for a weapon that is not there, and the character can no longer move.
@@ -209,10 +227,18 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
     if (!from || !to) continue;
     const who = p.source.label || p.source.variant;
     const sameCharacter = String(p.source.id) === String(p.target.id);
-    const rowsOf = (units) => clothing.t.rows.map((r, i) => i).filter((i) => units.has(cell(clothing, i, 'unitId')));
-    const targets = rowsOf(p.sourceUnits);
-    const donorRows = rowsOf(p.donorUnits);
+    // A unit can be shared by placeholder characters with empty rows (the female Starborn's unit
+    // by heroes 16001-19001 and 199999): the rows of the outfit's own character come first, and
+    // only those change when the character has any.
+    const own = (L, key, id) => (list) => {
+      const mine = list.filter((i) => String(cell(L, i, key)) === String(id));
+      return mine.length ? mine : list;
+    };
+    const rowsOf = (units, id) => own(clothing, 'hero', id)(clothing.t.rows.map((r, i) => i).filter((i) => units.has(cell(clothing, i, 'unitId'))));
+    const targets = rowsOf(p.sourceUnits, p.source.id);
+    const donorRows = rowsOf(p.donorUnits, p.target.id);
     const donorRow = donorRows.length ? donorRows[0] : null;
+    const heroesOf = (units, id) => (hero && has(hero, 'unitId') ? own(hero, 'id', id)(hero.t.rows.map((r, i) => i).filter((i) => units.has(cell(hero, i, 'unitId')))) : []);
     if (!targets.length) {
       notes.push(`${who}: the game has no outfit entry for it; only the model is replaced.`);
       continue;
@@ -221,7 +247,7 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
       if (donorRow !== null) {
         for (const name of [...CLOTHING_PATHS, ...CLOTHING_OTHER]) {
           if (!has(clothing, name) || (WEAPON.has(name) && !sameCharacter)) continue;
-          set(clothing, row, name, raw(clothing, donorRow, name), who);
+          set(clothing, row, name, CLOTHING_PATHS.includes(name) ? pathsCell(clothing, row, donorRow, name) : raw(clothing, donorRow, name), who);
         }
         continue;
       }
@@ -246,12 +272,12 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
     }
     // the character's own images, when the replaced outfit is its default one
     if (hero && has(hero, 'unitId')) {
-      const heroRows = hero.t.rows.map((r, i) => i).filter((i) => p.sourceUnits.has(cell(hero, i, 'unitId')));
-      const donorHero = hero.t.rows.map((r, i) => i).find((i) => p.donorUnits.has(cell(hero, i, 'unitId')));
+      const heroRows = heroesOf(p.sourceUnits, p.source.id);
+      const donorHero = heroesOf(p.donorUnits, p.target.id)[0];
       for (const row of heroRows) {
         for (const name of HERO_PATHS) {
           if (!has(hero, name)) continue;
-          if (donorHero !== undefined) set(hero, row, name, raw(hero, donorHero, name), who);
+          if (donorHero !== undefined) set(hero, row, name, pathsCell(hero, row, donorHero, name), who);
           else {
             const text = String(A.text(cell(hero, row, name)) || '');
             if (text) setText(hero, row, name, mapText(text, from, to), who);
@@ -265,9 +291,8 @@ function apply(A, T, pairs, data, original, touched, { newString = null } = {}) 
     // A donor that is not a playable character (Chiyo) has no hero row: its voice set is its id
     // (Play_VO_..._<id>_...) and its weapon the one with its model.
     if (!sameCharacter && has(hero, 'unitId')) {
-      const heroOf = (units) => hero.t.rows.map((r, i) => i).find((i) => units.has(cell(hero, i, 'unitId')));
-      const mine = heroOf(p.sourceUnits);
-      const theirs = heroOf(p.donorUnits);
+      const mine = heroesOf(p.sourceUnits, p.source.id)[0];
+      const theirs = heroesOf(p.donorUnits, p.target.id)[0];
       if (mine === undefined) {
         notes.push(`${who}: not a playable character; its voice and weapon stay.`);
         continue;

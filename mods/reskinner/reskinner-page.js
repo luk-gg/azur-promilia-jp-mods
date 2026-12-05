@@ -101,6 +101,7 @@
 .rsk-blender[disabled] { opacity:.5; cursor:default; }
 `;
   const CARET = '<svg class="rsk-caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 10l5 5l5-5"/></svg>';
+  const WARDROBE = 'The Starborn is dressed from the in-game wardrobe, so a reskin cannot change their outfit (it is skipped). Change it in the wardrobe instead.';
   const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m7 7l10 10M17 7L7 17"/></svg>';
 
   // The launcher's own area (.app-container, which clips what leaves it): the lists and the
@@ -315,7 +316,8 @@
         label: source ? source.name : item.from || (item.character ? item.character : 'Choose an outfit'),
         sub: source ? subOf(source) : '',
         empty: !item.character,
-        missing: ready && item.character && !source,
+        missing: ready && item.character && (!source || source.wardrobe),
+        why: source && source.wardrobe ? WARDROBE : '',
         choices: () => {
           const used = usedBy(item.character);
           return outfitSources().map((c) => ({ ...c, off: used.has(c.value), sub: used.has(c.value) ? `${c.sub} · already replaced` : c.sub }));
@@ -403,6 +405,8 @@
       note.appendChild(again);
     } else if (S.loading && !S.rows) {
       note.textContent = 'Reading the characters from the game…';
+    } else if (ready && value.some((r) => (S.byVariant.get(r.character) || {}).wardrobe)) {
+      note.textContent = `${WARDROBE} Remove that reskin.`;
     } else if (ready && value.some((r) => !S.byVariant.get(r.character))) {
       note.textContent = 'A reskin names an outfit the game no longer has (it may have updated). Choose it again or remove it.';
     } else if (ready && !value.length && !S.drafts.length) {
@@ -425,7 +429,7 @@
     if (o.sub) text.appendChild(el('span', 'rsk-sub', o.sub));
     btn.append(icon(o.row), text);
     btn.insertAdjacentHTML('beforeend', CARET);
-    btn.title = o.missing ? 'The game no longer has this outfit' : [o.label, o.sub].filter(Boolean).join(' · ');
+    btn.title = o.missing ? o.why || 'The game no longer has this outfit' : [o.label, o.sub].filter(Boolean).join(' · ');
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (openList && openList.button === btn) return closeList();
