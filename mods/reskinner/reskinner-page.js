@@ -24,12 +24,12 @@
 .rsk-head, .rsk-row, .rsk-add-row { display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1.15fr) 38px; align-items:center; gap:6px; }
 .rsk-head span { color:var(--rsk-dim); font-size:11px; }
 .rsk-arrow { color:var(--rsk-dim); text-align:center; }
-.rsk-remove { display:flex; align-items:center; justify-content:center; width:38px; height:44px; padding:0; border-radius:6px; color:var(--rsk-dim);
-  background:var(--rsk-control); border:1px solid rgba(255,255,255,.06); cursor:pointer; }
+.rsk-remove { display:flex; align-items:center; justify-content:center; width:38px; height:50px; padding:0; color:var(--rsk-dim);
+  background:none; border:none; cursor:pointer; }
 .rsk-remove svg { width:16px; height:16px; }
-.rsk-remove:hover:not([disabled]) { color:#fecaca; background:rgba(248,113,113,.14); }
+.rsk-remove:hover:not([disabled]) { color:#fecaca; }
 .rsk-remove[disabled] { opacity:.5; cursor:default; }
-.rsk-pick { display:flex; align-items:center; gap:7px; width:100%; min-width:0; height:44px; padding:3px 8px 3px 4px; border-radius:6px;
+.rsk-pick { display:flex; align-items:center; gap:7px; width:100%; min-width:0; height:50px; padding:0 8px 0 0; box-sizing:border-box; overflow:hidden; border-radius:6px;
   color:var(--rsk-text); background:var(--rsk-control); border:1px solid rgba(255,255,255,.06); cursor:pointer; text-align:left; }
 .rsk-pick:hover:not([disabled]) { background:var(--rsk-hover); }
 .rsk-pick[disabled] { opacity:.6; cursor:default; }
@@ -39,10 +39,10 @@
 .rsk-name, .rsk-sub { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .rsk-sub { color:var(--rsk-dim); font-size:10.5px; font-weight:500; }
 .rsk-caret { width:14px; height:14px; color:var(--rsk-dim); flex:none; }
-.rsk-icon { width:36px; height:36px; flex:none; border-radius:50%; background:#16171b; overflow:hidden; display:flex; align-items:center;
+.rsk-icon { width:48px; height:48px; flex:none; overflow:hidden; display:flex; align-items:center;
   justify-content:center; color:var(--rsk-dim); font-size:12px; }
 .rsk-icon canvas { width:100%; height:100%; display:block; }
-.rsk-add { width:100%; height:44px; padding:0 10px; border-radius:6px; border:1px dashed rgba(255,255,255,.16); background:none; color:var(--rsk-dim);
+.rsk-add { width:100%; height:50px; padding:0 10px; border-radius:6px; border:1px dashed rgba(255,255,255,.16); background:none; color:var(--rsk-dim);
   text-align:left; cursor:pointer; }
 .rsk-add:hover:not([disabled]) { color:var(--rsk-text); border-color:rgba(255,255,255,.25); background:var(--rsk-line); }
 .rsk-add[disabled] { opacity:.5; cursor:default; }
@@ -61,12 +61,11 @@
 .rsk-search:focus { border-color:#7cc4ff; }
 .rsk-options { overflow-y:auto; padding:0 4px 4px; }
 .rsk-options::-webkit-scrollbar { width:6px; } .rsk-options::-webkit-scrollbar-thumb { background:#2f3138; border-radius:3px; }
-.rsk-option { display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:6px; cursor:pointer; }
+.rsk-option { display:flex; align-items:center; gap:8px; padding:0 6px 0 0; border-radius:6px; overflow:hidden; cursor:pointer; }
 .rsk-option.rsk-active { background:#34363e; }
 .rsk-option.rsk-chosen .rsk-name { color:#7cc4ff; }
 .rsk-option.rsk-off { opacity:.45; cursor:default; }
 .rsk-option.rsk-custom { padding-left:20px; }
-.rsk-option .rsk-icon { width:38px; height:38px; }
 .rsk-nothing { padding:10px; color:var(--rsk-dim); font-weight:450; }
 
 .rsk-viewer { width:280px; display:grid; grid-template-rows:1fr auto; }
@@ -220,7 +219,7 @@
   }
 
   /** A character icon (letter until the picture is there). */
-  function icon(row, size = 36) {
+  function icon(row, size = 48) {
     const box = el('span', 'rsk-icon');
     const bitmap = row && S.icons.get(row.id);
     if (bitmap) {
@@ -544,7 +543,7 @@
         const text = el('span', 'rsk-text');
         text.appendChild(el('span', 'rsk-name', c.name || c.label));
         if (c.sub) text.appendChild(el('span', 'rsk-sub', c.sub));
-        row.append(icon(c.row, 38), text);
+        row.append(icon(c.row), text);
         row.addEventListener('mouseenter', () => setActive(i));
         row.addEventListener('mousedown', (e) => e.preventDefault()); // keep the search focused
         row.addEventListener('click', () => pick(c));

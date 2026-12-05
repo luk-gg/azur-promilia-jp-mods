@@ -16,10 +16,9 @@ const iconCandidates = (id) => [
   ...ICON_ROOTS.map((r) => ({ path: `${r}HeroM/tex_icon_hero_m_${id}.png`, face: false })),
 ];
 // The square of a face icon shown in the round frame (a share of the texture, from its top): the
-// face sits in the upper middle of the texture, which fades out toward its edges. The game shows
-// the whole texture in its round party-list frame (the art is framed for it); a little closer than
-// that, so every face sits as it does there. A tighter crop magnifies how the faces are placed.
-const FACE = { size: 0.82, top: 0.05 };
+// face sits in the upper middle of the texture, which fades out toward its edges: its middle half
+// (2x), 35% down from the top, as picked by eye across all characters.
+const FACE = { size: 0.5, top: 0.35 };
 
 /** Character icons (128 px PNGs) into `out`: <id>.png, or <id>.none when the game has none. */
 function icons(A, ids, out) {
