@@ -2293,7 +2293,7 @@ EX,EX
 会心ダメージ増加,CRIT ​DMG ​Up
 風の囁き,Wind's ​Whisper
 アイロ,Airo
-エレキカッター,Electrocutter
+エレキカッター,Boltantis
 ピーチィ,Peachy
 ブラウディ,Browdy
 ボールモウ,Ballmou
@@ -3951,7 +3951,7 @@ Ctrl,Ctrl
 エネミーへ3回跳びかかって叩きつけ、1回につき攻撃力の{0}分の<color=#7d5bbc>闇属性ダメージ</color>を与える。さらにエネミーの闇属性被ダメージを{1}増加させる。このキボの基礎EX強度が100あるごとに増加量が{2}上乗せされ、最大{3}まで増加する（効果時間：16秒）。,"Leaps ​at ​the ​enemy ​and ​slams ​down ​3 ​times, ​dealing ​{0} ​of ​ATK ​as ​<color=#7d5bbc>Dark ​DMG</color> ​per ​1 ​slam. ​Increases ​the ​Dark ​DMG ​enemies ​take ​by ​{1}, ​plus ​{2} ​for ​every ​100 ​base ​EX ​Power ​this ​Kibo ​has, ​up ​to ​{3}, ​for ​16s."
 自身の周囲に雷撃をランダムで降らせ続け、<color=#6f75d4>雷属性ダメージ</color>を与える。,"Continuously ​calls ​down ​lightning ​at ​random ​nearby, ​dealing ​<color=#6f75d4>Lightning ​DMG</color>."
 対象地点の地面に岩柱突きを発生させ、その地点のエネミーに攻撃力の{0}分の<color=#d58a6c>地属性ダメージ</color>を与える。,"Thrusts ​up ​a ​Rock ​Pillar ​at ​the ​target ​location, ​dealing ​{0} ​of ​ATK ​as ​<color=#d58a6c>Earth ​DMG</color> ​to ​enemies ​there."
-エネミーに氷の槍を1本放つ。氷の槍は着地後に爆発し、範囲内のエネミーにも<color=#69c0bd>氷属性ダメージ</color>を与える。,"Fires ​1 ​ice ​spear ​at ​enemies. ​It ​explodes ​on ​landing, ​also ​dealing ​<color=#69c0bd>Ice ​DMG</color> ​to ​enemies ​in ​range."
+エネミーに氷の槍を1本放つ。氷の槍は着地後に爆発し、範囲内のエネミーにも<color=#69c0bd>氷属性ダメージ</color>を与える。,"Fires 1 ice spear at enemies. It explodes on landing, also dealing <color=#69c0bd>Ice DMG</color> to enemies in range."
 前方範囲へ飛刃を放ち、進路上のエネミーに攻撃力の{0}分の<color=#74bc74>木属性ダメージ</color>を複数回与える。さらに木属性耐性を{1}低下させる（効果時間：16秒）。,"Fires ​blades ​forward, ​dealing ​{0} ​of ​ATK ​as ​<color=#74bc74>Wood ​DMG</color> ​to ​enemies ​in ​their ​path ​multiple ​times. ​Also ​reduces ​Wood ​RES ​by ​{1} ​for ​16s."
 エネミーにウォーターボールを6発素早く連射し、1発につき攻撃力の{0}分の<color=#02a0e9>水属性ダメージ</color>を与える。,"Rapidly ​fires ​6 ​Water ​Orbs ​at ​enemies, ​dealing ​{0} ​of ​ATK ​as ​<color=#02a0e9>Water ​DMG</color> ​per ​1 ​orb."
 エネミーの近くに、空中を漂うバブルを複数呼び出す。エネミーに命中した後に爆発し、1回につき攻撃力の{0}分の<color=#02a0e9>水属性ダメージ</color>を与える。エネミーに「攻撃力低下・大」を付与し、攻撃力を{1}低下させる（効果時間：16秒）。,"Conjures ​several ​floating ​bubbles ​near ​enemies. ​They ​explode ​on ​hit, ​dealing ​{0} ​of ​ATK ​as ​<color=#02a0e9>Water ​DMG</color> ​per ​1 ​explosion. ​Inflicts ​""ATK ​Down ​(L)"", ​reducing ​enemy ​ATK ​by ​{1} ​for ​16s."
@@ -4480,7 +4480,7 @@ Every ​4 ​uses ​of ​this ​skill, ​fires ​1 ​additional ​Charge
 フィールド上の味方に花粉をまき、攻撃力を上昇させ、対象が木属性の場合はさらに上昇させる（スタック可能）。,"Scatters ​pollen ​on ​allies ​on ​the ​field, ​increasing ​their ​ATK. ​Wood ​allies ​gain ​an ​additional ​increase. ​Can ​stack."
 前方へビームを放ち、エネミーに攻撃力の{0}分の<color=#74bc74>木属性ダメージ</color>を与える。,"Fires ​a ​beam ​forward, ​dealing ​{0} ​of ​ATK ​as ​<color=#74bc74>Wood ​DMG</color> ​to ​enemies."
 前方へサンダーボールを散らして放ち、<color=#6f75d4>雷属性ダメージ</color>を与える。,"Fires ​a ​spread ​of ​Thunder ​Balls ​ahead, ​dealing ​<color=#6f75d4>Lightning ​DMG</color>."
-エネミーに氷の槍を1本放ち、命中した時、攻撃力の{0}分の<color=#69c0bd>氷属性ダメージ</color>を与える。着地後に爆発し、範囲内のエネミーに攻撃力の{1}分の<color=#69c0bd>氷属性ダメージ</color>を与える。,"Fires ​1 ​ice ​spear ​at ​enemies, ​dealing ​{0} ​of ​ATK ​as ​<color=#69c0bd>Ice ​DMG</color> ​on ​hit. ​It ​explodes ​on ​landing, ​dealing ​{1} ​of ​ATK ​as ​<color=#69c0bd>Ice ​DMG</color> ​to ​enemies ​in ​range."
+エネミーに氷の槍を1本放ち、命中した時、攻撃力の{0}分の<color=#69c0bd>氷属性ダメージ</color>を与える。着地後に爆発し、範囲内のエネミーに攻撃力の{1}分の<color=#69c0bd>氷属性ダメージ</color>を与える。,"Fires 1 ice spear at enemies, dealing {0} of ATK as <color=#69c0bd>Ice DMG</color> on hit. It explodes on landing, dealing {1} of ATK as <color=#69c0bd>Ice DMG</color> to enemies in range."
 フィールド上のキャラクターを1回回復し、攻撃力の{0}分のHPを回復する。,Heals ​on-field ​characters ​1 ​time ​for ​HP ​equal ​to ​{0} ​of ​ATK.
 フィールド上の味方全員の攻撃力が上昇し、水属性ダメージが増加する（スタック可能）。,Increases ​ATK ​and ​Water ​DMG ​for ​all ​allies ​on ​the ​field. ​Stacks.
 "自身の周囲に力を爆発させてエネミーを斬りつけ、最大で攻撃力の{0}分の<color=#7d5bbc>闇属性ダメージ</color>を与え、「束縛」を付与する（効果時間：5秒）。最後に剣気を放ち、エネミーに最大で攻撃力の{1}分の<color=#7d5bbc>闇属性ダメージ</color>を与える。命中したエネミーに「被ダメージ増加・大」を付与し、被ダメージを{2}増加させる（効果時間：16秒）。
@@ -5844,7 +5844,7 @@ EX強度アップ・大,EX Power Up (L)
 ドキドキ,Heartbeat
 空の彼方へ,Beyond ​the ​Sky
 迷霧を抜けて,Through ​the ​Mist
-袈裟斬り,Diagonal ​Slash
+袈裟斬り,Diagonal Slash
 雷の如く,Like ​Lightning
 忠誠の冠を戴き,Crowned ​in ​Loyalty
 飛翔,Take ​Flight
@@ -7318,8 +7318,8 @@ They're a bargain, so come back anytime."
 ここでは、小玉さんの現在の<color={highlight}>『修行段階』</color>、<color={highlight}>『修行ステータス』</color>、発動中の<color={highlight}>『奇縁』</color>を確認できるよ。,"Here you can see Xiaoyu's current <color={highlight}>""Training Stage""</color>, <color={highlight}>""Training Stats""</color>, and active <color={highlight}>""Rare Bonds""</color>."
 『修行』で、小玉さんのステータスと<color={highlight}>『修行段階』</color>を高められるにゃ。,"Training raises Xiaoyu's stats and <color={highlight}>""Training Stage""</color>."
 時間は限られてるし、さっそく小玉さんに今日の修行をはじめてもらおう！,"Time's limited, so let's get Xiaoyu started on today's training!"
-修行方針ごとに、対応する修行ステータスが<color={highlight}>上昇</color>するの。,Each focus <color={highlight}>raises</color> a different training stat.
-修行方針を選ぶと、右側で今回の修行で上昇する予定のステータスと、修行効果全体のボーナス倍率を確認できるにゃ。,Pick a focus to see which stats will increase and the overall training bonus multiplier on the right.
+修行方針ごとに、対応する修行ステータスが<color={highlight}>上昇</color>するの。,Each training focus <color={highlight}>raises</color> its corresponding training stats.
+修行方針を選ぶと、右側で今回の修行で上昇する予定のステータスと、修行効果全体のボーナス倍率を確認できるにゃ。,Select a training focus to see the projected stat gains and the overall training bonus multiplier on the right.
 修行中は、縁を結んだ仲間やキボも小玉さんに手を貸して、修行を助けてくれるからね！,Friends and Kibo Xiaoyu has bonded with can help her train!
 遊歴でたくさんの仲間やキボと縁を結んで、修行が順調に進むように力を貸してもらおう！,Build bonds with lots of friends and Kibo on your travels. They'll help keep training on track!
 法力は塗山一族の修行の基礎。法力の修行をすると、小玉さんの総合戦闘力が上昇するから、序盤の修行に適してるよ。,"Magic is the foundation of Tushan clan training. Raising it boosts Xiaoyu's overall combat power, so it's a good place to start."
@@ -7435,9 +7435,9 @@ for rewards in the shop!"
 修行を続けると、千代さんは<color={highlight}>新しい剣技を次々と習得</color>する。ここで詳細を確認できるにゃ。,"As training continues, Chiyo <color={highlight}>learns new sword techniques</color>. Check their details here."
 今回は、まずここを押して<color={highlight}>『抜刀』</color>エンディングを確認しよう。,"First, press here to view the <color={highlight}>""Blade Drawn""</color> ending."
 ハンター大会への参加を通じて、千代さんはたくさんのよき友と巡り会った。,Chiyo made lots of close friends during the Hunter Tournament.
-<color={highlight}>『狩猟ポイント』</color>で、よき友たちに教えを請うことができるよ。,"Spend <color={highlight}>""Hunting Points""</color> to learn from your close friends."
+<color={highlight}>『狩猟ポイント』</color>で、よき友たちに教えを請うことができるよ。,"Spend <color={highlight}>""Hunt Points""</color> to learn from your close friends."
 初期ステータスのアップ、よき友の初期好感度の増加、新たなサポートのよき友の解放,"Raise starting stats and starting Bond with close friends, and unlock new friends who can help."
-なんどもプレイして、もっとたくさんの『狩猟ポイント』を獲得しよう！,"Play again to earn more ""Hunting Points""!"
+なんどもプレイして、もっとたくさんの『狩猟ポイント』を獲得しよう！,"Play again to earn more ""Hunt Points""!"
 『試練』では、達成済みエンディングのステータスを使って、より強い獲物を狩れるんだにゃ！,"In ""Trials,"" you can use the stats from an ending you've reached to hunt tougher prey!"
 最終的な出征ポイントは冒険者ギルドのランキングに記録されるよ。試練の最終順位も忘れずに確認してね！,Your final expedition score goes on the Adventurer Guild leaderboard. Remember to check your final trial rank!
 今回は、<color={highlight}>『居合』</color>を選択してみよう！,"Let's try <color={highlight}>""Quick Draw""</color> this time!"
@@ -7856,11 +7856,11 @@ Unlocked by obtaining ""Corovulpe: Midnight Etiquette"""
 "やる気満々、元気いっぱい。運動するのに最適だ。
 装飾「マスティーバ・躍動する活力」獲得で解放","Full of energy and raring to go. Just the thing for a workout.
 Unlocked by obtaining ""Master Beaver: Boundless Energy"""
-装飾「エレキカッター・ピクセルの奇想」獲得で解放,"Unlocked by obtaining ""Electrocutter: Pixel Whimsy"""
+装飾「エレキカッター・ピクセルの奇想」獲得で解放,"Unlocked by obtaining ""Boltantis: Pixel Whimsy"""
 クラシックなピクセルスタイルの装飾。ユニークでミステリアス。,"A classic pixel-style ornament. One of a kind, with a touch of mystery."
 "クラシックなピクセルスタイルの装飾。ユニークでミステリアス。
 装飾「エレキカッター・ピクセルの奇想」獲得で解放","A classic pixel-style ornament. One of a kind, with a touch of mystery.
-Unlocked by obtaining ""Electrocutter: Pixel Whimsy"""
+Unlocked by obtaining ""Boltantis: Pixel Whimsy"""
 装飾「塗山小玉・桃色うさぎの宴」獲得で解放,"Unlocked by obtaining ""Xiaoyu: Pink Bunny Banquet"""
 ひとつ、ふたつ、みっつ……うーん、耳がいっぱい。,"One, two, three... Ugh, so many ears."
 「アビィ・羽夢の頌歌」の装飾を獲得後に解放,"Unlocked by obtaining the ""Abby: Ode to Dreams of Flight"" decoration"
@@ -11113,7 +11113,7 @@ Everlight Icescale Eggs, Everlight Golden Grain Eggs, and Everlight Sweet Rain E
 メイン依頼4-2,Main Request 4-2
 星虹,Starbow
 星空のなかで凝結した神秘的な結晶石。冒険への憧れが凝縮されてできたもので、虹のように輝く。,A mysterious crystal that formed among the stars. It holds a longing for adventure and gleams like a rainbow.
-狩猟ポイント,Hunting Points
+狩猟ポイント,Hunt Points
 幻域獣のスターリンク回数を追加で1回獲得できる。,Grants 1 additional Phantom Realm Beast Star Link attempt.
 ハンマーが！！！,My Hammer!!!
 リナ,Rina
@@ -11160,8 +11160,8 @@ Its dragon blood inspires instinctive awe in Kibo and even in some of the sapien
 このキボについてはほとんど知られておらず、竜人文明の古い遺物とすら考えられていた。だがその後の研究により、ほかのキボが擬態に用いる構造を、無機質な金属に置き換えているにすぎないことが判明した。この独自の進化をたどった具体的な理由については、いまだ謎に包まれたままである。","An unusual Kibo resembling a praying mantis, though its body is built more like a machine.
 So little was known about it that it was once thought to be a relic of the Dragonkin civilization. Later research showed that it simply uses inorganic metal in place of the structures other Kibo use for mimicry. Why it evolved this way remains a mystery."
 "エレキカッターの全身は、頑丈で冷たい外骨格装甲に覆われている。前足はさらにプラズマを操るチェーンソー構造へと進化しており、ひと目で威圧感が伝わってくる。
-「エレキカッターがバイオゼミを捕らえるとき、その裏でメカ黄雀が狙っていることに気づくのだろうか？」かつて、そんな疑問を口にした者もいた。しかしエレキカッターは、有機物の食料にはさほど興味を示さない。物々しく帯電した前足の最大の用途は、自衛を除けば、エネルギー補給用の鉱物を岩層から掘り出すことくらいである。","Electrocutter is encased in rigid, cold exoskeletal armor. Its forelegs have evolved into plasma-wielding chainsaws, an intimidating sight at a glance.
-Someone once asked, ""When Electrocutter catches a Bio Cicada, does it notice the Mecha Siskin stalking it from behind?"" In fact, organic food holds little interest for Electrocutter. Aside from self-defense, its formidable electrified forelegs are mainly for cutting energy-rich minerals out of rock."
+「エレキカッターがバイオゼミを捕らえるとき、その裏でメカ黄雀が狙っていることに気づくのだろうか？」かつて、そんな疑問を口にした者もいた。しかしエレキカッターは、有機物の食料にはさほど興味を示さない。物々しく帯電した前足の最大の用途は、自衛を除けば、エネルギー補給用の鉱物を岩層から掘り出すことくらいである。","Boltantis is encased in rigid, cold exoskeletal armor. Its forelegs have evolved into plasma-wielding chainsaws, an intimidating sight at a glance.
+Someone once asked, ""When Boltantis catches a Bio Cicada, does it notice the Mecha Siskin stalking it from behind?"" In fact, organic food holds little interest for Boltantis. Aside from self-defense, its formidable electrified forelegs are mainly for cutting energy-rich minerals out of rock."
 グリファの翼は小さく柔らかで、硬い角はまだ生えておらず、もふもふとした手触りが心地よい。多くのグリファは明るい性格をしており、根気よく寄り添えばやがて友情を築くことができる。,"Griffa has small, soft wings, hasn't yet grown its hard horns, and feels wonderfully fluffy to the touch. Most Griffa are sunny-tempered. Spend time with one patiently and you'll eventually earn its friendship."
 グリフォンの前脚には鋭い爪があり、四肢は力強く、しっぽはしなやかで、風に対する感知力と親和性を備えている。普段はおとなしいが、勝利したときだけ、胸を張るような素振りを見せる。,"Griffon has sharp talons on its forelegs, powerful limbs, a supple tail, and an affinity for the wind that lets it sense changes in the air. It is usually docile and only seems to puff out its chest after a victory."
 ウィングリフは豊かで美しい羽根を持ち、力強い両翼で高空を長時間・長距離飛び続けることができる。その性格は穏やかで忠実、気品にあふれている。同行するキボ仲間として、ウィングリフは騎士たちの間で高い人気を誇る。,"Wingriffs have rich, beautiful wings, and can fly high for long periods and long distances with their powerful wings. Their personality is gentle, faithful, and elegant. As a fellow Kibo companion, Wingriff is highly popular among knights."
@@ -12012,7 +12012,7 @@ The Pammies tell a story about a Furrian hunt."
 現在の修行方針が「心眼」である。,"Requires ​the ​""Mind's ​Eye"" ​training ​path."
 現在の修行方針が「居合」である。,"Requires ​the ​""Quick ​Draw"" ​training ​path."
 極焔乱舞！星墜閃！,Blazing ​Dance! ​Falling ​Star ​Slash!
-現在の修行方針が「返し刀」である。,"Requires ​the ​""Counterstrike"" ​training ​path."
+現在の修行方針が「返し刀」である。,"Requires the ""Counterstrike"" training path."
 現在の修行方針が「制敵」である。,"Requires ​the ​""Subdue ​Foes"" ​training ​path."
 初期サポート仲間「<cspace=-0.06em><color=#5d7bb0>星臨者</color></cspace>」。,"Starting support companion: ""<cspace=-0.06em><color=#5d7bb0>Starborn</color></cspace>""."
 エンディングを4つ達成で解放,Unlocks after reaching 4 endings
@@ -13374,7 +13374,7 @@ Born from the Star Vessel, this pure life bears the blessing of Dark and waits t
 木霊族,Sylvan
 特殊類,Special Lifeforms
 シュネルフ系,Schnelf Family
-エレキカッター系,Electrocutter Family
+エレキカッター系,Boltantis Family
 ペガサスノヴァ系,Pegasus Nova Family
 ライカウモ系,Striyak Family
 フォローグ系,Folrog Family
@@ -13398,7 +13398,7 @@ Born from the Star Vessel, this pure life bears the blessing of Dark and waits t
 タウリックが生まれ持った、もともとの姿。,Taurick's natural form.
 クローネックが生まれ持った、もともとの姿。,Corovulpe's natural form.
 マスティーバが生まれ持った、もともとの姿。,Master Beaver's natural form.
-エレキカッターが生まれ持った、もともとの姿。,Electrocutter's natural form.
+エレキカッターが生まれ持った、もともとの姿。,Boltantis's natural form.
 パラメータ,Parameters
 ライティング,Lighting
 シーンモード,Scene Mode
@@ -28059,7 +28059,7 @@ Day Three: ""Rainbow Crystal"" x300, ""Uni"" x30000"
 独特の風味の果物や殻が硬くてなかなか割れない果物もあるけれど、こういった贈りものを喜ぶ者はいるはずだ。,"Some of the fruit tastes unusual, and some shells are almost impossible to crack. Still, someone is bound to appreciate a gift like this."
 フリスの花屋の老店主いわく、「美しい花束は、美しい者にこそ相応しい」。,"In the words of an old Fleece florist, ""Beautiful flowers belong in beautiful hands."""
 刺繍されているルビッツはいまにも動き出しそうだ――「食べちゃだめだよ！ハンカチもルビッツも！」,"The embroidered Rubitz seems to be about to start moving—""Don't eat it! Handkerchiefs and Rubitz!"""
-革張りの手帳。仲間に贈ると好感度がアップする。,A leatherbound notebook. Give it to a companion to raise Bond.
+革張りの手帳。仲間に贈ると好感度がアップする。,A notebook with a leather cover. Give it to a companion to raise Bond.
 忘れたくないことは、すぐに書き留めておくべきだ。,"If there's something you don't want to forget, write it down right away."
 「この引換券を星臨者の農園のリリカのところに持っていけば、特盛炙り肉丼と交換できる。1回につき1枚のみ使用可能で、使用期限なし」,"""Take this voucher to Lilica at the Starborn's Farm to redeem it for a Hearty Seared Meat Bowl. Only 1 voucher can be used at a time. It never expires."""
 花草の優しい香りが広がる。お茶好きの仲間が喜ぶだろう。,A gentle scent of flowers and herbs fills the air. A companion who enjoys tea would love it.
@@ -29786,7 +29786,7 @@ Sozanka's Ladders once stood throughout the valley, built to commune with a grea
 ピョンルーの共鳴,Airay Resonance
 ピョンルー、フライリー、メテオールの源脈の育成に使用できる。,"Used to develop the Wellspring of Airay, Flyly, or Staray."
 エレキリーの共鳴,Electrily Resonance
-エレキリー、エレキカッターの源脈の育成に使用できる。,Used to develop the Wellspring of Electrily or Electrocutter.
+エレキリー、エレキカッターの源脈の育成に使用できる。,Used to develop the Wellspring of Electrily or Boltantis.
 スノボウの共鳴,Snowbow Resonance
 スノボウ、スノウミー、シャルビットの源脈の育成に使用できる。,"Used to develop the Wellspring of Snowbow, Snowmy, or Sharbit."
 グラゴの共鳴,Grago Resonance
@@ -35843,13 +35843,13 @@ EX強度が20%上昇する。,EX ​Power ​+20%.
 チーム全体の星極チャージの回復速度が20%上昇する。,Party ​Star ​Apex ​Charge ​recovery ​speed ​+20%.
 攻守逆転Ⅴ,Offense-Defense ​Reversal ​V
 チーム全体の防御力が20%上昇する。,Party ​DEF ​+20%.
-更なる追求を・返し刀,Beyond ​the ​Limit: ​Counterstrike
-返し刀がSSに達した後、返し刀属性1につきエネルギー回復速度がさらに0.03%上昇する（スタック可能）。,"Once ​Counterstrike ​reaches ​SS, ​each ​additional ​point ​of ​Counterstrike ​increases ​Energy ​recovery ​speed ​by ​0.03%. ​Stacks."
+更なる追求を・返し刀,Beyond the Limit: Counterstrike
+返し刀がSSに達した後、返し刀属性1につきエネルギー回復速度がさらに0.03%上昇する（スタック可能）。,"Once Counterstrike reaches SS, each additional point of Counterstrike increases Energy recovery speed by 0.03%. Stacks."
 無事の帰還Ⅰ,Safe ​Return ​I
 「源千代」が星閃スキルを発動した後、自身の最大HPの20%分のシールドを獲得し、さらに自身のよろけ耐性が上昇する（効果時間：15秒）。,"After ​""Minamoto ​Chiyo"" ​uses ​a ​Starflash ​Switch, ​she ​gains ​a ​shield ​equal ​to ​20% ​of ​her ​Max ​HP ​and ​increases ​her ​Stagger ​Resistance ​for ​15s."
 無事の帰還Ⅱ,Safe ​Return ​II
 操作キャラクターを切り替えた後、チーム全体のHPを自身のHP上限の8%分回復する（クールタイム：10秒）。,"After ​switching ​the ​active ​character, ​restores ​Party ​HP ​equal ​to ​8% ​of ​the ​character's ​Max ​HP. ​Cooldown: ​10s."
-現在の修行方針が「返し刀」である、または「シャル」のサポートレベルが最大である。,"Requires ​the ​""Counterstrike"" ​training ​path ​or ​max ​support ​level ​with ​""Shalle""."
+現在の修行方針が「返し刀」である、または「シャル」のサポートレベルが最大である。,"Requires the ""Counterstrike"" training path or max support level with ""Shalle""."
 王の剣技,Swordsmanship ​of ​Kings
 星閃スキルを発動した後、チーム全体の星響スキルのクールタイムが50%短縮され、味方全員の星極チャージが10増加する（クールタイム：10秒）。,"After ​using ​a ​Starflash ​Switch, ​Party ​Star ​Echo ​Skill ​cooldown ​-50% ​and ​all ​allies ​gain ​10 ​Star ​Apex ​Charge. ​Cooldown: ​10s."
 不意打ちⅠ,Surprise ​Attack ​I
@@ -37151,7 +37151,7 @@ DMG ​Taken ​-5%."
 ブレイク状態のエネミーを攻撃した時、自身の与ダメージがさらに20%増加する。","Shalle ​deals ​20% ​more ​DMG.
 When ​attacking ​Broken ​enemies, ​Shalle ​deals ​an ​additional ​20% ​DMG."
 美夢の騎士,Knight of Sweet Dreams
-お目覚めですか？よく眠れたでしょうか？ふふ、悪夢なんて見るはずがありませんよ。私がここにいるのですから。ですので、安心してお眠りください。,"Oh, ​you're ​awake. ​Did ​you ​sleep ​well? ​Hehe, ​of ​course ​you ​wouldn't ​have ​nightmares ​with ​me ​here. ​Go ​back ​to ​sleep. ​You're ​safe ​with ​me."
+お目覚めですか？よく眠れたでしょうか？ふふ、悪夢なんて見るはずがありませんよ。私がここにいるのですから。ですので、安心してお眠りください。,"Oh, you're awake. Did you sleep well? Hehe, of course you wouldn't have nightmares with me here. Go back to sleep. You're safe with me."
 カチカチ,Click-Clack
 "ノノはチャージ攻撃のチャージ中および発動中、被ダメージが20%減少する。
 チャージ攻撃のダメージ倍率が20%上昇する。","Nono ​takes ​20% ​less ​DMG ​while ​charging ​or ​performing ​a ​Charged ​Attack.
@@ -37175,7 +37175,7 @@ Break ​Efficiency ​+6%."
 ティティ！行こう！,Tiffy! ​Let's ​go!
 ノノがEXダメージを1回与えた後、チーム全体の攻撃力が5%上昇する（最大3スタック、効果時間：24秒）。,Nono ​dealing ​EX ​DMG ​1 ​time ​increases ​party ​ATK ​by ​5% ​for ​24s. ​Max ​3 ​stacks.
 宝物の抱擁,A Treasure's Embrace
-彼女はずっと、宝物の方から自分の懐に飛び込んでくると信じていた。,Nono ​always ​believed ​treasure ​would ​fall ​right ​into ​Nono's ​lap.
+彼女はずっと、宝物の方から自分の懐に飛び込んでくると信じていた。,Nono always believed treasure would fall right into Nono's lap.
 テララのHPがHP上限の80%以上の時、自身の攻撃力が12%上昇する。,"When ​Terara ​has ​at ​least ​80% ​of ​Max ​HP, ​increases ​Terara's ​ATK ​by ​12%."
 ハンターの直感,Hunter's ​Instinct
 アタシはシャルル村最強のハンターなんだ。だから、アタシの直感を信じてくれ！,I'm ​the ​best ​hunter ​in ​Charlulu ​Village. ​Trust ​my ​instincts!
@@ -37575,7 +37575,7 @@ DMG ​Dealt ​+3%."
 この戦闘中、強化通常攻撃を行った後は毎回、自身の防御貫通が0.6%上昇する（最大50スタック）。戦闘終了まで続く。","Increases ​Ruby's ​enhanced ​Normal ​Attack ​DMG ​multiplier ​by ​15%.
 Each ​enhanced ​Normal ​Attack ​increases ​Ruby's ​DEF ​Penetration ​by ​0.6% ​until ​the ​end ​of ​the ​battle. ​Max ​50 ​stacks."
 工房でのひととき,Time ​in ​the ​Workshop
-今日は、あたしと一緒につぎの作品の設計について研究してもらうわ！ふふん、そこらへんのとは違って、あたしはそう簡単に満足なんてしないからね。,"Today ​you'll ​help ​me ​work ​out ​the ​design ​for ​my ​next ​creation! ​Heh, ​I ​have ​higher ​standards ​than ​most ​people, ​you ​know."
+今日は、あたしと一緒につぎの作品の設計について研究してもらうわ！ふふん、そこらへんのとは違って、あたしはそう簡単に満足なんてしないからね。,"Today you'll help me work out the design for my next creation! Heh, I have higher standards than most people, you know."
 芽吹きの角,Budding ​Horns
 "カタルのスキルで得たシールドが永続する。
 そのシールドがある時、ブレイク効率が10%上昇する。","The ​shield ​from ​Katalua's ​Skill ​lasts ​indefinitely.
@@ -41081,24 +41081,24 @@ HPのトーテム3,HP Totem 3
 エレキリーの6種の潜在能力をすべてランクBにする,Raise all 6 of Electrily's Talents to Rank B
 エレキリーの6種の潜在能力をすべてランクAにする,Raise all 6 of Electrily's Talents to Rank A
 エレキリーの6種の潜在能力をすべてランクSにする,Raise all 6 of Electrily's Talents to Rank S
-エレキカッターのアクティブスキルを3回発動する,Use Electrocutter's Active Skill 3 times
-エレキカッターのアクティブスキルを10回発動する,Use Electrocutter's Active Skill 10 times
-エレキカッターのアクティブスキルを15回発動する,Use Electrocutter's Active Skill 15 times
-エレキカッターのアクティブスキルを25回発動する,Use Electrocutter's Active Skill 25 times
-エレキカッターのアクティブスキルを50回発動する,Use Electrocutter's Active Skill 50 times
-エレキカッターのレベルを30にする,Raise Electrocutter to Lv. 30
-エレキカッターのレベルを50にする,Raise Electrocutter to Lv. 50
-エレキカッターのレベルを60にする,Raise Electrocutter to Lv. 60
-エレキカッターのレベルを70にする,Raise Electrocutter to Lv. 70
-エレキカッターのレベルを80にする,Raise Electrocutter to Lv. 80
-エレキカッターのレベルを90にする,Raise Electrocutter to Lv. 90
-エレキカッターのレベルを100にする,Raise Electrocutter to Lv. 100
-エレキカッターの6種の潜在能力をすべてランクEにする,Raise all 6 of Electrocutter's Talents to Rank E
-エレキカッターの6種の潜在能力をすべてランクDにする,Raise all 6 of Electrocutter's Talents to Rank D
-エレキカッターの6種の潜在能力をすべてランクCにする,Raise all 6 of Electrocutter's Talents to Rank C
-エレキカッターの6種の潜在能力をすべてランクBにする,Raise all 6 of Electrocutter's Talents to Rank B
-エレキカッターの6種の潜在能力をすべてランクAにする,Raise all 6 of Electrocutter's Talents to Rank A
-エレキカッターの6種の潜在能力をすべてランクSにする,Raise all 6 of Electrocutter's Talents to Rank S
+エレキカッターのアクティブスキルを3回発動する,Use Boltantis's Active Skill 3 times
+エレキカッターのアクティブスキルを10回発動する,Use Boltantis's Active Skill 10 times
+エレキカッターのアクティブスキルを15回発動する,Use Boltantis's Active Skill 15 times
+エレキカッターのアクティブスキルを25回発動する,Use Boltantis's Active Skill 25 times
+エレキカッターのアクティブスキルを50回発動する,Use Boltantis's Active Skill 50 times
+エレキカッターのレベルを30にする,Raise Boltantis to Lv. 30
+エレキカッターのレベルを50にする,Raise Boltantis to Lv. 50
+エレキカッターのレベルを60にする,Raise Boltantis to Lv. 60
+エレキカッターのレベルを70にする,Raise Boltantis to Lv. 70
+エレキカッターのレベルを80にする,Raise Boltantis to Lv. 80
+エレキカッターのレベルを90にする,Raise Boltantis to Lv. 90
+エレキカッターのレベルを100にする,Raise Boltantis to Lv. 100
+エレキカッターの6種の潜在能力をすべてランクEにする,Raise all 6 of Boltantis's Talents to Rank E
+エレキカッターの6種の潜在能力をすべてランクDにする,Raise all 6 of Boltantis's Talents to Rank D
+エレキカッターの6種の潜在能力をすべてランクCにする,Raise all 6 of Boltantis's Talents to Rank C
+エレキカッターの6種の潜在能力をすべてランクBにする,Raise all 6 of Boltantis's Talents to Rank B
+エレキカッターの6種の潜在能力をすべてランクAにする,Raise all 6 of Boltantis's Talents to Rank A
+エレキカッターの6種の潜在能力をすべてランクSにする,Raise all 6 of Boltantis's Talents to Rank S
 グレイニーのアクティブスキルを3回発動する,Use Grainy's Active Skill 3 times
 グレイニーのアクティブスキルを10回発動する,Use Grainy's Active Skill 10 times
 グレイニーのアクティブスキルを15回発動する,Use Grainy's Active Skill 15 times
@@ -47919,7 +47919,7 @@ Open the cloud-patterned screen and pick spring peaches. Laughter fades into the
 障子に月が映り、ほのかに木の香りが漂う。修行と刀の稽古を終えた後、ここは彼女が心を休め、穏やかな日常を取り戻す場所となる。,"The moon shines on the paper screens, and a faint scent of wood hangs in the air. After training and sword practice, she comes here to put her mind at ease and find peace in the familiar rhythms of her day."
 期間限定コレクション,Limited-Time Collection
 新規乗りもの,New Mount
-エレキカッター・ピクセルの奇想,Electrocutter: Pixel Whimsy
+エレキカッター・ピクセルの奇想,Boltantis: Pixel Whimsy
 プレミアム漫遊記アドバンス,Premium Travel Log Plus
 目標地点1,Objective 1
 キボスポット1,Kibo Spot 1
@@ -50064,7 +50064,7 @@ The Adventurer Guild has already prepared roast meat, a campfire (and bandages) 
 星彩のメテオール,Starlit Staray
 このキボはまだ発見されていません。芽吹の谷-影蝕の崖北部で探せます。,"You haven't discovered this Kibo yet. Look north of Shadow Cliff, Sprout Valley."
 星彩のエレキリー,Starlit Electrily
-星彩のエレキカッター,Starlit Electrocutter
+星彩のエレキカッター,Starlit Boltantis
 "タナはルルカの一番のパートナーだ。すこし気性が荒いところはあるが、とても賢く、だれよりも忠実である。
 百朔前、タナは北の寒冷地から芽吹の谷へとやってきた。そしてこの地でルルカと出会い、互いに親密なパートナーとなった。
 以来、フィンヴォルフもまたこの地に根を下ろすようになったのだ。","Tana is Luruka's closest partner. A little hot-tempered, but very clever and more loyal than anyone.
@@ -50614,7 +50614,7 @@ Born from the Star Vessel, this pure life holds an unknown power of nature and w
 クローネック用の衣装セット。その優雅さはいつまでも色あせない。,"An outfit set for Corovulpe, with an elegance that never fades."
 マスティーバ用の衣装セット――生命は運動にあり！,Master Beaver Set: Get Moving!
 クラシックなピクセル風の装い。独特で神秘的。,"A classic pixel-art look, distinctive and mysterious."
-エレキカッター用の装い。ピクセル迷彩に、視覚的な煙。,"An outfit for Electrocutter, with pixel camouflage and a smoky visual effect."
+エレキカッター用の装い。ピクセル迷彩に、視覚的な煙。,"An outfit for Boltantis, with pixel camouflage and a smoky visual effect."
 ふわふわ桜ホイップ,Fluffy Sakura Whip
 花吹雪のなか、くるくる舞い上がるそれは、花束？妖精？お菓子？――ちがう、キャバードだ！,"What's that twirling up through the shower of petals? A bouquet? A fairy? A sweet? No, it's a Cabbird!"
 キャバード用の装い。うららかな春のように舞う。,An outfit for Cabbird that dances like a warm spring breeze.
@@ -52719,7 +52719,7 @@ Can ​trigger ​while ​off-field.[6]"
 スターテール,Star ​Tail
 連潮の激流,Tidal ​Torrent
 エレキリーの突撃,Electrily's ​Charge
-エレキカッターの衝撃,Electrocutter's ​Impact
+エレキカッターの衝撃,Boltantis's ​Impact
 ウルの斬撃,Ur's ​Slash
 フィンヴォルフの突撃,Luporime's ​Charge
 桃花の舞,Peach ​Blossom ​Dance
@@ -56388,20 +56388,20 @@ We have to tell the Village Chief what happened here."
 まずは一番シンプルなところからだ。|まずは一番シンプルなところから。,Let's start with the easiest part.|Let's start with the easiest part.
 "凶獣と進化教団が攻めてきそうな道に<color=#fed196>防衛柵</color>を設置する。
 それで陣地の礎を作るんだ。|凶獣と進化教団が攻めてきそうな道に<color=#fed196>防衛柵</color>を設置する。
-それで陣地の礎を作るの。","We'll put up <color=#fed196>barricades</color> on the routes the fiendbeasts and the Evolutionary Order are likely to take.
-That'll give us the beginnings of a defensive position.|We'll put up <color=#fed196>barricades</color> on the routes the fiendbeasts and the Evolutionary Order are likely to take.
+それで陣地の礎を作るの。","We'll put up <color=#fed196>barricades</color> along the road the fiendbeasts and the Evolutionary Order are likely to take.
+That'll give us the beginnings of a defensive position.|We'll put up <color=#fed196>barricades</color> along the road the fiendbeasts and the Evolutionary Order are likely to take.
 That'll give us the beginnings of a defensive position."
 "じっちゃんの若いころの話
 ほんとのことだったりしてな。","Maybe those stories about Grandpa
 when he was young really were true."
 "あたしたちで矢塔を守るのだ！
 後方が襲われたらマズいぞ！","We've got to defend the archer tower!
-We're in trouble if they get behind us!"
+We can't let them hit us from behind!"
 え！？キミまで？,What?! You're helping too?
 フォーレ？助けてくれるのですか？,Fore? Will you help us?
 フフッ！,Fwoosh!
-へ、平気よ！,I-I'm fine!
-アタシも行くわ！,I'm coming too!
+へ、平気よ！,I-I'm all right!
+アタシも行くわ！,I'll come too!
 "カタルさん、もうすこし下がって。
 突っ込みすぎると敵に包囲されてしまいます！","Katalua-san, please fall back a little.
 If you charge in too far, the enemy will surround you!"
@@ -56492,8 +56492,8 @@ unless we do something about those flames."
 逃げるしかないじゃないか！","What...
 Then all we can do is run!"
 "凶獣が引き寄せられています……
-気を抜かないでください！","It's drawing in fiendbeasts...
-Stay on your guard!"
+気を抜かないでください！","Fiendbeasts are being drawn here...
+Don't let your guard down!"
 狼の群れはもう逃げません――,The wolves are done running—
 はっ――この一撃で貴様らを殲滅してやる！,Hah—I'll wipe you all out with this one blow!
 "竜人の悲願……貴様らのような
@@ -61952,7 +61952,7 @@ I will find a way to stop the marauding beasts!"
 （略奪の獣……これがシャルル村の伝説に出てくる、百朔前の災厄）,"(Marauding beasts... So this is the calamity from Charlulu Village's legends, a hundred cycles ago.)"
 （メーツァはそのころから、関わっていたんだ……）,(Metsa was involved even back then...)
 やめて！戻ってきて！,Stop! Come back!
-どうして……どうしてこんなことに……,Why... Why did it have to end like this...?
+どうして……どうしてこんなことに……,Why... why did this happen...?
 "私たちは村長さまのところに行きましょう。
 メーツァ姉さんに頼まれたことをお伝えしなくては。","We should go see the Village Chief.
 We still need to pass on Metsa-nee's message."
@@ -62000,7 +62000,7 @@ Those cards went zip, zip, zip! She made a fool of me!"
 とにかくあの女を見つけ出さなきゃ。","What she came to do... Was she after Luruka from the start?
 Either way, I have to find her.|What she came to do... Was she after Luruka from the start?
 Either way, I have to find her."
-凶獣！,Fiendbeast!
+凶獣！,Fiendbeasts!
 スーニヤの侵蝕が広がっています……急ぎましょう！,Sunya's Erosion is spreading... We must hurry!
 放っておくと、谷全体が侵蝕されちゃうなんて……,"If we leave it alone, the whole valley could end up like this..."
 そんなことが……ホントに起こるのか？,Could that really happen?
@@ -89028,10 +89028,10 @@ I'd better see it for myself."
 あそこを見て、あの丸い目！あれが金属の悪魔だよ！……まだ金属を切り刻んでる！,Look! Those round eyes! That's the metal demon! ...It's still slicing up metal!
 "思い出した……あれはエレキカッターだ。
 しかも、隣にいるのはその幼体、エレキリーじゃないか。
-無機のエネルギーを吸収するキボで、かなり珍しいんだ！","I remember now... An Electrocutter!
+無機のエネルギーを吸収するキボで、かなり珍しいんだ！","I remember now... An Boltantis!
 And that's its young form, Electrily, beside it.
 They're rare Kibo that absorb inorganic energy!"
-ちぇ、エレキカッター？いきなり襲ってきたりはしないの……？,"An Electrocutter...? It won't suddenly attack us, will it...?"
+ちぇ、エレキカッター？いきなり襲ってきたりはしないの……？,"An Boltantis...? It won't suddenly attack us, will it...?"
 そんなことはないと思うよ。,I don't think  so.
 こちらには気づいていない。,They haven't   seen us.
 ああ、どうやら金属にしか興味がないみたいだな。,"Yeah, they only seem interested in metal."
@@ -89065,7 +89065,7 @@ We don't want your territory!"
 Let's hope it tells them we mean no harm."
 "寒悠悠が小さな装置を取り出して操作する。
 すると、すぐにエレキカッターの触角から電気の光が消え、エレキカッターが静止して信号を受信しはじめる。","I watched Han Youyou take out a small device and operate it.
-The sparks on Electrocutter's antennae vanished. It stood still, listening for the signal."
+The sparks on Boltantis's antennae vanished. It stood still, listening for the signal."
 聞いてる……どうやら、ちゃんと意味は伝わってるみたいだね！,It's listening... I think it understands!
 お願いだからさ……もう二度と感電はごめんだよ……,Please... I never want to get shocked again...
 金属片をまた並べはじめたぞ。ということは、和解できたってことかな。,They're arranging the scrap metal again. So we're on good terms now?
@@ -89081,13 +89081,13 @@ This array only gathers it.
 They eat electricity. Think of it as their dining room."
 "空気中のエネルギーだけじゃ、こんな陣で雷になるのは無理よ。
 近くになにか特別なものがあって、それに引き寄せられてエレキカッターが来たんだと思う。","There isn't enough energy in the air to make lightning with an array like this.
-Something unusual nearby must have drawn the Electrocutter here."
+Something unusual nearby must have drawn the Boltantis here."
 "たぶん、だれかがここになにかを隠した可能性が高いと思う。
 メルトレイクの環境じゃ、エレキカッターを呼び寄せるものは自然に生まれたりしないから。","I suspect someone hid something here.
-Melt Lake doesn't naturally produce anything that would attract Electrocutter."
-だから、それを見つけ出せば、エレキカッターが穏便に立ち去る方法も見えるんじゃない？,"If we find it, we might find a peaceful way to get the Electrocutter to leave."
-兄貴！エレキカッターをだれかがさきに見つけたみたいだ！,Boss! Someone found the Electrocutter before us!
-くそっ、出発が遅くなけりゃいまごろ……ってか、こいつらもエレキカッターを狙ってたのか？,"Damn it! If we hadn't set off so late... Wait, are they after the Electrocutter too?"
+Melt Lake doesn't naturally produce anything that would attract Boltantis."
+だから、それを見つけ出せば、エレキカッターが穏便に立ち去る方法も見えるんじゃない？,"If we find it, we might find a peaceful way to get the Boltantis to leave."
+兄貴！エレキカッターをだれかがさきに見つけたみたいだ！,Boss! Someone found the Boltantis before us!
+くそっ、出発が遅くなけりゃいまごろ……ってか、こいつらもエレキカッターを狙ってたのか？,"Damn it! If we hadn't set off so late... Wait, are they after the Boltantis too?"
 密猟者が自分から出てきたね……おとなしく縄につくんだ！|密猟者が自分から出てきたね……おとなしく縄について！,"Well, the poachers came to us... Surrender quietly!|Well, the poachers came to us... Surrender quietly!"
 さすが{playerName}！あっという間だったね！,That's {playerName} for you! Over before we knew it!
 計画に穴が多すぎ……この人たちって、バカなのかな？,That plan's full of holes... Are they stupid?
@@ -89101,23 +89101,23 @@ I'm doing a good deed! Why'd you have to beat me up!?"
 あ、兄貴の言う通りっす！,Y-yeah! Just like the boss said!
 そういう詭弁は警備隊に言ってくれる？,Save that story for the guards.
 キュキュキュキュオン！,Chirr-chirr-chirr!
-警備隊がすぐ駆けつけてきて、エレキカッターに麻痺させられた赤蠍団のメンバーを連行していく,"I watched the guards hurry over and take away the Red Scorpion members, still paralyzed by Electrocutter."
+警備隊がすぐ駆けつけてきて、エレキカッターに麻痺させられた赤蠍団のメンバーを連行していく,"I watched the guards hurry over and take away the Red Scorpion members, still paralyzed by Boltantis."
 "事件の犯人は、あの密猟者たちだったね。
 あの連中が小型のエネルギー装置を使って、エレキカッターをおびき寄せていたんだ。","So the poachers were behind all this.
-They used a small energy device to lure the Electrocutter here."
-その装置を見つけたら、エレキカッターたちは去ってくれるのかな？,Will the Electrocutter leave once we find that device?
+They used a small energy device to lure the Boltantis here."
+その装置を見つけたら、エレキカッターたちは去ってくれるのかな？,Will the Boltantis leave once we find that device?
 "うまくいけば、エレキカッターはその装置を住処に持って帰るんじゃないかな。
 食べものを巣に持ち帰るキボみたいにね。","With luck, they'll take it home,
 like Kibo carrying food back to their nests."
 それじゃあ、装置を探しに行こう。,Then let's go find that device.
 "なるほど、こんなところに隠してあったんだ。しかも周囲をちゃんと偽装して……
 エレキカッターが見つけられなかったわけだね。","So this is where they hid it. Cleverly camouflaged, too...
-No wonder the Electrocutter couldn't find it."
+No wonder the Boltantis couldn't find it."
 赤蠍団の連中が作ったものとは思えないな。装置自体もカモフラージュも精巧だぞ……,I doubt Red Scorpion made this. Both the device and the camouflage are too sophisticated...
 彼らの雇い主が技術を提供したんじゃないかな。本当、ずる賢いね。,"Their employers probably supplied the technology. Sneaky, aren't they?"
 密猟者を捕まえ続けるよ。そうすれば、いずれ黒幕もシッポを出すと思う。,"I'll keep catching poachers. Sooner or later, whoever's behind them will slip up."
-とにかくいまは、エレキカッターの問題を解決することに専念しようよ。,"For now, let's deal with the Electrocutter."
-どうぞ、エレキカッター。これが欲しかったんでしょ？,"Here you are, Electrocutter. This is what you wanted, isn't it?"
+とにかくいまは、エレキカッターの問題を解決することに専念しようよ。,"For now, let's deal with the Boltantis."
+どうぞ、エレキカッター。これが欲しかったんでしょ？,"Here you are, Boltantis. This is what you wanted, isn't it?"
 "どこか静かな場所でゆっくり食事をしてね。
 また悪いやつに騙されないように、気をつけるんだよ？","Find somewhere quiet to enjoy your meal.
 And be careful. Don't let anyone trick you again."
@@ -89135,13 +89135,13 @@ Everyone can sleep soundly now."
 We got to see such a rare Kibo for ourselves."
 無駄だなんてとんでもないよ、しっかり収穫はあったって。,Wasted? Not at all. We have something to show for it!
 "さっき、立ち去るまえのエレキカッターが、足元になにかあるって合図をくれたの。
-で、よくよく確認したら、これが落ちてたんだ！","Before Electrocutter left, it pointed out something on the ground.
+で、よくよく確認したら、これが落ちてたんだ！","Before Boltantis left, it pointed out something on the ground.
 I took a closer look, and found this!"
 "エレキカッターが持っていかなかったってことは、私たちへのプレゼントっていう意味だよね？
 それなら、ありがたくもらおうじゃない！","It left this behind for us, didn't it? A present!
 We ought to accept it with thanks!"
 すごい、冒険の記念品だ！,Wow! A souvenir of our adventure!
-まるで……エレキカッターからの贈りものだね。,A gift from Electrocutter...
+まるで……エレキカッターからの贈りものだね。,A gift from Boltantis...
 ふふっ、そうかもしれないね！,"Hehe, maybe so!"
 "めずらしいキボに会って、悪党を倒して、
 おもしろい記念品まで手に入って……完璧な冒険だったね！","We met a rare Kibo, beat the bad guys,
@@ -100991,9 +100991,9 @@ She ran deeper into the forest with Lumi, fending off the fiendbeasts close behi
 メルトレイクへ向かい、ウォルフが見たものがいったいなんなのか調査しよう。,Head to Melt Lake and find out what Wolf saw.
 メルトレイクに到着した。なんと『金属の悪魔』の正体は――,"The party reached Melt Lake. The ""metal demon"" turned out to be..."
 なぜこのキボたちが雷鳴を引き寄せるのか突き止めたいところだが、その前に彼らを落ち着かせなければならない。,"It's worth finding out why these Kibo attract thunder, but first, calm them down."
-エレキカッターを狙う密猟者がいるとは。すこし懲らしめてやらなければならない。,Poachers are after Electrocutter. Teach them a lesson.
-エレキカッターが欲しがっているエネルギー装置を探し出そう。,Find the energy device Electrocutter wants.
-エレキカッターが欲しがっているエネルギー装置を渡せば、メルトレイクの雷鳴の問題もきっと解決できるだろう。,Giving Electrocutter the energy device it wants should put an end to the thunder at Melt Lake.
+エレキカッターを狙う密猟者がいるとは。すこし懲らしめてやらなければならない。,Poachers are after Boltantis. Teach them a lesson.
+エレキカッターが欲しがっているエネルギー装置を探し出そう。,Find the energy device Boltantis wants.
+エレキカッターが欲しがっているエネルギー装置を渡せば、メルトレイクの雷鳴の問題もきっと解決できるだろう。,Giving Boltantis the energy device it wants should put an end to the thunder at Melt Lake.
 ゴンドーロの町民たちが噂しあっている。いったいなにが起きたのだろう？,The people of Gondoro are talking. What happened?
 ボマークが船の積荷をすべて川に落としてしまった。みんなと一緒に拾い集めよう。,Puffershark knocked all the boat's cargo into the river. Help everyone fish it out.
 ボマークの生息地へ向かい、ボマークを探して、習性を調べよう。,"Go to Puffershark's habitat, find one, and observe its behavior."
@@ -101867,15 +101867,15 @@ Wait for the long-dormant artifact from the Dragon King's era to awaken."
 メルトレイクについて……,About Melt Lake...
 メルトレイクへ向かい、状況を確認する,Go to Melt Lake and investigate
 ウォルフが言っていたキボを見つける,Find the Kibo Wolf mentioned
-エレキカッターとエレキリーを見つける,Find Electrocutter and Electrily
-エレキカッターとエレキリーを倒す,Defeat Electrocutter and Electrily
-エレキカッターを倒す,Defeat Electrocutter
+エレキカッターとエレキリーを見つける,Find Boltantis and Electrily
+エレキカッターとエレキリーを倒す,Defeat Boltantis and Electrily
+エレキカッターを倒す,Defeat Boltantis
 赤蠍団を一掃する,Clear out Red Scorpion
-エレキカッターが求めるエネルギー装置を見つける,Find the energy device Electrocutter wants
+エレキカッターが求めるエネルギー装置を見つける,Find the energy device Boltantis wants
 エネルギー装置を見つける,Find the energy device
-エレキカッターにエネルギー装置を渡す,Give Electrocutter the energy device
+エレキカッターにエネルギー装置を渡す,Give Boltantis the energy device
 エネルギー装置をプレゼントする,Offer the energy device as a gift
-エネルギー装置をエレキカッターに渡す。,Give the energy device to Electrocutter
+エネルギー装置をエレキカッターに渡す。,Give the energy device to Boltantis
 ロフィと話す,Talk to Lofi
 岸の石を調べる,Inspect the stones on the bank
 ルビーナに軟木を渡す,Give Ruby the Softwood
@@ -104608,7 +104608,7 @@ To reach Hunter Lv. {1}, raise the total by {2}."
 "·キボのタマゴを孵化させると対応するキボを獲得できます。
 ·キボのタマゴごとに孵化結果の範囲が異なる場合があります。詳細画面の表示をご確認ください。","·Hatch a Kibo Egg to obtain its Kibo.
 ·Possible hatch results vary by egg. Check its details for more information."
-狩猟ポイントが不足しています。,Not enough Hunting Points.
+狩猟ポイントが不足しています。,Not enough Hunt Points.
 ロック済,Locked
 {0} をクリアすると解放,Unlocks after clearing {0}.
 {0}星虹,{0} Starbow
@@ -113975,12 +113975,12 @@ Yellowda is a highly enlightened Kibo that may sink into thought, but never into
 タウリックの初期スキン,Taurick's default skin
 クローネックの初期スキン,Corovulpe's default skin
 マスティーバの初期スキン,Master Beaver's default skin
-エレキカッターの初期スキン,Electrocutter's default skin
+エレキカッターの初期スキン,Boltantis's default skin
 キャバード用の衣装セット。空への憧れが込められている。,An outfit set for Cabbird. It embodies a longing for the sky.
 モルフォーレ用の衣装セット。美しく幻想的な姿が目の前に広がる。,"An outfit set for Phantomfly. A beautiful, fantastical figure unfolds before your eyes."
 タウリック用の衣装セット。沸き立ち、燃え上がり、遮るものはなにもない！,"An outfit set for Taurick. Surging, blazing, with nothing in the way!"
 クラシックなピクセル風のスキン。独特で神秘的。,A classic pixel-style skin. Unique and mysterious.
-エレキカッター用のスキン。ピクセル迷彩に、視覚的な煙。,A skin for the Electrocutter. Pixel camouflage with a visual smoke effect.
+エレキカッター用のスキン。ピクセル迷彩に、視覚的な煙。,A skin for the Boltantis. Pixel camouflage with a visual smoke effect.
 花吹雪の中、くるくる舞い上がるそれは、花束？妖精？お菓子？――ちがう、キャバードだ！,"Twirling up through the flower petal storm... is it a bouquet? A fairy? A sweet? No, it's Cabbird!"
 キャラクター配置,Character Placement
 "気の赴くまま、されどそのこだわりには一分の隙もなく。 
@@ -116889,7 +116889,7 @@ and meet with the Aiolian."
 領主の孫娘です。コムギって呼んでね！","I'm Komugi Hellwen.
 The lord's granddaughter. Just call me Komugi!"
 あっ、あそこにいるのはーー,"Oh, look who's over there—"
-このまえは、アニスに助けられたんだ。|このまえは、アニスに助けられたの。,Anais saved me the other day.|Anais saved me the other day.
+このまえは、アニスに助けられたんだ。|このまえは、アニスに助けられたの。,Anais helped us out the other day.|Anais helped us out the other day.
 テララ、ここに残るのはどうかな。,"Terara, how about you stay here?"
 "ん？コムギちゃんだ！なんかおもしろそうなニオイがする！
 コムギちゃん～！こっちこっち～！","Hm? It's Komugi-chan! I smell something interesting!
@@ -118568,14 +118568,14 @@ Hey Wolf, won't you take me there?"
 僕もついていくよ。それを放置して周辺の住民に危険が及ぶのは避けたいし。|私ついていくよ。それを放置して周辺の住民に危険が及ぶのは避けたいし。,I'll come too. I'd rather not leave that thing alone and put the nearby Residents in danger.|I'll come too. I'd rather not leave that thing alone and put the nearby Residents in danger.
 "空気中のエネルギーだけじゃ、こんな陣で雷になるのは無理よ。
 近くに何か特別なものがあって、それに引き寄せられてエレキカッターが来たんだと思う。","With just the energy in the air, a formation like this couldn't produce lightning.
-I think there's something special nearby, and the Electrocutters were drawn to it."
+I think there's something special nearby, and the Boltantis were drawn to it."
 "たぶん、誰かがここになにかを隠した可能性が高いと思う。
 メルトレイクの環境じゃ、エレキカッターを呼び寄せるものは自然に生まれたりしないから。","Most likely, someone hid something here.
-In Melt Lake's environment, nothing that attracts Electrocutters would occur naturally."
+In Melt Lake's environment, nothing that attracts Boltantis would occur naturally."
 密猟者が自分から出てきたね……大人しく縄につくんだ！|密猟者が自分から出てきたね……大人しく縄について！,The poacher came out on his own... Come quietly and let us tie you up!|The poacher came out on his own... Come quietly and let us tie you up!
 そいういう詭弁は警備隊に言ってくれる？,Why don't you take that sophistry to the Guard Corps?
 "うまくいけば、エレキカッターはその装置を住処に持って帰るんじゃないかな。
-食べ物を巣に持ち帰るキボみたいにね。","If all goes well, the Electrocutter might carry that device back to its nest.
+食べ物を巣に持ち帰るキボみたいにね。","If all goes well, the Boltantis might carry that device back to its nest.
 Just like Kibo carrying food back to its nest."
 "落ち着きがあるし、なんだか神秘的だし、背中は『孤高』て感じだし……
 なんてカッコいいんだ……","So composed, kind of mysterious, and that back just says ""lone wolf""...
@@ -119010,7 +119010,7 @@ To find Han Youyou and Xiaoyu, we have no choice but to leave Lan Xiangzi waitin
 香りがついた包装紙をモーキュンに渡し、次の場所まで案内してくれるよう頼もう。,Give the scented wrapping paper to Mokoon and ask it to guide you to the next place.
 包装紙をジョイに渡し、何があったのかを説明した後――,After handing the wrapping paper to Joy and explaining what happened—
 メルトレイクへ向かい、ウォルフが見たものが一体何なのか調査しよう。,Head to Melt Lake and investigate just what it was that Wolf saw.
-エレキカッターを狙う密猟者がいるとは。少し懲らしめてやらなければならない。,Poachers are targeting Electrocutters? They need to be taught a lesson.
+エレキカッターを狙う密猟者がいるとは。少し懲らしめてやらなければならない。,Poachers are targeting Boltantis? They need to be taught a lesson.
 共に過ごすうちに、ティーガはしだいに活発な一面を見せるようになった。だが、どうやら少し焦っている様子で……,"As they spent time together, Teaga gradually showed a lively side. But she seemed a little impatient..."
 別れの時、ティーガは遠くからふたりの背中をいつまでも見つめていた……,"At the moment of parting, Teaga kept watching the two of them from afar, long after they had gone..."
 シンフォーリアが、ブラウディとの接し方を自ら実演して見せた……,Symphoria showed how to approach Browdy herself...
@@ -119244,7 +119244,7 @@ Be careful not to startle the other Kibo."
 レベル超過,Level Exceeded
 HPが高すぎます,HP is too high
 サポートの仲間,Support Allies
-狩猟ポイントが不足しています。エンディングを迎えて狩猟ポイントを獲得してください。,Not enough Hunting Points. Reach an ending to earn Hunting Points.
+狩猟ポイントが不足しています。エンディングを迎えて狩猟ポイントを獲得してください。,Not enough Hunt Points. Reach an ending to earn Hunt Points.
 予演へ,To the Rehearsal
 星律を繕う,Mend the Star Law
 チーム{0} - buff,Team {0} - buff
@@ -120545,7 +120545,7 @@ By then the berry juice had hardened..."
 "その泣き声を頼りに先代<ruby=ホークガル>鷹主</ruby>がやって来て、
 私たちを里まで連れ帰ってくれた。","Guided by those cries, the previous <ruby=Hawkguard>Hawk Lord</ruby> came and
 carried us back to the village."
-『みんな』でルダリスを倒そう！,"Let's defeat Rudalis, ""all of us"" together!"
+『みんな』でルダリスを倒そう！,"""All of us"" vs Rudalis!"
 待って——地面を見て！,Wait—look at the ground!
 "飛空船の空港はフリスで最も重要な施設のひとつなの。
 プロミリア大陸の各地からやってくる観光客のほとんどは、
@@ -124815,7 +124815,7 @@ You've lost your past, and I've spent all this time living in mine. But now that
 恒光のドラフィのタマゴ,Everlight Draphy Egg
 じっと動かない,Motionless
 高く飛ぶために、細部までこだわって仕立てられている。,Every detail is made for soaring high.
-エレキカッター用の装い。ピクセル迷彩に、煙のような演出が重なる。,"An outfit for Electrocutter, with pixel camouflage and a smoky visual effect."
+エレキカッター用の装い。ピクセル迷彩に、煙のような演出が重なる。,"An outfit for Boltantis, with pixel camouflage and a smoky visual effect."
 "ホンモノのお宝は、たぶんここにあるのかも。ん？それがなにかわからないって？大丈夫。お宝は逃げたりしないから、じっくり時間をかけて探そうよ！
 寒悠悠の調律「宝物発見！」を解放すると獲得","The real treasure might be right here. Hm? You don't know what it is? That's okay. Treasure doesn't run away, so let's take our time looking for it!
 Obtained by unlocking Han Youyou's Tuning: ""Treasure Found!"""
@@ -129123,9 +129123,9 @@ Why not ask that Mokoon for directions, {playerName}-sama?"
 ……いつもきみが口にしてる『武器アート』がすこし理解できた……ような気がするよ。,"...I think I get what you mean by ""weapon art"" now. A little, anyway..."
 カスカード湖のほとりへ,Go to the shore of Cascade Lake
 エネルギーコアを見つける,Find the energy core
-エレキカッターにエネルギーコアを渡す,Give Electrocutter the energy core
+エレキカッターにエネルギーコアを渡す,Give Boltantis the energy core
 エネルギーコアをプレゼントする,Offer the energy core as a gift
-エネルギーコアをエレキカッターに渡す,Give the energy core to Electrocutter
+エネルギーコアをエレキカッターに渡す,Give the energy core to Boltantis
 マンドラゴンを渡す,Hand in a Mandragon
 装備ダンジョン――大気の抱擁 難易度1,Skyward Embrace Lv. 1
 装備ダンジョン――大気の抱擁 難易度2,Skyward Embrace Lv. 2
@@ -129204,3 +129204,1821 @@ UP\n\n\n,UP\n\n\n
 決闘·キボファイト,Kibo Duel
 異生類·翼形族,Unique Class: Feather Family
 消費アイテム,Consumables
+【ステータス】キャラクターの攻撃力+6,Stat: Character ATK +6
+【ステータス】キャラクターのHP+55,Stat: Character HP +55
+返技の修行,Counterstrike Training
+<color={highlight}>確定</color>を押して、修行開始！,Tap <color={highlight}>Confirm</color> to start training!
+エネミーに氷の槍を1本放つ。氷の槍は着地後に爆発し、範囲内のエネミーに<color=#69c0bd>氷属性ダメージ</color>を与える。,"Fires ​1 ​ice ​spear ​at ​enemies. ​It ​explodes ​on ​landing, ​dealing ​<color=#69c0bd>Ice ​DMG</color> ​to ​enemies ​in ​range."
+エネミーに氷の槍を1本放ち、着地後に爆発し、範囲内のエネミーに攻撃力の{0}分の<color=#69c0bd>氷属性ダメージ</color>を与える。,"Fires ​1 ​ice ​spear ​at ​enemies. ​It ​explodes ​on ​landing, ​dealing ​{0} ​of ​ATK ​as ​<color=#69c0bd>Ice ​DMG</color> ​to ​enemies ​in ​range."
+"返技修行時の全ステータス獲得量が追加で+1。集中消費量+1、ユニ消費量+200。
+返技修行に使うフルーツスリングを改良する。","Counterstrike training: +1 to all stat gains. Focus cost +1, Uni cost +200.
+Upgrade the Fruit Sling used for Counterstrike training."
+星脈から生まれた純粋な生命は、火属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Fire and waits to Star-Link with a worthy partner."
+劈開,Cleave
+返技,Counterstrike
+戦略を立てて資源を適切に配分し、千代さんのステータスを高めて出征日の戦闘に備えるにゃ！,Plan ahead and manage resources to raise Chiyo's stats before the expedition!
+"ここで、千代さんのいまの
+<color={highlight}>『ハンターレベル』</color>、
+<color={highlight}>『修行ステータス』</color>、
+発動中の<color={highlight}>『機縁』</color>を確認できるよ！","Here you can see Chiyo's current
+<color={highlight}>""Hunter Level""</color>,
+<color={highlight}>""Training Stats""</color>,
+and active <color={highlight}>""Chance Encounters""</color>."
+"ここで千代さんのいまの
+<color={highlight}>所持金</color>と<color={highlight}>借金</color>がわかるにゃ。
+焦らないでね。まずはこのユニを元手にしよう！","Here you can see Chiyo's
+<color={highlight}>funds</color> and <color={highlight}>debt</color>.
+No need to worry yet. Use this Uni as your starting capital!"
+大会で優勝して賞金を手に入れれば、きっと借金は返せるにゃ！,"If Chiyo wins the tournament, the prize money should cover the debt!"
+『修行』で千代さんのステータスを伸ばすと、<color={highlight}>『ハンターレベル』</color>も上がるの！,"Training raises Chiyo's stats and <color={highlight}>""Hunter Level""</color>!"
+千代さんの準備はできてるみたい。さっそく、今日の<color={highlight}>修行</color>をはじめよう！,Chiyo looks ready. Let's start today's <color={highlight}>training</color>!
+修行中は、知り合ったよき友やキボも千代さんに手を貸して、修行を助けてくれるからね！,Chiyo's close friends and Kibo can pitch in during training.
+<color={highlight}>『遊歴』</color>と<color={highlight}>『よき友』</color>でたくさんのよき友やキボと巡り会って、絆を深められるにゃ！,"In <color={highlight}>""Travels""</color> and <color={highlight}>""Good Friends""</color>, you'll meet more friends and Kibo and grow closer to them!"
+『朧影』の力を使いこなすために、まずは<color={highlight}>『心眼』</color>を磨くのがいいと思うよ！,"To master ""Oborokage,"" start by honing your <color={highlight}>""Mind's Eye""</color>!"
+修行が終わったら、フリスの各地を遊歴して、大会の狩猟クエストをクリアすることも大事なことだよ。,"After training, take Chiyo on travels around Fleece to complete the tournament's hunting quests."
+狩猟クエスト以外にも、遊歴中にはユニを稼げる絶好の機会もたっくさんあるにゃ！,Hunting quests are only the start. There'll be plenty of chances to earn Uni on your travels!
+『薄金鬼』が焦った様子で動きまわってるね。きっと千代さんに大事なことを教えたいんじゃないかな！,"""Goldleaf Oni"" looks worried, moving around like that. There must be something important to tell Chiyo!"
+修行すると、<color={highlight}>集中</color>と<color={highlight}>資金</color>を消費するの。画面上でいまの集中値、資金、テンションを確認できるにゃ。,"Training costs <color={highlight}>Focus</color> and <color={highlight}>funds</color>. Check your current Focus, funds, and mood at the top of the screen."
+"集中値が低いと、
+修行で<color={highlight}>『不撓不屈』</color>が発生する確率が上昇しちゃうの。","Low Focus
+increases the chance of <color={highlight}>""Indomitable""</color> occurring during training."
+そんな時は<color={highlight}>『大道芸』</color>で気分転換してもらうといいにゃ！,"When that happens, try a <color={highlight}>""Street Performance""</color> for a change of pace!"
+『大道芸』では<color={highlight}>資金を稼ぐ</color>ことができるの。気分転換になって<color={highlight}>疲労を和らげる</color>こともできちゃうよ！,"In ""Street Performance"" you can <color={highlight}>earn money</color>. It's a nice change of pace and can <color={highlight}>relieve fatigue</color> too!"
+立ち止まることは、怠けるのは違うの。これも力を発揮するためなんだにゃ！,Taking a break isn't slacking off. It helps you do your best next time!
+今日は千代さんが腕前を披露して、『凶獣』を狩る日だよ！,Today's the day Chiyo shows what all that training can do and hunts the fiendbeast!
+修行を続けると、千代さんは<color={highlight}>新しい剣技をどんどん習得</color>するよ。ここでその詳細を確認できるにゃ。,"As training continues, Chiyo <color={highlight}>learns new sword techniques</color>. Check their details here."
+今回はここを押して<color={highlight}>『抜刀』</color>エンディングを見てみよう。,"Press here to view the <color={highlight}>""Blade Drawn""</color> ending."
+<color={highlight}>『狩猟ポイント』</color>を使って、よき友たちに教えを請うことができるよ。,"Spend <color={highlight}>""Hunt Points""</color> to learn from your close friends."
+初期ステータスのアップ、よき友の初期好感度の増加、新たにサポートしてくれるよき友の解放……,"Raise starting stats and starting Bond with close friends, and unlock new friends who can help..."
+なんども遊んで、より多くの『狩猟ポイント』を獲得しよう！,"Play again to earn more ""Hunt Points""!"
+よき友の<color={highlight}>好感度レベルが1以上</color>の時、確率でその仲間の<color={highlight}>好感度サポート</color>が発生するの！,"When a close friend is at <color={highlight}>Bond Level 1 or higher</color>, that character may provide <color={highlight}>Bond Support</color>!"
+迷跡の森の奥深くには封印された秘宝があって、強力なキボたちに守られてるの。,"A sealed treasure lies deep in the Forest of Lost Trails, guarded by powerful Kibo."
+そのキボを狩猟することが、ギルドからの新しいクエストだよ。,The guild's new quest is to hunt those Kibo.
+だけど、迷跡の森は危険だから、狩猟するには救助サービス付きの高級狩猟許可証を購入する必要があるんだ。,The Forest of Lost Trails is dangerous. You'll need an Advanced Hunting Pass with rescue coverage to enter and hunt there.
+地図にある宝物を見つけたら、まとまったユニと交換できるよ！,Find the treasure marked on the map and trade it for a nice pile of Uni!
+<color={highlight}>『フリスのマルシェ』</color>の露店には、いろいろな<color={highlight}>修行効果とステータスを上昇させる商品</color>があるからね。,"The <color={highlight}>""Fleece Market""</color> stalls have all kinds of <color={highlight}>goods that improve training results and stats</color>."
+星臨者の保証があれば、『フリスのマルシェ』で商品を購入するとき、さきに少額の手付金を支払うことができるから……,"With the Starborn as guarantor, you can buy from the ""Fleece Market"" by putting down a small deposit..."
+こんなお得な機会は見逃せないよ。千代さん、安心して買ってね！,"This deal is too good to miss. Go ahead and buy it, Chiyo!"
+新たなスタートで、千代さんの<color={highlight}>新しい剣技</color>を解放されたよ！,A fresh start unlocked <color={highlight}>new sword skills</color> for Chiyo!
+ここの剣技は<color={highlight}>『居合』</color>スタートのときだけ解放されるの。,"These sword skills only unlock when you start with <color={highlight}>""Quick Draw""</color>."
+うまく使って、千代さんを大会最強の参加者に育てよう！,Put them to good use and make Chiyo the toughest contender in the tournament!
+<color={highlight}>『居合』</color>、<color={highlight}>『制敵』</color>、<color={highlight}>『返技』</color>、<color={highlight}>『心眼』</color>の各スタートで、<color={highlight}>ハードモード</color>が解放されたよ。,"The <color={highlight}>""Quick Draw""</color>, <color={highlight}>""Subdue Foes""</color>, <color={highlight}>""Counterstrike""</color>, and <color={highlight}>""Mind's Eye""</color> starts now have <color={highlight}>Hard Mode</color> unlocked."
+<color={highlight}>初期資金が増えて</color>、<color={highlight}></color>より難しい出征に挑むことになるの！,Chiyo gets <color={highlight}>more starting funds</color> and will face <color={highlight}></color> tougher expeditions!
+準備を整えて、高難易度の挑戦に挑んでみてね！,Get ready to take on tougher challenges!
+フェザーリーフの標本で作られた飾り。,An ornament made from a Featherleaf specimen.
+"星臨者は選択を終え、伝説のキボとスターリンクした。
+見たことのないキボを前に、フィンヴォルフのウルは大興奮する。
+その様子を見たテララは『キボファイト』をしようと星臨者に持ちかけた……","The Starborn made their choice and Star-Linked with a legendary Kibo.
+The sight of an unfamiliar Kibo thrilled Ur.
+Noticing the Luporime's excitement, Terara challenged the Starborn to a ""Kibo Duel""..."
+"助けを求める声のする場所へやってくると、赤蠍団が行商を襲っていた。
+星臨者たちが助けに入ろうとしたそのとき、ひとりの騎士が先に飛び出し、戦いに割って入った……","The group followed a cry for help and found the Red Scorpion gang attacking a peddler.
+Just as the Starborn and the others moved to help, a knight rushed in ahead of them..."
+"石碑の奥で、一行は蘭家の村と呼ばれる古い村落を目にした。
+そのとき、謎の影が襲いかかってきた。幽霊のふりをして驚かせ、追い払おうとしたようだが、リリィの聖光に倒される。
+その正体は、採鉱場での幽霊騒ぎを調べに来た冒険者、塗山小玉と寒悠悠だった。
+一行の実力を目の当たりにしたふたりは、一緒に蘭家の村へ入って幽霊退治をしようと、誘ってきた。","Beyond a stone monument, the group discovered the old Lan Clan Village.
+A mysterious figure attacked, apparently posing as a ghost to scare them off, but Lily subdued it with holy light.
+The ruse was the work of Tushan Xiaoyu and Han Youyou, two adventurers investigating the hauntings.
+Impressed by the group's skill, the pair invited them into the village to help deal with the ghosts."
+返技試験,Counterstrike Check
+"返技修行時の全ステータス獲得量が追加で+1。集中消費量+2、ユニ消費量+100。
+返技修行に使うフルーツスリングを改良する。","Counterstrike training: +1 to all stat gains. Focus cost +2, Uni cost +100.
+Upgrade the Fruit Sling used for Counterstrike training."
+"返技修行時の全ステータス獲得量が追加で+1。集中消費量+1、ユニ消費量+100。
+返技修行に使うフルーツスリングを改良する。","Counterstrike training: +1 to all stat gains. Focus cost +1, Uni cost +100.
+Upgrade the Fruit Sling used for Counterstrike training."
+"返技+25。
+柔らかな花の香りが心身を落ち着かせる。","Counterstrike +25.
+A soft floral scent calms body and mind."
+神秘の絵具・返技,Mystic Pigment: Counterstrike
+"返技+25。
+手に紋様を描くために使い、祝福をもたらすとされる。","Counterstrike +25.
+Used to draw patterns on your hand. Said to bring blessings."
+現在の修行方針が「返技」である。,"Requires ​the ​""Counterstrike"" ​training ​path."
+初期「返技」ステータスが<cspace=-0.06em><b><color=#5d7bb0>20</color></b></cspace>ポイント上昇する。,"Starting ""Counterstrike"" +<cspace=-0.06em><b><color=#5d7bb0>20</color></b></cspace>."
+風語のトーテム,Windtalker Totem
+つやめく灼華のタマゴ,Lustrous Blazebloom Egg
+火属性のキボが孵化するタマゴ。6回以内の孵化で、必ず青華の幼狐を獲得できる。,An egg that hatches into a Fire Kibo. Guaranteed to yield Jadefox within 6 hatches.
+つやめく熾炎のタマゴ,Lustrous Blazing Flame Egg
+火属性のキボが孵化するタマゴ。6回以内の孵化で、必ずドラフィを獲得できる。,An egg that hatches into a Fire Kibo. Guaranteed to yield Draphy within 6 hatches.
+つやめく宝藍のタマゴ,Lustrous Sapphire Egg
+水属性のキボが孵化するタマゴ。6回以内の孵化で、必ずラズリンを獲得できる。,An egg that hatches into a Water Kibo. Guaranteed to yield Lazulin within 6 hatches.
+つやめく綿雪のタマゴ,Lustrous Snowfluff Egg
+氷属性のキボが孵化するタマゴ。6回以内の孵化で、必ずスノボウを獲得できる。,An egg that hatches into an Ice Kibo. Guaranteed to yield Snowbow within 6 hatches.
+つやめく風翼のタマゴ,Lustrous Windwing Egg
+風属性のキボが孵化するタマゴ。6回以内の孵化で、必ずグリファを獲得できる。,An egg that hatches into a Wind Kibo. Guaranteed to yield Griffa within 6 hatches.
+つやめく雷光のタマゴ,Lustrous Lightning Egg
+雷属性のキボが孵化するタマゴ。6回以内の孵化で、必ずエレキリーを獲得できる。,An egg that hatches into a Lightning Kibo. Guaranteed to yield Electrily within 6 hatches.
+つやめく氷鱗のタマゴ,Lustrous Icescale Egg
+謎めいたキボのタマゴ。6回以内の孵化で、必ずジェイディオンを獲得できる。,A mysterious Kibo Egg. Guaranteed to yield Jadeion within 6 hatches.
+<color={highlight}>防御</color>するキボを配置したら、次は<color={highlight}>火力</color>担当のキボを配置しよう！,"Place a <color={highlight}>defensive</color> Kibo, then deploy one that can <color={highlight}>deal damage</color>."
+心眼の修行をした千代さんなら、この状況にも簡単に対処できるにゃ。判定選択肢を押して試練に挑んでみよう！,"With Mind's Eye training, Chiyo can handle this easily. Choose a check option to take on the trial!"
+<color={highlight}>旅立ち</color>を押して、千代さんの修行の旅をはじめよう！,Press <color={highlight}>Departure</color> to begin Chiyo's training journey!
+準備は整ったね。さあ、勇気を出して出征に臨もう！,You're ready. Take a deep breath and head out on the expedition!
+宝の地図はここを示してるね。ボタンを押してみて。『行動力』を使って、狩りに向かおう！,"The treasure map points right here. Tap the button to spend ""Energy"" and head out on the hunt!"
+ショップに<color={highlight}>新商品</color>が入荷したよ。初出征の勝利を祝って、見に行こう！,The shop has <color={highlight}>new items</color>. Let's take a look to celebrate Chiyo's first expedition victory!
+胆力・普通,Dauntless ​I
+胆力・優良,Dauntless ​II
+胆力・卓越,Dauntless ​III
+不撓・普通,Indomitable ​I
+不撓・優良,Indomitable ​II
+不撓・卓越,Indomitable ​III
+星脈から生まれた純粋な生命は、水属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Water and waits to Star-Link with a worthy partner."
+星脈から生まれた純粋な生命は、氷属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Ice and waits to Star-Link with a worthy partner."
+星脈から生まれた純粋な生命は、風属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Wind and waits to Star-Link with a worthy partner."
+星脈から生まれた純粋な生命は、雷属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Lightning and waits to Star-Link with a worthy partner."
+"幸いなことに翼衛戦士たちを率いたザンクが近くを通りかかり、勢いに乗る進化教団を退けることに成功する。
+星臨者への恩に報いるため、翼人たちはシャルル村との境を越えるという危険を冒し、
+力を合わせてケガをしたウルを村まで送り届けた。","Fortunately, Zank and the Wingguard Warriors were passing by and drove back the Evolutionary Order.
+To repay the Starborn, the Wingfolk risked crossing the border into Charlulu Village
+and worked together to carry the injured Ur back."
+"風隠れ岩の翼人たちも、星臨者の作った野菜肉団子を絶賛した。
+だが、おいしい料理だけでは、長きにわたるわだかまりを捨ててシャルル村と協力してもらうことは難しかった……","The Wingfolk of Windbreak Weir loved the Starborn's vegetable meatballs, too.
+But good food alone wasn't enough to persuade them to put aside old grievances and work with Charlulu Village..."
+"カルマーナを見つけたテララとミィティは、すこし休むことにした。
+今回の出来事を通じてわだかまりを解いたふたりは、力を合わせてスパイトホーンを倒すと約束した。","When Terara and Mitty found Kalamana, they decided to rest awhile.
+The experience helped them put aside their differences, and they promised to defeat Spithorn together."
+"その少女は宙吊りの棺のなかに身を隠していた。
+星臨者は、彼女が噂の蘭香子ではないかと考えた。
+しかし蘭香子は、一行が宝を狙う者たちだと誤解し、追い払おうと全力で攻撃を仕掛けてきた。","The girl was hiding inside a coffin suspended in midair.
+The Starborn wondered if she was Lan Xiangzi, the girl the villagers had spoken of.
+Lan Xiangzi mistook the group for treasure hunters and attacked with all her strength to drive them away."
+"誤解が解け、蘭香子が守ってきた秘宝を見せてもらおうとした。
+そのとき、寒悠悠が秘宝を奪って逃げ、さらに一行を足止めしようと出口まで爆破していった。
+仕方なく、蘭香子のもとへ戻って外へ出る方法を相談することに。","Once the misunderstanding was cleared up, the group went to see the treasure Lan Xiangzi had guarded.
+But Han Youyou snatched it, ran off, and blew up the exit to stop them from following.
+The group went back to Lan Xiangzi to ask how else they could get out."
+"飛空船『バルニ号』の航海士レイナが一行を出迎えた。
+彼女の案内のもと、みんなは『バルニ号』の点検任務に取りかかった……","Reina, the navigator of the airship ""Barni,"" welcomed the group.
+With her guidance, they set about inspecting the ""Barni""..."
+"レックスはロージア帝国を盾に脅しをかけてきた。
+星臨者とシャルは、彼が持っていた書き込みだらけの原稿を突きつけ、帝国に雇われてフリスを貶め、帝国の調味料の市場を切り開こうという企みを暴いた。
+ふたりは、言い逃れできなくなったレックスを保安官に突き出すことにしたのだった。","Rex tried to use the Rosia Empire to threaten the pair.
+The Starborn and Shalle confronted him with his heavily annotated manuscript, exposing the empire's scheme to discredit Fleece and open a market for its own seasonings.
+With Rex out of excuses, they decided to turn him over to the sheriff."
+"レックスが罪に服したあと、フェデリカとシャインは感謝の気持ちを伝えるため、シャルに内緒で星臨者と相談した。
+シャインはこの秘密のお返しを快く引き受け、みずから届けると言った。","After Rex answered for his crimes, Federica and Shine spoke with the Starborn behind Shalle's back to plan a thank-you.
+Shine was happy to help with the surprise and offered to deliver it himself."
+"ほっほ、言ったはずじゃ。
+だてに百朔も生きておらんぞ。","Ho ho, I told you.
+I haven't lived a hundred cycles for nothing."
+"天隕の災厄に……
+抗うことなどできん……
+畏怖の叫びは彼方まで轟くだろう！","None can withstand
+the calamity that falls from the heavens...
+Your screams of terror will echo into the distance!"
+"放っておけばいい。
+持ちものも盗られてるし、もう悪さはできないはずなのだ。","Leave them be.
+They've had their belongings stolen, so they shouldn't be able to cause any more trouble."
+"たとえ死んでも、ただでは死にません。
+スパイトホーンの羽根を引き抜いてやります！","If I die, I'm taking something with me.
+I'll tear the feathers off Spithorn myself!"
+この羽根がほんとに火打石の代わりになるのか？不思議だな……|これが火打石の代わりになるなんて、不思議ね……,Can this feather really work like flint? How strange...|How strange that this feather can work like flint...
+でさ、ドゥルの羽根なんかがちょうど材料によさそうなんだ。,So I thought Dur feathers would be just the thing.
+"ピーチィの羽根ですか？それはたしかによい考えですね！
+以前、鷹の連峰で飛んでいるのを見ましたが、本当に綺麗なキボでした。","Peachy feathers? What a lovely idea!
+I've seen those beautiful Kibo flying over Hawk Range."
+あの炎みたいな羽根、火打石の代わりとしてちょうどいいんですよ！,Those fiery feathers make a perfect substitute for flint!
+安全第一だよ。,Safety first.
+"ファランタは星臨者の説明から、一行が遭遇した怪鳥は翼人の宿敵――『スパイトホーン』に違いないと判断した。
+彼女は鷹神翼衛の全員に第一級の警戒態勢を敷くよう命じ、みずからは星臨者とともに谷底深くへと入り、行方不明になったふたりを探すのだった……","From the Starborn's description, Faridah concluded that the party had encountered the Wingfolk's sworn enemy, ""Spithorn.""
+She put all the Wingguard Warriors on high alert and took the Starborn down to the valley floor to look for the two missing companions..."
+荘園に入る,Enter the Estate
+"いま新薬の開発に取り組んでいるのだけれど、めずらしい素材が必要なの。竜人遺跡の奥で活動するキボから入手できるのだけど。
+あなたはあのキボに対抗できる力があるでしょう？代わりに集めてきてもらえたら助かるわ。いつもありがとう。","I'm working on a new medicine, and I need a rare ingredient. It comes from Kibo that roam deep in the Dragonkin Ruins.
+You're strong enough to take them on, aren't you? I'd be grateful if you gathered it for me. Thanks as always."
+"修行時のステータス獲得量+10%。
+修行時の「返技」ステータス獲得量が追加で+1。
+絆レベルが上がると、機縁「騎士の約束」を獲得でき、修行時の「返技」ステータス獲得量が増加する。","Training stat gain +10%.
+Gain 1 extra Counterstrike per training session.
+Raise Bond Level to gain the Chance Encounter ""A Knight's Promise"". Increases Counterstrike gain in training."
+"修行時のステータス獲得量+15%。
+絆サポートの発動確率+20%。
+絆サポートの効果+20%。
+修行時の「返技」ステータス獲得量が追加で+1。
+修行を手伝ってくれる確率がわずかに上昇する。
+絆レベルが上がると、機縁「騎士の約束」を獲得でき、修行時の「返技」ステータス獲得量が増加する。","Training stat gain +15%.
+Training Support Chance +20%.
+Training Support Effect +20%.
+Gain 1 extra Counterstrike per training session.
+Slightly increases the chance of receiving help in training.
+Raise Bond Level to gain the Chance Encounter ""A Knight's Promise"". Increases Counterstrike gain in training."
+"修行時のステータス獲得量+20%。
+絆サポートの発動確率+40%。
+絆サポートの効果+25%。
+修行時の「返技」ステータス獲得量が追加で+2。
+修行を手伝ってくれる確率がわずかに上昇する。
+絆レベルが上がると、機縁「騎士の約束」を獲得でき、修行時の「返技」ステータス獲得量が増加する。","Training stat gain +20%.
+Training Support Chance +40%.
+Training Support Effect +25%.
+Gain 2 extra Counterstrike per training session.
+Slightly increases the chance of receiving help in training.
+Raise Bond Level to gain the Chance Encounter ""A Knight's Promise"". Increases Counterstrike gain in training."
+"修行時のステータス獲得量+28%。
+絆サポートの発動確率+60%。
+絆サポートの効果+30%。
+修行時の「返技」ステータス獲得量が追加で+2。
+修行時の「返技」ステータス獲得量+20%。
+修行を手伝ってくれる確率がわずかに上昇する。","Training stat gain +28%.
+Training Support Chance +60%.
+Training Support Effect +30%.
+Gain 2 extra Counterstrike per training session.
+Counterstrike gain in training +20%.
+Slightly increases the chance of receiving help in training."
+"修行時のステータス獲得量+35%。
+絆サポートの発動確率+80%。
+絆サポートの効果+35%。
+修行時の「返技」ステータス獲得量が追加で+3。
+修行時の「返技」ステータス獲得量+20%。
+修行を手伝ってくれる確率がわずかに上昇する。","Training stat gain +35%.
+Training Support Chance +80%.
+Training Support Effect +35%.
+Gain 3 extra Counterstrike per training session.
+Counterstrike gain in training +20%.
+Slightly increases the chance of receiving help in training."
+"修行時のステータス獲得量+8%。
+修行時の「返技」ステータス獲得量が追加で+1。
+絆レベルが上がると、機縁「仙狐の心得」を獲得でき、絆値の獲得効率が上昇する。","Training stat gain +8%.
+Counterstrike gain during training +1.
+A higher Bond Level unlocks the Chance Encounter ""A Fairy Fox's Wisdom"", which increases Bond gain."
+"修行時のステータス獲得量+16%。
+絆サポートの発動確率+20%。
+絆サポートの効果+15%。
+修行時の「返技」ステータス獲得量が追加で+1。
+修行を手伝ってくれる確率がわずかに上昇する。
+絆レベルが上がると、機縁「仙狐の心得」を獲得でき、絆値の獲得効率が上昇する。","Training stat gain +16%.
+Training Support Chance +20%.
+Training Support Effect +15%.
+Counterstrike gain during training +1.
+Slightly increases the chance of help during training.
+A higher Bond Level unlocks the Chance Encounter ""A Fairy Fox's Wisdom"", which increases Bond gain."
+"修行時のステータス獲得量+25%。
+絆サポートの発動確率+60%。
+絆サポートの効果+20%。
+修行時の「返技」ステータス獲得量が追加で+2。
+絆値獲得量+40%。
+修行を手伝ってくれる確率がわずかに上昇する。","Training stat gain +25%.
+Training Support Chance +60%.
+Training Support Effect +20%.
+Counterstrike gain during training +2.
+Bond gain +40%.
+Slightly increases the chance of help during training."
+「返技」ステータスがSランクに達すると解放される,"Unlocks at S Rank in ""Counterstrike"""
+返技の剣術で戦う。,Fight using Counterstrike techniques.
+夜の市の散策中に、返技を修得する方法を尋ねる。,Ask how to learn Counterstrike while visiting the night market.
+この効果は未解放です。解放後のレベル1効果：居合、制敵、返技、心眼の初期スキル値がそれぞれ5上昇する。,"Locked. Lv. 1 effect after unlocking: Starting Quick Draw, Subdue Foes, Counterstrike, and Mind's Eye +5 each."
+居合、制敵、返技、心眼の初期スキル値がそれぞれ5上昇する。,"Starting Quick Draw, Subdue Foes, Counterstrike, and Mind's Eye +5 each."
+居合、制敵、返技、心眼の初期スキル値がそれぞれ10上昇する。,"Starting Quick Draw, Subdue Foes, Counterstrike, and Mind's Eye +10 each."
+居合、制敵、返技、心眼の初期スキル値がそれぞれ15上昇する。,"Starting Quick Draw, Subdue Foes, Counterstrike, and Mind's Eye +15 each."
+居合、制敵、返技、心眼の初期スキル値がそれぞれ20上昇する。,"Starting Quick Draw, Subdue Foes, Counterstrike, and Mind's Eye +20 each."
+この効果は未解放です。解放後のレベル1効果：「居合」「制敵」「返技」開始時に選択可能な初期サポート仲間+1（ハードモード限定）。,"Locked. Lv. 1 effect after unlocking: +1 choice of starting support companion for ""Quick Draw,"" ""Subdue Foes,"" and ""Counterstrike"" (Hard Mode only)."
+「居合」「制敵」「返技」開始時に選択可能な初期サポート仲間+1,"+1 choice of starting support companion for ""Quick Draw,"" ""Subdue Foes,"" and ""Counterstrike."""
+更なる追求を・返技,Beyond ​the ​Limit: ​Counterstrike
+返技がSSに達した後、返技属性1につきエネルギー回復速度がさらに0.03%上昇する（スタック可能）。,"Once ​Counterstrike ​reaches ​SS, ​each ​additional ​point ​of ​Counterstrike ​increases ​Energy ​recovery ​speed ​by ​0.03%. ​Stacks."
+現在の修行方針が「返技」である、または「シャル」のサポートレベルが最大である。,"Requires ​the ​""Counterstrike"" ​training ​path ​or ​max ​support ​level ​with ​""Shalle""."
+師匠とリラックスして、千代のやる気もアップ！修行時の返技ステータス獲得量+15%。,Relaxing with her mentor lifted Chiyo's spirits! Counterstrike gain during training +15%.
+王の闘技場の出場者たちと技を競い合い、千代は多くのことを学んだ。修行時の返技ステータス獲得量+5%。,Chiyo learned a great deal by sparring with contestants in the King's Arena. Counterstrike gain in training +5%.
+大剣での修行は、やはり大いに益がある。修行時の返技ステータス獲得量+30%。,Greatsword training has its benefits after all. Counterstrike gain in training +30%.
+本に記された知識が、千代に何らかの気づきを与えた。修行時の返技ステータス獲得量+10%。,Something in the book gave Chiyo a new insight. Counterstrike gain in training +10%.
+シャルの協力。修行時の返技ステータス+20%。,Shalle's support. Counterstrike gain in training +20%.
+<actionkey>UI/Submit</actionkey> で<color={highlight}>旅立ち</color>を開いて、千代さんの修行の旅をはじめよう！,Use <actionkey>UI/Submit</actionkey> to open <color={highlight}>Departure</color> and begin Chiyo's training journey!
+"異なる修行方針を選ぶと、
+いろんな修行効果や物語を体験できるよ。","Different training paths
+offer different benefits and stories."
+<actionkey>UI/Submit</actionkey> で<color={highlight}>確定</color>して、修行開始！,Press <actionkey>UI/Submit</actionkey> to <color={highlight}>confirm</color> and start training!
+まずは<actionkey>GamepadUI/GamepadUI_West</actionkey> で、千代さんがこれまでに習得した新しい剣技を確認しよう！,"First, use <actionkey>GamepadUI/GamepadUI_West</actionkey> to check the new sword techniques Chiyo has learned!"
+準備は整ったね。さあ、勇気を出して出征に臨もう！<actionkey>UI/Submit</actionkey> で出征,You're ready. Take a deep breath and press <actionkey>UI/Submit</actionkey> to head out!
+宝の地図はここを示してるね。『行動力』を使って、狩りに向かおう！,"The treasure map points to this spot. Spend ""Energy"" to go hunting!"
+ショップに<color={highlight}>新商品</color>が入荷したよ。初出征の勝利を祝って、<actionkey>UI/Submit</actionkey>で見に行こう！,The shop has <color={highlight}>new items</color>. Press <actionkey>UI/Submit</actionkey> to take a look and celebrate Chiyo's first expedition victory!
+<actionkey>GamepadUI/GamepadUI_R1</actionkey> で、<color={highlight}>『カラフルパレード団』</color>に入って！,"Press <actionkey>GamepadUI/GamepadUI_R1</actionkey> to enter the <color={highlight}>""Colorful Parade Troupe""</color>."
+印付け,Mark
+成型,Shaping
+お目覚めですか？よく眠れたでしょうか？ふふ、悪夢なんて見るはずがありません。私がここにいるのですから。安心してお眠りください。,"Oh, ​you're ​awake. ​Did ​you ​sleep ​well? ​Hehe, ​of ​course ​you ​wouldn't ​have ​nightmares ​with ​me ​here. ​Go ​back ​to ​sleep. ​You're ​safe ​with ​me."
+彼女はずっと、お宝の方から自分の懐に飛び込んでくると信じていた。,Nono ​always ​believed ​treasure ​would ​fall ​right ​into ​Nono's ​lap.
+今日は、あたしと一緒に次回作の設計を考えてもらっちゃおうかな！フフン、そこらへんの凡人と一緒にしないでよね。あたしは簡単に満足なんてしないんだから。,"Today ​you'll ​help ​me ​work ​out ​the ​design ​for ​my ​next ​creation! ​Heh, ​I ​have ​higher ​standards ​than ​most ​people, ​you ​know."
+"<size=26><b>◆イベント情報◆</b></size>
+<size=24>冒険者ギルドでは、初代領主を記念するための「凶獣ハンター大会」が開催されています。優勝者には100万ユニの豪華賞金が贈られます！
+多額の債務を抱える源千代には、この賞金がどうしても必要です。しかし、最近「朧影」を抜くことに成功したばかりの彼女は、まだその力をうまく扱えません……
+千代が「朧影」の力を最大限に引き出して大会で優勝できるよう、師匠、千代の修行を手伝い、優勝へ導いてください！</size>
+
+<size=26><b>◆参加条件◆</b></size>
+<size=24>「迫り来る影」クエストを完了</size>
+
+<size=26><b>◆イベントルール◆</b></size>
+<size=24>イベント期間中、星臨者は源千代の居合、制敵、返技、心眼という4つのスキルの修行を計画し、源千代が「朧影」の力を使いこなして出征スコアを蓄積し、大会で優勝できるよう手助けします。
+修行と遊歴の中で、千代はさまざまな機縁を獲得し、狩猟時に異なる効果を発揮します。
+源千代に異なる修行方針を選び、さまざまなエンディングを解放して豪華な報酬を獲得しましょう。</size>
+
+<size=26><b>◆イベント報酬◆</b></size>
+<size=24>※イベントで異なるエンディングを解放すると、バージョン特典アニマ「凪いだ一日」と秘虹晶を獲得できます。
+※イベントで「大会クエスト」を完了すると、アイテム報酬と「流光の欠片」を獲得できます。「流光の欠片」は「星灯り交換所」で豪華な報酬と交換できます。</size>","<size=26><b>◆Event Info◆</b></size>
+<size=24>The Adventurer Guild is holding the ""Fiendbeast Hunter Tournament"" in honor of the first lord. The winner takes home a grand prize of 1,000,000 Uni!
+Chiyo is deep in debt and needs that prize badly. But she's only just managed to draw ""Oborokage"" and hasn't mastered its power yet...
+Master, help Chiyo train so she can bring out the full power of ""Oborokage"" and win the tournament!</size>
+
+<size=26><b>◆Requirements◆</b></size>
+<size=24>Complete the quest ""Looming Shadows"".</size>
+
+<size=26><b>◆Event Rules◆</b></size>
+<size=24>During the event, the Starborn plans Chiyo's training in 4 skills: Quick Draw, Subdue Foes, Counterstrike, and Mind's Eye. Help Chiyo master ""Oborokage"", earn Expedition Points, and win the tournament.
+During her training and travels, Chiyo experiences various Chance Encounters that have different effects when she hunts.
+Choose different training plans for Chiyo to unlock a range of endings and earn generous rewards.</size>
+
+<size=26><b>◆Event Rewards◆</b></size>
+<size=24>Unlock different endings to earn the version-exclusive Anima ""A Quiet Day"" and Rainbow Crystals.
+Complete ""Tourney Quests"" during the event to earn items and ""Gleam Shards"". Exchange your ""Gleam Shards"" for valuable rewards in the ""Starlight Shop"".</size>"
+蘭香子-千朔の夢,Lan Xiangzi - A Dream of a Thousand Cycles
+灼華のタマゴ,Blazebloom Egg
+火属性のキボが孵化するタマゴ。青華の幼狐が孵化する可能性がある。,Hatches a Fire Kibo. May hatch Jadefox.
+熾炎のタマゴ,Blazing Flame Egg
+火属性のキボが孵化するタマゴ。ドラフィが孵化する可能性がある。,Hatches a Fire Kibo. May hatch Draphy.
+宝藍のタマゴ,Sapphire Egg
+水属性のキボが孵化するタマゴ。ラズリンが孵化する可能性がある。,Hatches a Water Kibo. May hatch Lazulin.
+綿雪のタマゴ,Snowfluff Egg
+氷属性のキボが孵化するタマゴ。スノボウが孵化する可能性がある。,Hatches an Ice Kibo. May hatch Snowbow.
+風翼のタマゴ,Windwing Egg
+風属性のキボが孵化するタマゴ。グリファが孵化する可能性がある。,Hatches a Wind Kibo. May hatch Griffa.
+雷光のタマゴ,Lightning Egg
+雷属性のキボが孵化するタマゴ。エレキリーが孵化する可能性がある。,Hatches a Lightning Kibo. May hatch Electrily.
+"「今日は、あたしと一緒に次回作の設計を考えてもらっちゃおうかな！フフン、そこらへんの凡人と一緒にしないでよね。あたしは簡単に満足なんてしないんだから。」
+ルビーナの調律「未完のオレンジの詩篇」を解放すると獲得","""You're going to help me design my next creation today! Hmph, I'm harder to impress than those people out there, you know.""
+Obtained by unlocking Ruby's Tuning: ""Unfinished Orange Verse"""
+"「お目覚めですか？よく眠れたでしょうか？ふふ、悪夢なんて見るはずがありません。私がここにいるのですから。安心してお眠りください。」
+シャルの調律「栄光の名を戴く」を解放すると獲得","""You're awake? Did you sleep well? Hehe, of course you didn't have any nightmares. I'm here, after all. You may sleep without worry.""
+Obtained by unlocking Shalle's Tuning: ""Take Up a Name of Glory"""
+フェザーリーフの飾り,Featherleaf Ornament
+バックボード「フェザーリーフの飾り」,"Backdrop: ""Featherleaf Ornament"""
+"碧い炎を引くステラストーンが空から墜ち、激しい衝撃が周囲を襲った。
+予言が成就したと確信したふたりは、ステラストーンの落下地点へ急ぐ。","The Stella Stone fell from the sky trailing blue flames, and a violent shock wave swept through the area.
+Certain the prophecy had come true, the two hurried to where it landed."
+"ステラストーンの墜落で大きな爆発が起こり、森の慟哭が少女の心を震わせた。
+気持ちを整理しながら、彼女はゆっくりとステラストーンに近づいた。
+なかには、なにかの生命がいるようだった……","The Stella Stone struck with a tremendous blast, and the forest's anguished cries shook Symphoria.
+She gathered herself and slowly approached the stone.
+Something inside it seemed to be alive..."
+"星臨者――少女と妖精は空からの来訪者をそう呼ぶと、みずからの素性を告げた。
+ロースランサから来たウッドエルフのシンフォーリアと妖精のルミィ。
+しかし、星臨者はなんらかの理由で記憶の大部分を失っており、この地にやってきた理由を思い出せずにいた。","The girl and the fairy called the visitor from the sky the Starborn and introduced themselves.
+They were Symphoria, a Forest Elf from Lors Lains, and Lumi, a fairy.
+For some reason, the Starborn had lost most of their memories and couldn't remember why they'd come here."
+"シンフォーリアは『キボ』とスターリンクについて丁寧に説明し、
+キボとすぐに絆を結べる星臨者の才能に感心した。","Symphoria explained what ""Kibo"" and Star Link were.
+She was impressed by how quickly the Starborn could form bonds with Kibo."
+"シャドウブレイズはあまりにも強かった。負傷したシンフォーリアを守るため、
+星臨者は身を挺して、致命的な一撃を受け止めた！","Shadow Blaze was overwhelmingly powerful. The Starborn threw themself in front of the wounded Symphoria
+and took a potentially fatal blow meant for her!"
+"一行はアビィに乗り、シンフォーリアの故郷へ向けて出発の準備を整えた。
+星臨者の秘密を解き明かすために……","The group climbed onto Abby and got ready to leave for Symphoria's homeland
+to uncover the truth about the Starborn..."
+"アビィは仲間を乗せて遺跡から脱出したが、誤って結界に激突してしまった。
+一行は空中から落下し、星臨者はとっさに仲間を掴もうとした。
+意識を失いかけたとき、狼の遠吠えとともに、見知らぬ影がゆっくりと近づいてきた……","Abby carried the group out of the ruins but crashed into a barrier.
+They plummeted from the sky, and the Starborn reached for their companions.
+As they began to lose consciousness, a wolf howled and an unfamiliar figure slowly drew near..."
+"シンフォーリアたちとロースランサへ向かうはずだった星臨者は、思わぬ事態で空から落下し、
+ふたりの獣人の少女に助けられて目を覚ました。
+話を聞くと、ここは獣人の集落『シャルル村』だという。
+かろうじて命は助かったものの、そばにはシンフォーリアやルミィたちの姿がない……
+焦る星臨者を見て、少女たちは行方不明の仲間を一緒に探すと約束した。","The Starborn had been headed for Lors Lains with Symphoria and the others when they fell from the sky.
+Two Furrian girls came to their rescue, and the Starborn woke up in their care.
+The girls explained that they were in a Furrian settlement called ""Charlulu Village.""
+The Starborn had barely survived, and Symphoria and Lumi were nowhere in sight.
+Seeing how worried the Starborn was, the girls promised to help find their missing friends."
+"村を出てすぐ、一行は大きな鳴き声を耳にする。現れたのは、テララのキボ――フィンヴォルフの『ウル』だった。
+テララの話によると、大狼の像の下で星臨者を発見し、シャルル村まで運んでくれたのはウルだったのだという。
+一行が話していると、ウルはなにかを嗅ぎつけたように、すばやく草むらのなかに飛び込んだ。
+後を追った星臨者が目にしたのは行方不明だったはずのルミィで……","Just outside the village, the group heard a loud cry. It was Terara's Kibo, a Luporime named ""Ur.""
+Terara explained that Ur had found the Starborn under the statue of the Great Wolf and carried them to Charlulu Village.
+As they talked, Ur caught a scent and darted into the bushes.
+The Starborn followed and found Lumi, who had been missing..."
+"像によく似たキボ『リーフォ』は、芽吹いたばかりの新芽の気配をまとっている……
+この子を仲間に選ぼうか？","""Leafox,"" a Kibo much like the one in the statue, had the air of a fresh sprout.
+Would the Starborn choose Leafox as a companion?"
+"彫像のキボに似た姿の『モーモ』。温かい炎が全身を包み込んでいる……
+この子を仲間に選ぼうか？","""Flamoo,"" a Kibo much like the one in the statue, was enveloped in warm flames.
+Would the Starborn choose Flamoo as a companion?"
+"彫像のキボに似た姿の『ビリバー』。体内から清らかな泉が流れるような響きがかすかに伝わってくる……
+この子を仲間に選ぼうか？","""Beaver,"" a Kibo much like the one in the statue, gave off the faint sound of a clear spring flowing.
+Would the Starborn choose Beaver as a companion?"
+"はぐれた仲間を探す星臨者のため、ルルカはシャーマンの力を使い、
+危険を承知で森の御霊を呼び出して問いかけた……","To help the Starborn find their missing friends, Luruka used her shamanic powers
+to summon and question the Elder Spirit of the forest, despite the danger..."
+"御霊はシンフォーリアたちの居場所を明かさず、星臨者の運命も見通せなかった。
+それどころか、シャルル村の行く末に、不吉な予言を残した……","The Elder Spirit gave no answer about where Symphoria and the others were and couldn't see the Starborn's fate.
+Instead, it delivered an ominous prophecy about Charlulu Village's future..."
+"凶獣を倒した一行だったが、御霊の召喚で力を使い果たしたルルカは、すっかり弱っていた。
+ルルカをウルの背に乗せ、村長の家へ戻ることに……","The group defeated the fiendbeasts, but summoning the Elder Spirit had drained Luruka's strength.
+They helped her onto Ur's back and headed to the Village Chief's house..."
+"ルルカを診た村長は、ゆっくり休めば回復すると告げる。
+凶獣の再来は村長に百朔前の厳しい戦いを思い出させた。
+村長は星臨者に鍛冶屋に行って、あるものを取ってくるよう頼んだ。","The Village Chief examined Luruka and said she'd recover with plenty of rest.
+The return of the fiendbeasts reminded the Chief of the fierce battle a hundred cycles earlier.
+The Chief asked the Starborn to fetch something from the smithy."
+"一日中働いた星臨者は、ルルカとテララの様子を見に行くことにした。
+ふたりはいま、なにをしているのだろう？","After a full day's work, the Starborn went to see
+how Luruka and Terara were doing."
+"エンカクが星臨者に道具作りを教えていると、テララとルルカが農園へやってきた。
+見違えるほど整った景色に、ふたりはなんども感嘆の声を上げた。","Enkaku was teaching the Starborn how to make tools when Terara and Luruka arrived at the Farm.
+They marveled at how much the place had changed."
+"屋上で遠くを眺めるテララに星臨者は思わず声をかけた。
+話を聞くと、大ざっぱなテララにも繊細で優しい一面があると気づく。
+実はテララとルルカは実の姉妹ではなく、ルルカも星臨者と同じようにテララが大狼さまの像のもとで拾ってきたのだという……","The Starborn found Terara gazing into the distance from the roof and struck up a conversation.
+Beneath Terara's rough manners, the Starborn found a gentler, more sensitive side.
+Terara and Luruka weren't sisters by blood. Terara had found Luruka at the Great Wolf's statue, just as she'd found the Starborn..."
+"また、よく晴れた一日がはじまる。ルミィが果物を持って、星臨者のもとを訪れた。
+休息も十分、さあ出発だ。","Another sunny day began, and Lumi brought the Starborn some fruit.
+Well rested, they were ready to set out."
+"ルルカとテララの家の垂れ幕を開けたが、なかにはだれもいなかった。
+星臨者は、ふたりの行き先を村民に尋ねることにする。","The Starborn pulled aside the curtain at Luruka and Terara's house, but no one was inside.
+They decided to ask the villagers where the two had gone."
+"再び大狼の像を訪ねた星臨者は、神秘的な白い狼に遭遇する。
+狼は星臨者を記憶の幻影に引きずり込んだ。そこで星臨者が垣間見たのは、
+シャルル村が誕生するまえに獣人たちが行った、死と隣り合わせの大移動の記憶だった。","The Starborn returned to the statue of the Great Wolf and encountered a mysterious white wolf.
+It drew the Starborn into a vision of the past. They glimpsed
+the Furrians' perilous migration before the founding of Charlulu Village."
+"目のまえのシャーマンは、同胞を森に受け入れてほしいと御霊に祈った。
+御霊が行くべき道を示すと、一頭の白狼が現れる……
+自分を救った者に星臨者は手を伸ばしたが、我に返ったとき、撫でていたのはガヤックの頭だった。","The shaman prayed to the Elder Spirit to welcome her people into the forest.
+The spirit showed them the way, and a white wolf appeared...
+The Starborn reached out to the one who'd saved them. When they came to, they were stroking Gayak's head."
+"星臨者とルミィは、手がかりを見つけられなかった。
+立ち去ろうとしたそのとき、突然テララの叫び声が聞こえた。","The Starborn and Lumi found no clues.
+Just as they were about to leave, they heard Terara cry out."
+"戦いを終えて、みんなは疲れきっていた。
+一行は臨時の野営地へ向かい、すこし休むことにした。","Exhausted after the fight,
+the group went to a makeshift campsite to rest."
+"パミーの行商ティティとノノが、『キングラーガ』に追われていた。
+間一髪、テララが助けに入り、悪さばかりするキングラーガを懲らしめることにした。","King Raga was chasing Tiffy and Nono, two traveling Pammy merchants.
+Terara rushed to their rescue just in time and decided to teach the troublesome King Raga a lesson."
+"ティティとノノからお礼の品を受け取った一行。ルミィはそのなかに、シンフォーリアが落としたウィスパーフラワーを見つける。
+ノノは翼人の集落で手に入れたものだと言う。
+翼人によい印象のないテララだったが、真相をたしかめるべく翼人の集落のほうへ向かうことにした。","Tiffy and Nono gave the group gifts in thanks. Among them, Lumi found the Whisper Flower that Symphoria had dropped.
+Nono said it came from the Wingfolk settlement.
+Terara had her doubts about the Wingfolk, but decided to go there and find out what had happened."
+"周囲に落ちている羽根が増えてきた。どうやら、翼人の活動範囲に入ったらしい。
+ここまで来たのなら、翼人にシンフォーリアの行方を聞いてみよう。","More and more feathers littered the ground. The group seemed to have entered Wingfolk territory.
+Now that they'd come this far, they decided to ask the Wingfolk where Symphoria was."
+"テララとミィティは獲物に逃げられたことで言い争いを続けていた。
+ところが、ミィティはウィスパーフラワーを見るやいなや、それがシンフォーリアの持ち物だと気づいた。行方不明だった彼女を保護していたのは、翼人だったのだ。
+星臨者はミィティに道案内を頼んだが、突如として助けを呼ぶ笛の音が響き、やり取りは中断される。
+ミィティは仲間を案じて慌てて救援へと向かい、星臨者も見過ごすわけにはいかず、彼女の後を追って危険な地へ飛び込むのだった。","Terara and Mitty kept arguing over the prey that got away.
+But the moment Mitty saw the Whisper Flower, she recognized it as Symphoria's. The missing Symphoria had been taken in by the Wingfolk.
+The Starborn asked Mitty to lead the way, but the sound of a whistle calling for help cut them off.
+Worried for her comrades, Mitty rushed off to help, and the Starborn, unable to stand by, followed her into danger."
+"仲間と再会し、喜びに包まれた一行。シンフォーリアはアビィの消息も教えてくれた。
+いまは、イグドラシルの若木の下で傷を癒しているという……","The group was delighted to be reunited. Symphoria told them that Abby
+was resting under a Yggdrasil sapling and recovering from her injuries..."
+"地面に降りたテララは、すこし具合が悪そうだった。しかし気丈に振る舞い、星臨者たちに先へ行くよう告げる。
+ミィティは、飛ぶキボに乗るのが苦手なテララを、からかいながら励まそうとした。
+だが、なぜか妙な空気になってしまう……ともあれ、一行はようやく風隠れ岩へ到着した。","Back on the ground, Terara looked a little unwell, but she put on a brave face and told the Starborn and the others to go on ahead.
+Mitty tried to cheer up Terara, who's no good at riding flying Kibo, by teasing her,
+but somehow the mood turned awkward... Anyway, the group finally reached Windbreak Weir."
+"翼人の里へ向かう途中、大事な手がかりであるウィスパーフラワーを、悪戯好きなドゥルに盗まれ、騒ぎとなった。
+ドゥルを狩りに来た翼人の少女ミィティは、花を取り返そうとするテララと衝突する。
+ふたりが言い争う隙に、死んだふりをしていたドゥルは起き上がり、逃げてしまった。
+結局、どちらも獲物を手に入れることはなかった。","On the way to Wingfolk Village, a mischievous Dur stole the Whisper Flower they'd been following as a clue, causing an uproar.
+Mitty, a Wingfolk girl hunting the Dur, clashed with Terara as she tried to get the flower back.
+While the two argued, the Dur stopped playing dead and slipped away.
+Neither of them caught it."
+"翼人の武器屋には、防具が売られていない。
+彼らの戦いに対する考え方は、一風変わっているようだ……","The Wingfolk weapon shop sold no armor.
+They seemed to have an unusual approach to combat..."
+"翼人たちの食事は、最近大きく変化しているらしい。
+ミィティの表情は、どこか張り詰めている……","The Wingfolk's diet seemed to have changed a lot lately.
+Mitty looked strained somehow..."
+"傷の癒えていないリンカが、サトゥルの治療を受けていた。
+助けてもらった礼として、自分の食料である『タカ豆』を星臨者に渡してくれた。","Satul was still treating Linka's wounds.
+To thank the Starborn for helping, Linka shared some ""Hawk Beans"" from his own rations."
+"スカイホークと翼人たちは、互いに相棒として行動している。
+一方、誇り高いパモーラは、鷹主の呼びかけにしか応じないらしい。","Skyhawks and Wingfolk worked together as partners.
+The proud Pamora, however, answered only to the Hawkguard."
+"翼人の長ファランタが姿を現した。
+威厳に満ちているが、思っていたよりも、ずいぶん若いような……？","Faridah, the leader of the Wingfolk, appeared.
+She had a commanding presence, but she looked much younger than expected..."
+"翼人の長ファランタは星臨者と面会し、翼人の賓客として迎えた。
+そして、スカイホークを呼び、一行を送ってくれた……","Faridah, leader of the Wingfolk, met with the Starborn and welcomed them as an honored guest.
+She called the Skyhawks to see the group on their way..."
+"シャルル村へ戻った一行は、見張りのソールから、警戒を強化し、衛兵の交代を調整していると聞いた。
+その後、旅の報告のため、村長を訪ねることにする。
+テララは不意にふたりのパミーを思い出し、すでに村民に連れられてシャルル村に戻っていると知った。","Back in Charlulu Village, the group learned from Sol that the village had stepped up security and was arranging new guard rotations.
+They decided to report their findings to the Village Chief.
+Terara suddenly remembered the two Pammy and learned that the villagers had already brought them back safely."
+"農園を片づけ終え、シンフォーリアはシャルル村の素晴らしさに感嘆する。
+ウィスパーフラワーの話がきっかけとなって、無事再会できたことについて星臨者と語り合った。
+はじめて出会った日の話から、シンフォーリアはみずからの想いを明かし、これからは信頼し合い、ともに進む仲間であることを誓った。","Once they'd finished tidying the farm, Symphoria marveled at Charlulu Village.
+Talk of the Whisper Flower led her and the Starborn to reflect on their reunion.
+As they recalled their first meeting, Symphoria shared how she felt. She vowed that they would trust each other and move forward together as companions."
+"目を覚ましたルミィは、星臨者とシンフォーリアがなにか話していたと勘づく……
+どうやら、大事な場面を見逃してしまったらしい。","When Lumi woke up, she could tell the Starborn and Symphoria had been talking.
+She seemed to have missed something important..."
+"星臨者はみんなのために料理を用意した。好みも反応もさまざまだったが、だれもが満足した。
+なかでもカタルは驚くべき食欲を見せ、瞬く間に料理を平らげた。","The Starborn cooked for everyone. Tastes and reactions varied, but everyone left satisfied.
+Katalua in particular showed an astonishing appetite and cleaned her plate in no time."
+"カタルの話で、連日の警戒により、シャルル村の民兵隊が疲弊していることがわかった。
+さらに最近は不可解な事件が相次ぎ、見張りの人数も減り続けているという。
+みんなの力になるため、星臨者はカタルとともに哨所を調べに行くことにした。","Katalua explained that days of constant watch had worn out Charlulu Village's militia.
+On top of that, strange incidents had been piling up lately, and the number of lookouts kept dropping.
+To help everyone, the Starborn decided to check the outposts with Katalua."
+"民兵たちを困らせる謎めいた『こわい話』を根本から解決するため、
+星臨者は監視塔に行き、行方不明の民兵のことを詳しく訊ねた……","To get to the bottom of the mysterious ""scary stories"" troubling the militia,
+the Starborn went to the watchtower to ask about the missing members..."
+"深い森の奥で、星臨者は行方不明になっていた民兵を次々と発見する。
+どうやらこれはモルフォーレのしわざらしい。
+この悪戯好きなキボは鱗粉を振り撒くことでうっかり森に踏み込んだ者たちを昏睡状態にするようだ。","Deep in the forest, the Starborn found the missing militia members one after another.
+Phantomfly seemed to be behind it.
+The mischievous Kibo scattered wing dust that put anyone who wandered into the forest into a deep sleep."
+"民兵たちが森の奥に入ったのは、そこにある妙な野営地について調べるためだった。
+近ごろ、谷で起きた一連の事件は、この野営地を設営した部外者に関係しているに違いない……
+ルルカはそう推測し、一行は民兵に代わって調査することにした。","The militia had ventured deep into the forest to investigate a strange campsite.
+Luruka suspected the outsiders who set it up were behind the recent incidents in the valley.
+The group decided to investigate in the militia's place."
+"謎の野営地を探す途中、一行は巨大な竜王時代の遺跡を見つけた。
+だが、安全を考え、いまは近づかないことにした……","While looking for the mysterious camp, the group found enormous ruins dating back to the Dragon King's era.
+For safety, they decided to keep their distance for now..."
+"罪のないキボを救い出そうとしたルルカだが、進化教団の凶獣によって追いつめられてしまう。
+絶体絶命のときにウルが現れ、身を挺してルルカを庇う。
+だが、そのせいでウルは凶獣に傷を負わされてしまう。","Luruka tried to rescue the innocent Kibo, but the Evolutionary Order's fiendbeasts cornered her.
+Just when all seemed lost, Ur rushed in and shielded Luruka,
+taking a wound from a fiendbeast in the process."
+"翼人たちの義理深さは多くの獣人を感心させた。
+星臨者は近々おいしいものを携えて風隠れ岩に行くことを約束した……","The Wingfolk's loyalty impressed many of the Furrians.
+The Starborn promised to bring something delicious to Windbreak Weir soon..."
+"農園の畑から収穫した作物をどのように調理すれば獣人と翼人を同時に満足させられるか……
+星臨者にとって、大きな課題となった。
+適した調味料を見つけるため、星臨者はティティとノノのもとを訪れた……","Cooking the farm's crops in a way that would please both the Furrians and the Wingfolk
+was another challenge.
+The Starborn went to see Tiffy and Nono for help finding the right seasonings..."
+"一行はティティとノノに話を聞き、料理に合う調味料を探した。
+いくつか味見した末、星臨者はノノ特製の豆板醤を選んだ。","The group asked Tiffy and Nono to help find the right seasoning.
+After tasting several, the Starborn chose Nono's Special Chili Bean Paste."
+"星臨者からヒントを得て、ルルカは『薬膳料理』を作ってみようとする。
+それは薬草と料理を融合させた料理だったが、評価はさんざんだった。
+一方、星臨者はティティとノノからもらった豆板醤を使い、シンゲツイモなどの収穫物で『野菜肉団子』を作り、非常に喜ばれた。","Taking a cue from the Starborn, Luruka tried making ""medicinal cooking"" by using medicinal herbs in her dishes.
+It went over terribly.
+Meanwhile, the Starborn used Tiffy and Nono's chili bean paste, New Moon Potatoes and other crops to make ""vegetable meatballs."" Everyone loved them."
+"星臨者は野菜肉団子を携えてウルのお見舞いに行く。
+そこへみんなも集まり出して、楽しい食事の時間を過ごした。","The Starborn brought vegetable meatballs on a visit to Ur.
+The others started to gather, and everyone enjoyed a meal together."
+"星臨者は村の民兵たちに野菜肉団子を振る舞い、これを贈りものとして、
+翼人に獣人との協力を取りつけようと考えた。","The Starborn served vegetable meatballs to the village militia. They hoped a gift of meatballs
+would also persuade the Wingfolk to work with the Furrians."
+"星臨者は『協力』という言葉を巧みに避け、依頼主として、野菜肉団子を報酬に翼人たちを雇い、
+危機の解決を手伝ってもらおうと提案した。
+大局を見据えるファランタはその考えに感服し、ともに同胞を説得すると約束した。","Carefully avoiding the word ""cooperation,"" the Starborn proposed hiring the Wingfolk
+to help resolve the crisis and paying them in vegetable meatballs.
+Faridah saw the bigger picture. Impressed by the idea, she promised to help persuade her people."
+"星臨者の熱のこもった言葉は頑固な翼人の長老たちの心を動かし、
+ついに獣人の村と翼人の里は手を取り合って進化教団に立ち向かうことになった。
+そして、野菜肉団子の運び手として各地を旅してきた行商のティティとノノが選ばれたのだった。","The Starborn's impassioned words won over the stubborn Wingfolk elders.
+At last, the Furrians and Wingfolk agreed to stand together against the Evolutionary Order.
+Tiffy and Nono, merchants who had traveled far and wide, were chosen to deliver the vegetable meatballs."
+"星臨者はイタズラ好きなモルフォーレとナイトフォールをあっさり倒し、つぎはないと言い聞かせた。
+だが、モルフォーレはまだ諦めていないようだ……","The Starborn easily defeated the mischievous Phantomfly and Vespervamp and warned them there had better be no next time.
+Phantomfly didn't seem ready to give up..."
+"薬草を探す途中、ミィティは偶然おいしそうな赤い実を見つけた。
+星臨者に誤解されないよう、仕方なくひとりで食べることにした。","While searching for medicinal herbs, Mitty happened upon some tasty-looking red berries.
+So the Starborn wouldn't get the wrong idea, she reluctantly ate them all by herself."
+"テララによると、ミィティはなんらかの理由でうまく飛べないそうだ。
+そのうえ、負けず嫌いでなんでもひとりでやりたがるという性格のせいで、薬草探しは難航してしまっている……","Terara said that for some reason, Mitty couldn't fly very well.
+Her fierce pride and insistence on doing everything herself were making it hard for her to find the herbs..."
+"星臨者は風隠れ岩に駆け戻り、救援を求めた。
+ファランタは一行を襲った凶悪な怪鳥は翼人の宿敵――スパイトホーンに違いないと言う。
+3朔前、ミィティの父親はそのスパイトホーンとの戦いのなかで、命を落とした。
+その記憶はミィティにとっての消えない悪夢となった……","The Starborn rushed back to Windbreak Weir for help.
+Faridah was sure the vicious bird that attacked them was the Wingfolk's old enemy, Spithorn.
+Three cycles earlier, Mitty's father had died fighting Spithorn.
+The memory had haunted her ever since..."
+"ファランタは鷹神翼衛を招集し、風隠れ岩を死守するよう命じる。
+そして、ミィティの行方を追うために星臨者とともに里を出た。","Faridah called up the Wingguard Warriors and ordered them to hold Windbreak Weir at all costs.
+Then she left the village with the Starborn to track down Mitty."
+"ファランタは、凶神の目を避けて谷底から断崖へ向かうことにし、星臨者を導いた。
+同時に、パモーラには空の警戒を任せた。","To stay out of the fiend god's sight, Faridah led the Starborn from the valley floor toward the cliff
+and sent Pamora to keep watch from the sky."
+"ミィティは、かつて父とともに傷ついたピーチィを助けた日のことを思い出す。
+父は、ミィティと出会ったからこそ、ピーチィは再び空へ戻れたのだと話した……","Mitty remembered the day she and her father helped an injured Peachy.
+Her father told her it was only because Peachy had met her that it could return to the sky..."
+"崖から落ちたミィティとテララは、谷底の廃墟で辛くも助かった。
+だが、父の犠牲を思い出したミィティは、すっかり弱気になっている。
+テララはその姿を見るに忍びず、立ち直るよう励ました。あの怪鳥に借りを返すにしても、まずはここから出なければならない。","Mitty and Terara barely survived the fall and ended up in ruins at the bottom of the valley.
+Remembering her father's death, Mitty lost her nerve.
+Terara couldn't bear to see her like that and urged her to pull herself together. If they wanted to get even with that bird, they had to get out of there first."
+"ミィティとテララのふたりは困難を乗り越え、無事に仲間たちと合流した。
+みんなの温かい励ましを受け、ミィティはしばし過去の傷を忘れることができた。","Mitty and Terara overcame the odds and safely rejoined their friends.
+Warmed by everyone's encouragement, Mitty was able to forget her old wounds for a while."
+"ミィティとテララは無事に危機を脱した。
+ふたりが軽口を交わしたあと、ファランタは、村へ戻ってみんなと合流しようと提案した。","Mitty and Terara made it out of danger.
+After the two traded jabs, Faridah suggested heading back to the village to regroup with everyone."
+"石門を動かす装置のなかには、テララが地下遺跡で見た星砂が入っていた。
+ルミィは装置を回し、星砂を鍵穴へ流し込もうと提案する。","The stone gate's mechanism held the same Star Sand Terara had seen in the underground ruins.
+Lumi suggested turning the mechanism to make the Star Sand flow into the keyhole."
+"仕掛けを解いて天道の塔の扉を開いた一行は、そこがスーニヤに侵蝕されているだけでなく、
+竜人とも関わりがあることに気づいた……","The group solved the puzzle and opened the doors to the Tower of the Heavenly Path. Sunya had corrupted the ruins,
+and there seemed to be a connection to the Dragonkin..."
+"遺跡の植物を見たシンフォーリアは、この古い遺跡が百朔前にも使われていたと判断した。
+一行は、さらに奥へ進むことにする。","From the plants growing there, Symphoria concluded that the ancient ruins had still been in use a hundred cycles ago.
+The group decided to go deeper."
+"巨像のまえに辿り着いた一行。
+星砂で記された竜人の文字が霧散すると同時に、一枚の竜鱗がそこからゆっくりと浮かび、星臨者のまえへと舞い降りた。
+星臨者がそれに触れた瞬間、巨竜と対話する不可思議な夢が突如として現れる――","The group reached a colossal statue.
+Dragonkin writing made of Star Sand scattered, and a dragon scale drifted down in front of the Starborn.
+The instant they touched it, they were drawn into a strange dream and spoke with an enormous dragon."
+"竜の鱗に触れた瞬間、星臨者は突然意識を失った。
+再び目を覚ますと、目のまえには巨大な竜がいた……","The Starborn lost consciousness the moment they touched the dragon scale.
+When they opened their eyes again, a huge dragon stood before them..."
+"現実に戻った星臨者は、見聞きしたことを仲間に伝えた。
+だが、だれにも心当たりはない。ひとまず、遺跡のスーニヤを浄化することにした。","Back in the waking world, the Starborn told their companions what they'd seen and heard.
+No one knew what to make of it. They decided to clear the Sunya from the ruins first."
+"村長は、星臨者がエヴァーガーデンで経験した話を聞き終えると、
+森の女神からの依頼と民兵隊からの報告を結びつけ、谷の事態は一刻を争うと結論づけた。
+こうして、村民たちを集めて対策を練り、先手を打つ決断をした。","After hearing what the Starborn had experienced in the Garden of Evergreen,
+the Village Chief connected the forest goddess's request with the militia's report. There was no time to lose.
+He decided to gather the villagers, make a plan and strike first."
+"村民たちはシャルル村の広場に集まった。ラルは、民兵隊と凶獣との戦況を村長に報告する。
+厳しい現状を受け、村長は百朔前の戦争を語りはじめた。
+シャーマンが己を犠牲に大狼を呼び、勝利を得た戦いのことを……","The villagers gathered in Charlulu Village's square, where Ral briefed the Village Chief on the militia's fight against the fiendbeasts.
+With the situation growing dire, the chief told them about the war a hundred cycles earlier,
+when a shaman had sacrificed herself to summon the Great Wolf and win the battle..."
+"ジュリリという名の仕立て屋が、火祭りのためのお面と衣装の製作を任されていた。
+しかし彼女は、材料であるフェザーリーフの在庫不足に悩んでおり、それを知った星臨者は採集を手伝うことにした。","Juriri, the tailor in charge of making masks and outfits for the fire festival,
+was running short on Featherleaf. When the Starborn heard, they offered to help gather some."
+"村の入り口で、偶然にもモフンガのことを心配するジュリリに出会った。
+だが、油断した隙にモフンガはまたどこかへ逃げ出してしまう……","At the village entrance, the Starborn and Lumi ran into Juriri, who was worried about Snowpup.
+The moment they let their guard down, Snowpup ran off again..."
+"モフンガに導かれ、星臨者とルミィは火祭りの踊りを練習するルルカの姿を見つけた。
+そこでふたりは、モフンガの想いを知ることになる。
+星臨者とルミィはルルカの邪魔をしないよう、静かにその場をあとにした。","Snowpup led the Starborn and Lumi to Luruka, who was rehearsing her dance for the fire festival.
+There, the two realized what Snowpup had been trying to tell them.
+They slipped away quietly so they wouldn't disturb Luruka."
+"タナの火祭りの準備を進めるため、テララはカルマーナ湖の近くで水晶を集めることになった。
+星臨者とルミィも同行する。","Terara went to gather crystals near Lake Kalamana for Tana's Fire Festival.
+The Starborn and Lumi went with her."
+"水晶の収集を終えた星臨者は、こそこそと動き回る進化教団の姿を捉えた。
+一行はすぐさま彼らを追いかけ、状況を確認することにした。","After collecting the crystals, the Starborn spotted members of the Evolutionary Order sneaking around.
+The group followed at once to see what they were up to."
+"撃破されたモルフォーレとナイトフォールは一転、先ほどまでの挑発的な態度を捨て、
+哀れな様子で一行に許しを乞うた。
+反省の念は誠実であると見て、ルミィは彼女たちを逃がしてやることにした。","Once defeated, Phantomfly and Vespervamp dropped their defiant act
+and pitifully begged the group for forgiveness.
+Lumi decided they were genuinely sorry and let them go."
+"白く輝くタナの下で、ルルカと星臨者は心を開いて語り合った。
+彼女は胸の奥にしまっていた憂いを明かし、タナの物語と、星臨者への想いを打ち明けた……","Beneath Tana's white glow, Luruka and the Starborn spoke openly.
+She shared the worries she'd been keeping to herself, told Tana's story and revealed how she felt about the Starborn..."
+"芽吹の谷の静かな夜は、見知らぬ訪問者たちの集団によって破られた。
+巨大な紫色の光線が、芽吹の谷を覆う『ヤルハドーム』を瞬時に打ち砕いた――","A group of strangers broke the night-time quiet of Sprout Valley.
+An enormous beam of purple light shattered the ""Yarha Dome"" over the valley in an instant."
+"謎の人物は一時的に撤退したものの、ルルカは昏睡状態に陥り、
+星臨者もまた、思いがけず苦痛に満ちた悪夢を『目撃』した……","The mysterious figure retreated for the time being, but Luruka fell into a coma,
+and the Starborn had an unexpected glimpse of a painful nightmare..."
+"星臨者は自宅で目を覚ました。
+凶獣が村を大規模に襲撃したこと、そしてルルカが昏睡状態に陥ったという悲報を知り、
+考える間もなく立ち上がってルルカの家へと急いだ。","The Starborn woke up at home
+to terrible news: fiendbeasts had attacked the village in force, and Luruka had fallen into a coma.
+Without a second thought, they got up and rushed to her house."
+"村長たちはルルカの家へ駆けつけた。
+そこへラルがやって来て、進化教団が禁域へと向かっているという通知がもたらされる。
+話し合いの結果、一行は敵の正体を見極めてから慎重に行動を決めることにした。","The Village Chief and the others hurried to Luruka's house.
+Ral arrived with word that the Evolutionary Order was heading for the forbidden zone.
+The group decided to find out who they were up against before choosing what to do."
+"レジェラから、禁域付近に白い領域が現れたと報告があった。
+ルミィとシンフォーリアは、生命を蝕む『スーニヤの侵蝕』に違いないと判断する。
+広がるのを防ぐには、すぐに手を打たなければならない。","Regera reported that a patch of land near the forbidden zone had turned white.
+Lumi and Symphoria were sure it was ""Sunya's Erosion,"" which drained the life from everything it touched.
+They had to act fast to stop it from spreading."
+"ルミィは、スーニヤに侵蝕された大規模な区域が谷にあることを確認した。
+星臨者は仲間たちと一緒に、その解決へ向かうことを決意した。","Lumi confirmed that Sunya had eroded a large swath of the valley.
+The Starborn resolved to deal with it alongside their companions."
+"村に戻ると、ルルカを助けに来たメーツァと偶然出会った。
+一行は共にルルカの家へと向かう。","Back in the village, the group ran into Metsa, who had come to help Luruka.
+They headed to Luruka's house together."
+"メーツァの推測によれば、ルルカは死の淵に立たされているという。
+しかし同時に彼女は、星臨者が持つ純粋なカルマのエネルギーなら、光を見出せるかもしれないと告げた。
+ルルカを救いたい一心で、星臨者はすぐにメーツァの導きに従い、ルルカとの精神リンクを構築した。","Metsa believed Luruka was at death's door,
+but said the Starborn's pure Karma might yet give them a way to save her.
+Desperate to help, the Starborn followed Metsa's guidance and established a mental link with Luruka."
+"少女が力尽き、倒れようとした瞬間、星臨者は駆け寄った。
+ただの幻だと思っていたのに、両手はたしかに彼女を受け止めた。フードがゆっくり滑り落ちる。
+そこにあったのは、ルルカの顔だった……","As the girl ran out of strength and began to fall, the Starborn rushed to her side.
+They had thought she was just a vision, but they caught her in their arms. Her hood slipped back,
+revealing Luruka's face..."
+"目を覚ました星臨者は、見たことをすべて仲間に伝えた。
+複雑な事情を前に、村長とメーツァは、もはや百朔前のことを隠しておけなくなった。
+そして、ルルカの正体と、百朔前の真実を語りはじめる……","When the Starborn woke, they told their friends everything they'd seen.
+The Village Chief and Metsa could no longer keep the events of a hundred cycles ago hidden.
+They began to explain who Luruka really was and what had happened back then..."
+"進化教団の陰謀により、芽吹の谷全体が膨大なスーニヤに包まれていた。
+みんなが恐れるなか、シンフォーリアは、すぐに禁域付近を調べようと提案した。","The Evolutionary Order's scheme had engulfed Sprout Valley in Sunya.
+As panic spread, Symphoria suggested investigating the area around the forbidden zone immediately."
+"禁域の付近に満ちるスーニヤのエネルギーが、人々に不安をもたらす……
+そんなスーニヤの渦のなかで、凶獣と激しい戦闘を繰り広げる翼人の姿に、一行は思わず目を奪われた――","The Sunya swirling around the forbidden zone set everyone on edge.
+Inside the vortex, the group caught sight of Wingfolk locked in a fierce battle with fiendbeasts."
+"村へ戻って事情を伝えると、村長はルダリスが竜人だと明かした。
+星臨者はすぐに、天道の塔の巨竜を思い出す……だが、塔で手に入れた鱗は応えなかった。
+村長はロースランサの援軍に望みを託したが、ウィスパーリーフを使うには、スーニヤに覆われた区域を出る必要がある。
+やむなく、全員で芽吹の谷を離れ、援軍を待つことを決めた……
+その真意を誤解したテララは、激しく反対し、怒って立ち去ってしまった。","The group returned to the village to report what they'd learned. The Village Chief revealed that Rudalis was a Dragonkin.
+The Starborn thought of the enormous dragon in the Tower of the Heavenly Path, but the scale they'd found there gave no response.
+The chief pinned his hopes on reinforcements from Lors Lains. To use the Whisper Leaf, they'd have to get clear of the Sunya.
+With no other choice, they decided to evacuate Sprout Valley and wait for reinforcements...
+Terara misunderstood the plan, objected furiously and stormed off."
+"星臨者は感情に任せて突っ走るテララを制止した。
+ルルカを救う方法を見つけるため、一行はメーツァに助言を求めることにした。","The Starborn stopped Terara from rushing off in anger.
+The group decided to ask Metsa how they might save Luruka."
+"イグドラシルのカルマが聖樹の楔へと注入されるのを待つ間、
+星臨者たちはメーツァのエヴァーガーデンにおける日常を知り、張り詰めていた空気がすこしだけ和らいだ。","While waiting for Yggdrasil's Karma to flow into the Sacred Tree Wedge,
+the group got a glimpse of Metsa's daily life in the Garden of Evergreen. It eased the tension a little."
+"メーツァの導きに従い、星臨者は1つ目の聖樹の楔を設置した。
+メーツァは、このエリアをもっとも熟知しているモルフォーレとナイトフォールに、
+1つ目の聖樹の楔の守護者となるよう依頼した。","With Metsa's guidance, the Starborn installed the first Sacred Tree Wedge.
+Metsa asked Phantomfly and Vespervamp, who knew the area best,
+to guard it."
+"3つの聖樹の楔をすべて設置し終えた。
+凶獣の攻撃からいかにして聖樹の楔を守るべきか一行が思案するなか、星臨者の耳元に謎の少女からの忠告が響く。
+星臨者はその言葉にヒントを得たのだった――","All three Sacred Tree Wedges were in place.
+As the group tried to figure out how to defend them from the fiendbeasts, the mysterious girl's words of advice echoed in the Starborn's ear.
+They gave the Starborn an idea."
+"防衛線の構築は過酷で重労働を伴うものだが、シャルル村の村民たちが次々と加勢したことで
+作業スピードが上がり、芽吹の谷に団結と希望がもたらされた。","Building the defensive line was grueling work. But as more Charlulu villagers pitched in,
+the work went faster, and a sense of unity and hope returned to Sprout Valley."
+"村民たちの助けを借り、2つ目の矢塔が順調に建て終わった。
+聖樹の楔の防御陣地もこれで整った。","With the villagers' help, the second arrow tower went up without a hitch.
+That completed the defenses around the Sacred Tree Wedge."
+"ルミィとシンフォーリアは整備を終えた。
+ルミィは芽吹の谷での興味深い体験に感嘆の声を上げる。
+一方シンフォーリアは星臨者に対して思いもよらぬ行動に出た……","Lumi and Symphoria finished their preparations.
+Lumi marveled at everything they'd experienced in Sprout Valley,
+and Symphoria took the Starborn by surprise..."
+"混乱する状況に、テララは迷いと弱さを見せた。
+そばに星臨者がいることで、胸に抱えた不安が自然と言葉になってあふれ出す……","Amid the turmoil, Terara let her uncertainty show.
+With the Starborn by her side, she found herself saying aloud what she'd been afraid of..."
+"百朔前の影は、いまも村長を覆っていた。
+だが、今日、みんなの覚悟を見た村長は一歩踏み出し、戦いに加わることを決意した。","The events of a hundred cycles ago still weighed on the Village Chief.
+Seeing everyone's resolve that day, he decided to take a step forward and join the fight ahead."
+"夢のなかで、聞き覚えのある声が再び星臨者を呼んだ。
+この夢へ入れるのは、巨竜が認めた者だけだという。
+星臨者に問われ、巨竜はついにみずからの名を明かす……","In the dream, a familiar voice called to the Starborn again.
+Only those the great dragon deemed worthy could enter this dream.
+When the Starborn asked, the dragon finally revealed its name..."
+"星臨者は夢のなかで再びシークリッドとまみえる。
+本来なら関わろうとしなかった彼女だが、『ルダリス』の正体を知ると、物悲しげにため息をついた。
+シークリッドは感慨を込めて、かつて部下であったルダリスが、自身に従って『神託の城』を守り抜いた過去を語る。
+星臨者の胆力を見定めたシークリッドは、竜の鱗を媒介として、星臨者の戦闘を見守ることを決意した。","The Starborn met Seaclid again in a dream.
+She'd had no intention of getting involved, but when she learned who ""Rudalis"" was, she sighed sadly.
+She recalled how Rudalis had served under her and helped defend the ""Land of the Oracle.""
+Having seen the Starborn's courage for herself, Seaclid resolved to watch over them in battle through the dragon scale."
+"星臨者は、シークリッドにこれまでの経緯を説明した。
+『ルダリス』の正体を知った彼女は、かつてともに『神託の城』を守った日々を思い出し、感慨に耽る。
+星臨者の決意を知り、シークリッドは鱗を通じて、その戦いを見守ることにした。","The Starborn brought Seaclid up to date.
+When she learned who ""Rudalis"" was, she grew pensive, recalling the days they'd spent defending the ""Land of the Oracle"" together.
+Seeing the Starborn's resolve, Seaclid decided to watch over their battle through the scale."
+"万全の準備が整った。進化教団との戦闘は、もはや避けられない事態となっていた。
+芽吹の谷を守り抜こうとする星臨者の決意は、村民たちの意志と共鳴する。
+故郷を守るための戦いが、高ぶる鬨の声とともに幕を開けた。","Preparations were complete. A battle with the Evolutionary Order was now inevitable.
+The Starborn and the villagers were united in their resolve to defend Sprout Valley.
+With a resounding battle cry, the fight for their home began."
+"メーツァはほかの二ヶ所の『聖樹の楔』が攻撃を受けている気配を感じ取った。
+一行はただちに援護へ向かう。","Metsa sensed that the other two ""Sacred Tree Wedges"" were under attack.
+The group went to their aid immediately."
+"最初の聖樹の楔の場所へ到着すると、モルフォーレとナイトフォールが聖樹の楔を守るため、
+押し寄せる凶獣たちと戦闘を繰り広げていた。星臨者はただちに加勢する。","When they reached the first Sacred Tree Wedge, Phantomfly and Vespervamp
+were fighting off waves of fiendbeasts to defend it. The Starborn rushed to help."
+"凶獣の増援が続き、事態はさらに深刻さを増していく……
+星臨者たちが窮地に立たされたそのとき、芽吹の谷のキボたちが、故郷を守るために加勢してくれた……","Fiendbeast reinforcements kept coming, and the situation grew more desperate...
+Just when the Starborn and the others were in a tight spot, the Kibo of Sprout Valley joined the fight to defend their home..."
+"テララを奇襲した凶獣が突如として弾き飛ばされた。
+なんと、ファランタが翼人たちを引き連れて救援に駆けつけたのだ……
+星臨者の見守るなか、翼人と獣人は再び同じ戦線に立つこととなった。","The fiendbeast that had ambushed Terara was suddenly knocked away.
+Faridah had brought the Wingfolk to the rescue...
+As the Starborn watched, the Wingfolk and Furrians stood side by side once more."
+"進化教団による第一波の攻撃を退けた一行は、この機を逃さず禁域まで追撃し、
+『カルマドレイナー』を破壊することを決意した。","The group fought off the Evolutionary Order's first attack. They seized the chance to push into the forbidden zone
+and destroy the ""Karma Drainers."""
+"カルマドレイナーを壊す計画を伝え、村長と数名の鷹神翼衛が聖樹の楔を守るために残った。
+星臨者はほかの仲間とともに、禁域へ向かう――","After explaining the plan to destroy the Karma Drainers, the Village Chief and several Wingguard Warriors stayed behind to defend the Sacred Tree Wedge.
+The Starborn set out for the forbidden zone with the rest of the group."
+"禁域へ足を踏み入れようとしたそのとき、空からシャドウブレイズが舞い降り、
+一行の行く手を阻んだ。","Just as the group was about to enter the forbidden zone, Shadow Blaze swooped down
+and blocked their way."
+"シャドウブレイズとの戦いで、一行の足は大きく遅れていた。
+ファランタとミィティは、その場に残って相手を引き受けることにする。
+星臨者は心配しながらも、厳しい状況のなか、先へ進むしかなかった。","The fight with Shadow Blaze had cost the group precious time.
+Faridah and Mitty decided to stay behind and keep it occupied.
+The Starborn worried about them, but with the situation so dire, they had to press on."
+"そのころ、ルルカの家では、ウルが遠くのスーニヤの渦を警戒していた。
+チルルと子どもたちは、意識を失ったルルカを見守っている……","Meanwhile, from Luruka's house, Ur kept a wary eye on the distant Sunya vortex.
+Chilul and the children watched over the unconscious Luruka..."
+"昏睡状態のルルカは、脳内を孤独に彷徨っていた……
+茫然とするなか、温かなカルマが次第に現れ、静かにルルカの傍で彼女を守り続けるのであった……","Comatose, Luruka wandered alone through her own mind.
+As she reeled in confusion, warm Karma gradually appeared and stayed by her side, quietly keeping her safe..."
+"タナとウルの声で、ルルカは目を覚ました。
+信念と闘志を取り戻したルルカは、チルルに感謝を伝え、ウルとともに戦場へ向かった――","Tana and Ur's voices woke Luruka.
+With her resolve and fighting spirit restored, she thanked Chilul and headed to the battlefield with Ur."
+"渦のなかのスーニヤのエネルギーがカルマを侵蝕していく。
+幸いメーツァが、スーニヤを退けて浄化することができる『聖樹の護符』を持ってきていた。
+一行はその加護を頼りにさらに深部を探索することにした……","Inside the vortex, Sunya began to erode the group's Karma.
+Fortunately, Metsa had brought a ""Sacred Tree Talisman"" that could repel and cleanse Sunya.
+Under its protection, the group ventured deeper..."
+"カルマドレイナーを制御する中枢の大祭壇が、目のまえに現れた。
+メーツァは、その頂上に解除すべきスーニヤのコアを見つける。
+だが、そのコアこそが敵の罠であることに、だれも気づかなかった。","The group reached the great altar that controlled the Karma Drainers.
+At the top, Metsa found a Sunya core that had to be deactivated.
+No one realized the core itself was a trap."
+"コアを解除した途端、祭壇全体が暴走したが、ルミィが全員を守った。
+なんとか無事に危険を脱したが、スーニヤの爆発で制御装置が壊れてしまった。
+もはや、すべてのカルマドレイナーを直接破壊するしかない。","The moment the core was deactivated, the whole altar went out of control, but Lumi shielded everyone.
+The group made it out safely, but the Sunya blast destroyed the controls.
+Their only option was to destroy each Karma Drainer directly."
+"カルマドレイナーを発見したものの、軽率に破壊すれば星脈を傷つけてしまうかもしれない。
+唯一の解決策は、この地に棲まう守護者キボを召喚することだ。
+星脈と大地を守りながら毒瘤を取り除く術を、彼らは知っているのだから。","The group had found a Karma Drainer, but destroying it carelessly could damage the Star Vessel.
+Their only option was to summon the local guardian Kibo,
+who knew how to remove the corruption while protecting the Star Vessel and the land."
+"ルダリスに抑え込まれながら、ルルカはタナの姿を見た。
+後悔の涙、出会いと別れ、谷に生きる命……
+無数の記憶が戦う意志となり、束縛を破る力を与えた。ルルカは再び大狼を呼ぶ……
+そして、シャーマンの祈りはついに届いた。","Pinned down by Rudalis, Luruka saw Tana.
+She remembered tears of regret, meetings and farewells, and all the lives in the valley...
+Countless memories rekindled her fighting spirit and gave her the strength to break free. Luruka called to the Great Wolf once more...
+This time, the shaman's prayer was answered."
+"追い詰められたルダリスは、死に瀕してもなお抗った……
+消滅する寸前、ルダリスは星臨者に最期の願いを告げた――
+もう一度、あの竜の鱗を見せてほしいと。","Cornered and near death, Rudalis fought on.
+Just before he faded away, he asked one last thing of the Starborn:
+to see the dragon scale again."
+"竜の鱗から、威厳あるシークリッドの姿が現れた。
+彼女はみずからの手でルダリスの体を消し去り、谷は再び夜明けを迎えた……","The imposing figure of Seaclid emerged from the dragon scale.
+She made Rudalis's body vanish with her own hands, and dawn broke over the valley once more..."
+"すぐに追いたい気持ちはあったが、みんなの体力は限界だった。
+いまは村へ戻り、休むことが先決だ……","The group wanted to give chase at once, but they were exhausted.
+For now, they had to return to the village and rest..."
+"肩を並べて戦い、生死をともにしたことで、獣人と翼人のわだかまりは消えた。
+そして、命を慰める祭礼、新たなはじまりを祝う宴……
+芽吹の谷に暮らすすべての者のための、タナの火祭りが幕を開ける――","Having fought side by side and faced death together, the Furrians and Wingfolk let go of their old grievances.
+Tana's Fire Festival began,
+honoring lives lost and celebrating a new beginning for everyone who called Sprout Valley home."
+"ルルカはすっかり回復し、長い夢のなかで生まれ変わったかのような力を得たと語った。
+そして、星臨者とともにタナの火祭りへ向かうことにした。","Luruka had fully recovered. She said that in her long dream, she'd found a strength that made her feel as though she'd been reborn.
+She decided to go to Tana's Fire Festival with the Starborn."
+"火祭りのまえに、村長とルルカは百朔前の出来事について語り合った。
+ふたりは互いを守れなかったことで自分を責めていたが、ついにわだかまりを解くことができた。
+村長は記憶を取り戻したルルカに村を返そうとしたが、
+自分はまだ未熟だと考えているルルカは、修練を続けてまずは一人前のシャーマンになりたいと告げる。
+そして、村長には引き続き、村を導いてほしいと頼むのだった。","Before the festival, the Village Chief and Luruka talked about what had happened a hundred cycles ago.
+Each had blamed themself for failing to protect the other.
+At last, they put those old regrets to rest.
+With Luruka's memories restored, the chief offered to hand the village back to her. Luruka felt she still had much to learn and wanted to train until she was ready to be a full-fledged shaman.
+She asked him to continue leading the village."
+"メーツァは祭りのまえに村を去ろうとしていたが、ルルカは名残惜しそうに彼女を引き止めた。
+百朔の時を経て再会を果たしたふたりは、ついに互いへの謝罪と感謝の気持ちを伝え合った。
+星臨者の説得もあり、メーツァは生き方を変えてみようと決心し、
+イグドラシルの若木の無事をたしかめたら、あらためてシャルル村を訪れると告げた。","Metsa was about to leave before the festival, but Luruka asked her to stay a little longer.
+Reunited after a hundred cycles, the two finally apologized and thanked each other.
+With some encouragement from the Starborn, Metsa decided to try changing her way of life.
+She said she would visit Charlulu Village again once she'd made sure the young Yggdrasil trees were safe."
+"ルルカは百朔前の約束を思い出し、星臨者に手作りのお守りを贈った。
+そのあと、仲間たちがルルカを火祭りに迎えにやってきた。
+儀式を目前にして彼女はすこし緊張していたが、突然現れたモフンガの姿に、ふたたびタナの面影を見た……","Remembering a promise from a hundred cycles ago, Luruka gave the Starborn a handmade charm.
+Her friends came to bring her to the fire festival.
+Luruka was a little nervous about the ritual, but when Snowpup showed up unexpectedly, she caught a glimpse of Tana in the Kibo..."
+"夜の帳が下り、タナの光輝が広場に降り注いだ――
+タナの火祭りが、ついにはじまろうとしていた。","Night fell, and Tana's light poured into the square.
+Tana's Fire Festival was finally about to begin."
+"火祭りの最中、星臨者は突如として吹雪の幻境へと引き込まれ、『輪廻の氷』の守護者であるミネイヴァと邂逅する。
+ミネイヴァは、自分はタナに宿る残留意識にすぎないと語った。
+真の力はルダリスとの戦いのあとに進化教団に奪われており、教団の狙いは大陸の星脈の力なのだと告げた。","In the middle of the festival, the Starborn was drawn into a vision of a blizzard and met Mineiva, guardian of the ""Ice of Reincarnation.""
+Mineiva explained that he was only a remnant of consciousness dwelling in Tana.
+The Evolutionary Order had stolen his true power after the fight with Rudalis. What the Order wanted was the power of the continent's Star Vessel."
+"現実と見まがうほどの幻境から目を覚ました星臨者は、フリスと進化教団に関する大狼さまの導きをルミィとシンフォーリアに伝えた。
+ルミィはハイガーデンへの帰還を先送りにすることを決め、大賢者に強引に『報告』を済ませた。
+一行は、まずシャルル村に別れを告げてからフリスへ旅立つことにした。","The vision had felt real. When the Starborn woke, they told Lumi and Symphoria what the Great Wolf had said about Fleece and the Evolutionary Order.
+Lumi decided to put off returning to Highgarden and gave the Great Sage a ""report"" on her own terms.
+The group decided to say goodbye to Charlulu Village before setting out for Fleece."
+"星臨者たちが出発しようとしたとき、村長とルルカに背中を押されたテララが一行に加わった。
+谷の外の未知の世界で、自分を鍛えるために。
+芽吹の谷での経験は、過去になることはない。
+シャルル村の友情も、ここで途切れはしない。いつの日か、必ず再会できる。","As the group was about to set out, the Village Chief and Luruka encouraged Terara to join them.
+She wanted to grow stronger in the unfamiliar world beyond the valley.
+The Starborn would carry their experiences in Sprout Valley with them,
+and the friendships they'd made in Charlulu Village would endure. They were sure to meet again one day."
+"タナの火祭りの準備に追われるルルカに、星臨者は無理をしないよう声をかけた。
+そのとき、慌てた様子のポーヤが、ルルカを呼び出した。","Luruka was busy preparing for Tana's Fire Festival, and the Starborn urged her to take it easy.
+Just then, a flustered Poya called for her."
+"農園の片づけがひと段落したころ、ルミィがなにかの音に気づいた……
+謎の丸い生きものが、悲鳴を上げながらみんなのそばへ転がってきた。","Just as the group finished tidying up the farm, Lumi heard a noise.
+A mysterious round creature rolled up to them, screaming."
+"道は塞がれてしまったが、テララはミィティを励ました。
+じゃれ合ううちに偶然仕掛けが動き、ふたりは進む道を見つけた。","When their path was blocked, Terara cheered Mitty up.
+As they fooled around, they triggered the mechanism by accident and found a way forward."
+"テララとミィティは足場に乗って上昇した。
+だが突然、足場が砕け、ふたりは落下してしまった。","Terara and Mitty rode the platform upward.
+It suddenly shattered, sending them both plummeting."
+"道を進むふたりは、遺跡の規模に驚き、伝説の古い種族と関わりがあるのではと考えた。
+だがいまは、外へ出る方法を見つけることが先決だった。","Astonished by the scale of the ruins, the pair wondered whether they had anything to do with a legendary ancient people.
+For now, finding a way out came first."
+"もうひとつの像が現れたが、扉はまだ開かなかった。
+テララは、さらに手がかりを探すことにした。","Another statue appeared, but the door still wouldn't open.
+Terara decided to look for more clues."
+"噴泉が噴き出し、部屋の水位が急速に上がった。
+水に呑まれないよう、ふたりは脱出の方法を探しはじめる。","A geyser erupted and the water rose rapidly.
+The two began looking for a way out before the room flooded."
+"水が迫るなか、テララとミィティは、活路を求めて噴流へ飛び込む賭けに出た。
+激しい水流がふたりを遺跡の外へ運び、ついに無事に脱出。
+芽吹の谷へ戻り、ルミィとシンフォーリアに合流した。","With the water closing in, Terara and Mitty took a chance and jumped into the torrent.
+The rushing water carried them out of the ruins.
+Back in Sprout Valley, they rejoined Lumi and Symphoria."
+"研究報告には、竜人が翼形族のキボを利用してスパイトホーンを生み出した際の手順が記されていた。
+禁忌に触れるその実験内容に、一行の背筋は凍りついた。","The research report documented how the Dragonkin used Feather Family Kibo to create Spithorn.
+The forbidden experiments it described sent a chill down everyone's spine."
+"息絶えた竜人の戦士の体から、奇妙な石板が見つかった。
+特殊な形状は、一階にある石台の窪みと似ている。
+一行は、あとでそれを試してみることにした。","The group found a strange stone tablet on the dead Dragonkin warrior.
+Its unusual shape resembled the recess in the pedestal on the first floor.
+They decided to try fitting it there later."
+"遺跡の廃墟に、巨大な彫像とよく似た形の、壊れた長槍が立っていた。
+その傍らの壁には、竜人の言葉が乱雑に刻まれている――
+「かつては勝利を誇り、いまは生き恥を晒す……」","A broken spear stood amid the ruins, shaped like the one on the colossal statue.
+Beside it, someone had scrawled in Dragonkin script:
+""Once we took pride in victory. Now we live in shame..."""
+"星臨者は石板を石台の窪みに差し込んだ。
+束の間の静寂のあと、巨剣が天から落ち、石台に真っ直ぐに突き刺さった。
+爆風と轟音のなか、驚くべきことに損壊していた石台は完全に修復され、起動に成功したのだった。","The Starborn fitted the tablet into the recess in the pedestal.
+After a moment's silence, a gigantic sword plunged from above and drove straight into it.
+Amid the blast and deafening roar, the damaged pedestal was miraculously restored to working order."
+"不思議な砂の流れで砂時計が動くと、目のまえの壊れた橋が修復された。
+ふたりは驚きながらも、無事に橋を渡った。","Strange sand set the hourglass in motion, restoring the broken bridge in front of them.
+Astonished, the two crossed safely."
+"突然扉が閉まり、周囲には開閉装置もない。
+テララは遠くの像を見つめ、新たな手がかりを探しはじめた。","The door suddenly shut, and there was no mechanism nearby to open it.
+Terara looked toward a distant statue and began searching for a new clue."
+"ふたりが右の部屋へ入ると、扉が閉まった。
+テララは、反対側とはまったく違い、石の輪が宙に浮いていることに気づく。
+ミィティは制御台を操作してみることにした。","When the two entered the right-hand room, the door shut behind them.
+Terara noticed that, unlike the other side, a ring of stones was floating in midair.
+Mitty decided to try the control panel."
+"はじめて谷を離れたテララには、目にするものすべてがとても新鮮だった。
+空を飛ぶ飛空船について、ルミィがテララに一通り解説した。","It was Terara's first time outside the valley, and everything was new to her.
+Lumi explained how the airships overhead worked."
+"アイオリアンの話題になると、ルミィは思わずその伝説について語りはじめた。
+それはずっとずっと昔、まだフリスが築かれるまえの物語……","At the mention of Aiolian, Lumi launched into the legend.
+The story went back a very long way, to before Fleece was founded..."
+"ルミィの話が終わるのを待ちきれず、アビィは一足先にフリスへと飛んでいった。
+一行もすぐに後を追うことにした。","Abby couldn't wait for Lumi to finish her story and flew on ahead to Fleece.
+The group decided to follow at once."
+"フリスへ向かう道中、なにかから逃げているトランゴの群れに遭遇し、
+テララの荷物が持ち去られてしまった。
+トランゴが逃げてきた方向から助けを求める声が聞こえたため、荷物探しをあと回しにして、ひとまず救助に向かう。","On the way to Fleece, the group encountered a flock of Trango fleeing something,
+and the Trango carried off Terara's belongings.
+When she heard someone calling for help from the direction they'd fled, Terara put off looking for her things and went to help."
+"星臨者たちはリリィとともに赤蠍団を撃退し、無事に行商を救出した。
+リリィは一行の顔ぶれにとても興味を持っていた。ロージア帝国の見習い騎士である彼女が特に気にかけていたのは、共通語を話せないテララだった。
+星臨者たちに連れ去られた獣人ではないかと疑ったのだ。
+幸い、事情を説明して、誤解を解くことができた。","The Starborn and the others helped Lily drive off the Red Scorpion gang and rescue the peddler.
+Lily, a knight in training from the Rosia Empire, was very curious about the group, especially Terara, who couldn't speak the Common tongue.
+She suspected Terara was a Furrian the Starborn had taken captive.
+Fortunately, they explained what had happened and cleared things up."
+"ラビンの荷物は破損し、トランゴも赤蠍団の襲撃に驚いて逃げ出してしまった。
+一行は赤蠍団の来歴について話し合い、彼らがあちこちで騒ぎを起こす、統制の緩い盗賊団であることを知った。
+テララはラビンに協力してトランゴを探し出すことにした。そして星臨者の身元をたしかめるため、リリィもすぐに捜索隊に加わった。","Rabin's cargo was damaged, and the attack had sent the Trango running.
+The group learned that the Red Scorpion gang was loosely organized and caused trouble wherever it went.
+Terara offered to help Rabin find the Trango. Lily joined the search to verify the Starborn's identity."
+"痕跡を追ってたどり着いたさきで、テララとリリィは息ぴったりに、キボに手伝ってもらうことを思いついた。
+こうして、ウルとリリィのキボ、グリファの『ハイディ』は一緒に捜索へと出発したのだった。","At the end of the trail, Terara and Lily both had the same idea: ask their Kibo for help.
+Ur and Heidi, Lily's Griffa, set off together to search."
+"星臨者はウルのそばでトランゴを見つけた。
+そこにはちょうど、獣人語を話せるアニスも居合わせていた。
+テララは荷物を取り戻すと、ルルカが調合した『トキメク言霊ノ秘薬』を飲んだが、効果はあらわれなかった。
+トランゴは相変わらず見知らぬ者についていくことを嫌がったため、アニスが道案内をし、彼らを行商のもとへ送り届けた。","The Starborn found the Trango beside Ur.
+Anais, who spoke Furrian, happened to be there as well.
+Terara retrieved the cargo and took Luruka's ""Heart-Fluttering Elixir of Magic Words,"" but it didn't work.
+The Trango still refused to follow strangers, so Anais led them back to the peddler."
+"トランゴはようやく行商ラビンのもとへと戻った。
+別れ際、アニスとテララは名乗り合い、会話のなかでアニスはひさしぶりに『ソザンカ』という名を耳にする。
+テララは芽吹の谷の外の獣人について認識を新たにした。
+夜が深まるなか、ラビンは一行を近くの風車塔へ案内し、宿を借りようと提案した。","The Trango finally returned to Peddler Rabin.
+Before parting, Anais and Terara introduced themselves, and Anais heard the name Sozanka for the first time in a long while.
+The conversation gave Terara a new perspective on Furrians outside Sprout Valley.
+As it grew late, Rabin offered to take the group to a nearby windmill tower to ask for a place to stay."
+"谷を出たテララは、外の者たちがみんな共通語を話していることに気づいた。
+言葉が通じないのはとてもつらく、シンフォーリアに教えてもらおうと考えた。","After leaving the valley, Terara realized that everyone outside spoke the Common tongue.
+Finding it hard to get by without it, she decided to ask Symphoria to teach her."
+"リリィは風車塔の下でひとり、遠くを見つめていた。
+星臨者はリリィに話しかけ、旅の目的について語り合った。この旅の果てになにが待っているのかはわからない。
+それでも歩みを止めずに、旅の目的と進むべき道を探していこうと話し合った。","Lily stood alone beneath the windmill tower, gazing into the distance.
+The Starborn joined her, and they talked about the journey. They had no idea what awaited them,
+but decided to press on and find their purpose along the way."
+"風車塔で休息をとった一行は、フリスへ出発する準備を整えた。
+行商は再び赤蠍団に遭遇することを恐れ、星臨者たちに報酬を支払って正式に護衛を依頼した。
+依頼を引き受けた一行は出発し、昨晩の話で盛り上がった。
+旅路は明るく和やかな雰囲気に包まれた。","After resting at the windmill tower, the group got ready to leave for Fleece.
+Afraid of running into the Red Scorpion gang again, the peddler hired the Starborn and the others as escorts.
+They accepted and set off, chatting about last night.
+The journey was cheerful and relaxed."
+"星臨者たちがアイオリアンに会いに行くと知った行商は、領主への紹介状を渡してくれた。
+一行は行商とリリィに別れを告げ、モーキュンに導かれて領主邸へと向かった。","When the peddler learned that the group was going to see Aiolian, he gave them a letter of introduction to Lady Helwen.
+They said goodbye to him and Lily, then followed Mokoon to Fleece Lord's Manor."
+"突如現れたキャスベルに、襲いかかられるのではないかと驚く一行。
+幸いにも、ナナチャが現れて制止し、星臨者一行を出迎えてくれた。","Cathbelle appeared so suddenly that the group feared they were about to be attacked.
+Nanacha stepped in to stop her and welcomed the Starborn and the others."
+"ナナチャはキャスベルに一行のもてなしを任せ、領主に知らせに向かった。
+一行は邸宅内でしばらく待つことになった。","Nanacha left Cathbelle to look after the guests and went to inform Lady Helwen.
+The group waited inside the manor."
+"一行は領主邸で待ちながら、ナナチャが準備したフリスのデザートを堪能した。
+しかし、テララはすこし落ち着かない様子だった。
+豪華で立派な邸宅よりも、彼女とウルは芽吹の谷の環境のほうが好きなのかもしれない……","While waiting at Fleece Lord's Manor, the group enjoyed the sweets Nanacha had prepared.
+Terara, however, looked uneasy.
+Perhaps she and Ur felt more at home in Sprout Valley than in the grand manor..."
+"一行は領主『鉄輪の貴婦人』の肖像画を見ていた。
+間近に迫った面会を思って、すくなからず緊張を覚えるのだった。","The group saw the portrait of Fleece's ruler, the ""Lady of the Iron Wheel,""
+and grew nervous at the thought of meeting her soon."
+"フリスの領主、ヤルタ・ヘルウェンは一行と面会し、金麦穂カーニバルの終わりにアイオリアンに会わせると約束する。
+そして、そのときが来るまで、しばらくフリスに滞在することを勧めた。","Lady Yata Helwen, ruler of Fleece, met with the group and promised to arrange a meeting with Aiolian at the end of the Golden Wheat Carnival.
+She suggested they stay in Fleece until then."
+"領主との面会を終えた一行は、コムギに出会った。
+コムギは一緒に市街を見て回ろうと一行を誘った。","After their audience with Lady Helwen, the group met Komugi,
+who invited them to look around the city with her."
+"コムギは一行をカルノン療養院の見学に連れて行った。
+テララは獣人の看護師アニスと再会し、芽吹の谷での生活について語り合った。
+共通語を学び、フリスに馴染むため、テララはしばらく療養院に残って手伝うことにした。","Komugi took the group to Carnon Sanatorium,
+where Terara met the Furrian nurse Anais again. They talked about life in Sprout Valley.
+Terara decided to stay and help at the sanatorium for a while so she could learn the Common tongue and get used to life in Fleece."
+"コムギは一行を冒険者ギルドへと案内し、依頼システムやキボファイトについて説明した。
+メイプルやリリィと出会った一行は、ギルドの情報ルートを把握すると、引き続き街の散策に出た。","Komugi took the group to the Adventurer Guild and explained how requests and Kibo Duel worked.
+The group met Maple and Lily, learned how to get information through the guild, and continued exploring the city."
+"尾行されていることに気づいた星臨者とシンフォーリアは、罠を張って捕まえることに。
+しかし、尾行していたのはアビィだった。
+誤解が解けたあと、一行はおなかを空かせたアビィを連れて食べものを探しに行った。","Realizing they were being followed, the Starborn and Symphoria set a trap.
+To their surprise, they caught Abby.
+Once they cleared up the misunderstanding, they took the hungry Abby to find something to eat."
+"食品店でデザートを買おうと、星臨者は大切にしていた貝殻を取り出した。
+だが、シャルル村の通貨はフリスでは受け取ってもらえなかった……","The Starborn took out a treasured seashell to pay for a dessert,
+only to learn that Fleece didn't accept Charlulu Village's currency..."
+"一行は食品店でアビィの食べものを購入し、商業許可証があればフリスで取引ができると知った。
+そのあと、保安官のシロロが慌てて駆けつけ、坑道で落盤が発生したことを知らせた。
+一行はみずから救助活動に加わり、コムギと保安官の手配でランプブラックへと向かうのだった。","The group bought food for Abby and learned that they needed a trading permit to do business in Fleece.
+Sheriff Shiroro rushed over with news of a cave-in.
+The group volunteered to help rescue the miners, and Komugi and the sheriff arranged for them to go to Lampblack."
+"ランプブラックに駆けつけた一行。
+リリィの記憶では、フリスの採鉱場で崩落が起きるなど、めったにないことだった。
+今回の地震が非常に激しかったと知り、一行も一刻もはやく採鉱場に入って救助したいと焦っていた。","The group hurried to Lampblack.
+Lily couldn't remember another collapse at a mine in Fleece.
+When they heard how powerful the earthquake had been, they were eager to get inside and rescue the miners."
+"採鉱場の入口で、ゾーエという名の鉱員が警備員と言い争っていた。
+なかに仲間の鉱員が閉じ込められていて、採鉱場内のキボが異常に暴れているというのだ……","At the mine entrance, a miner named Zoe was arguing with the guards.
+Fellow miners were trapped inside, and there were reports of Kibo rampaging in the tunnels..."
+"積み上げられた石がもろくなっている箇所を見つけた一行。
+どうやってなかへ入ろうかと思案していると、アルマロが現れて、力を貸してくれた。","The group found a loose pile of rocks in the cave-in.
+While they were working out how to get through, Almaro appeared and lent a hand."
+"採鉱場内には壮観な景色が広がっていた。
+気の立ったサピッツが、ひとりの鉱員を取り囲んでいた。","The view inside the mine was spectacular.
+Agitated Sapitz were surrounding a miner."
+"サピッツを追い払うと、鉱員見習いのオリヴァーは、
+採鉱場の奥にある足場で、鉱員のクエンティンが暴れるグランザロスを足止めしていると告げる。","After the group drove off the Sapitz, an apprentice miner named Oliver
+told them that Quentin was holding back a rampaging Granzalos on a platform deep in the mine."
+"採鉱場の奥へ向かう道中、前方に大きな門が立ち塞がっていた。
+調べてみると、開けるには鍵を見つける必要があることがわかった。","A large gate barred the way deeper into the mine.
+The group examined it and found they needed a key to open it."
+"採鉱場のそばのキャンプで、ひとりの鉱員が倒れていた。
+起こしてみると、キボに襲われて気を失っていたとわかった。
+そこへ、あのキボたちが再び姿を現した。","The group found a miner lying unconscious at a camp by the mine.
+When they woke him, he told them the Kibo had attacked him.
+Just then, the same Kibo appeared again."
+"グランザロスは異常に暴れており、クエンティンがなだめても効果がなかった。
+そこへやってきた一行に気づくと、グランザロスは襲いかかってきた。","Granzalos was rampaging, and Quentin couldn't calm it down.
+The moment it noticed the group, it attacked."
+"グランザロスをようやくおとなしくさせた一行。
+だが、調査に訪れた冒険者のふたりが、まだ見つかっていないことに気づく。
+ルミィ、リリィ、星臨者が引き続き下層を捜索し、シンフォーリアは負傷したほかの鉱員たちを連れて先に引き上げることに。","The group finally calmed Granzalos down.
+They realized that two adventurers who had come to investigate were still unaccounted for.
+Lumi, Lily, and the Starborn searched the lower levels while Symphoria led the injured miners out."
+"ルミィは目のまえの宝箱が一度も開けられていないことに気づく。
+うきうきと開けた瞬間に罠が作動した……","Lumi noticed that the treasure chest had never been opened.
+The moment she excitedly opened it, a trap went off..."
+"蘭家の村の入口には大きな門がある。
+なかに入るには、その仕掛けを解く方法を見つける必要がありそうだ。","A large gate stood at the entrance to Lan Clan Village.
+To get inside, the group would have to figure out how its mechanism worked."
+"蘭家の村には不気味な気配が満ちていた。
+そのとき、大狼ミネイヴァの声が響き、『輪廻』の力の使い方を告げたのだった。","An eerie presence hung over Lan Clan Village.
+The voice of Mineiva, the Great Wolf, rang out and showed the Starborn how to use the power of ""Reincarnation."""
+"『輪廻』の力で、星臨者は揺れる柱の下にいる幽霊の姿をはっきりと捉えた。
+ところが、幽霊のほうが先に驚いて逃げ出してしまった。","With the power of ""Reincarnation,"" the Starborn clearly saw a ghost beneath a swaying pillar.
+The ghost got a fright and ran away first."
+"謎の影を追って、一行は行き止まりへと足を踏み入れた。
+そこにも同じく宝箱がひとつあった。開けた瞬間、なんと頭上から大きな鐘が落ちてきたが、だれも怪我ひとつしていないようだ……
+もしかすると、ここの幽霊がみんなを脅かして追い払おうとしたのかもしれない。","The group followed the figure into a dead end, where they found another treasure chest.
+The moment they opened it, a giant bell dropped from above. No one seemed to be hurt.
+Perhaps the ghosts had just wanted to scare them off..."
+"『輪廻』の力を借りると、幽霊村民の姿が見えた。
+彼は悲しい過去をひとり呟いていた……","With the power of ""Reincarnation,"" the Starborn saw a ghostly villager
+muttering to himself about his sad past..."
+"『輪廻』の力を借りて、大勢の幽霊村民の姿を目の当たりにした。
+だが寒悠悠以外はだれも怖がらず、ふざけ合ってさえいた。
+すっかり怒った幽霊たちは、本気を出すつもりのようだ……","With the power of ""Reincarnation,"" the group saw a crowd of ghostly villagers.
+Only Han Youyou was frightened. The others even joked around,
+which made the ghosts angry enough to get serious..."
+"ようやく不気味な部屋を通り抜けたが、突然現れた謎の少女に驚き、寒悠悠は気絶してしまった。
+ルミィが寒悠悠の介抱を引き受け、残りの者たちはその少女を追うことにした。","Just as the group made it through the eerie room, a mysterious girl appeared and startled Han Youyou so badly that she fainted.
+Lumi stayed to look after her while the others pursued the girl."
+"蘭香子は戦闘に敗れた。
+星臨者が半分になった玉の腕輪を蘭香子に返すと、過去の記憶が星臨者の脳裏にも流れ込んできた。
+記憶のなかで星臨者が見たのは、蘭香子が父親に従ってこの地に隠遁し、家臣たちとともに辰皇帝から託された秘宝を守護してきた日々だった。","After defeating Lan Xiangzi,
+the Starborn returned half of her jade bracelet and was suddenly flooded with memories of the past.
+The Starborn saw how Lan Xiangzi had followed her father into hiding there and helped the family retainers guard the treasure entrusted to them by the Chen Emperor."
+"蘭香子は坑道を抜け出せる秘密の通路を知っていた。
+秘宝が村から失われたいま、もうこの場所に縛られる必要はない。
+星臨者はそう告げて、一緒にここを離れようと蘭香子を誘うのだった。","Lan Xiangzi knew a secret way out of the mine.
+The Starborn told her that, now that the treasure was gone,
+she was free to leave the village and could come with them."
+"フリスに着いた寒悠悠と小玉は、息をつく間もなく星臨者たちが追いかけてきていることに気づく。
+ふたりは慌てて、隠れ場所を探すことにした……","No sooner had Han Youyou and Xiaoyu reached Fleece than they realized the Starborn and company were right behind them.
+The pair hurried to find somewhere to hide..."
+"使命を果たした蘭香子は、このまま消えてしまうものと思っていた。
+ところがまさか、自分が幽霊ではなかったとは……","Lan Xiangzi thought she would disappear once she fulfilled her duty.
+She never imagined she wasn't a ghost to begin with..."
+"坑道の依頼はひとまず幕を閉じた。
+騒動を乗り越えた一行は、ようやく邸宅に戻り、老領主に報告するのだった……","The mine request was closed for the time being.
+After all the trouble, the group finally returned to the manor to report to Lady Helwen..."
+"眠りにつくと、夢のなかに謎の少女が現れた。
+彼女の誘いを受け、一行はともにフリスの夜へと足を踏み入れていくのだった……","When the group went to sleep, a mysterious girl appeared in their dreams
+and invited them out into the Fleece night..."
+"広場には大勢の者が集まっていた。
+近づいてみると、祈雲の装束をまとった少女が、街角で大道芸をしていた……","A crowd had gathered in the square.
+The group stepped closer and saw a girl in Qiyun attire performing on a street corner..."
+"声を頼りに厩舎へ駆けつけると、ペガサスのキボ、ロイレーが暴れていた。
+シャルは、「ロイレーは決してこんなふうに暴れる子ではない。きっとなにか原因があるはずだ」と説明した……","The group hurried to the stables to investigate the noise and found Royle, a Pegasus Kibo, thrashing about.
+Shalle said, ""Royle never behaves like this. Something must have set it off..."""
+"花の蜜を集めている最中、突然なんらかの力によって、星臨者は幻境へと引きずり込まれた。
+そこで、コムギらしき姿を目にしたのだが……","While gathering nectar, the Starborn was suddenly drawn into a Phantom Realm by an unknown force.
+There, the Starborn saw someone who looked like Komugi..."
+"上質なたてがみを集めるため、一行は情報を求めてメイプルを訪ねた。
+そして、ライカウモという名のキボが一行の求めるたてがみを持っていると、彼女から教わるのだった……","The group asked Maple where they could find a fine mane.
+She told them a Kibo called Striyak had exactly the kind they were looking for..."
+"異常に凶暴化したライカウモを無事に打ち倒した。
+一行はロイレーとライカウモの異変が、スーニヤに関係しているのではないかと推測する……","The group managed to defeat the frenzied Striyak.
+They suspected Sunya had something to do with the changes in both Royle and Striyak..."
+"あちこち駆け回った末、集めたさまざまなアイテムでロイレーをなだめることに成功した。
+落ち着きを取り戻したロイレーを見て、モーレンは星臨者の願いをひとつ叶えようと決めた……","After running around gathering supplies, the group used what they had collected to calm Royle.
+Seeing Royle at ease again, Morwyn decided to grant the Starborn a wish..."
+"これまでの働きに感謝し、モーレンとシャルは星臨者とシンフォーリアを夕食に招いた。
+メイメイハウスでテーブルを囲み、一行は久々にくつろいだひとときを満喫する……","To thank them for their help, Morwyn and Shalle invited the Starborn and Symphoria to dinner.
+Around the table at Mei Mei House, the group got to relax for the first time in a while..."
+"突如起きた異変が、一行の会話を遮った。
+フリスの郊外で、墜落した飛空船が猛烈な炎を上げていた……","A sudden commotion interrupted the conversation.
+Outside Fleece, flames were pouring from a crashed airship..."
+"飛空船の墜落を目撃した一行は、いちはやく救助に駆けつけた。
+しかし、現場でロージア帝国の兵士たちと衝突してしまう……","Having witnessed the airship crash, the group rushed to help.
+They clashed with Rosia Empire soldiers at the scene..."
+"飛空船の火の手がますます激しさを増すなか、アマルテイアが豪雨を降らせて炎を消し止めた。
+一行は墜落した飛空船がバルニ号であることに気づき、レイナを探そうとするが、駆けつけた帝国軍に調査を阻まれる。
+帝国軍は、バルニ号はアイオリアンに撃墜されたのだと主張する。
+コムギはひとまず街に戻って状況を報告することにするが、ルビーナがこっそり残骸に近づいていることに気づいた一行は、すぐさまそのあとを追うことに。","As the airship fire grew fiercer, Amalteia brought down a torrent of rain that put out the flames.
+The group realized the crashed airship was the Barni and tried to find Reina, but the imperial army arrived and blocked their investigation.
+The imperial army claimed Aiolian had shot the Barni down.
+Komugi decided to return to the city to report what had happened. The others spotted Ruby sneaking toward the wreckage and went after her."
+"隠れ場所を見破られ、逃走しようとするルビーナだったが、
+一行が以前見かけた祈雲の少女――源千代に行く手を阻まれてしまう。","With her hiding place discovered, Ruby tried to escape.
+Minamoto Chiyo, the girl from Qiyun the group had seen earlier, blocked her path."
+"源千代の協力で、ルビーナを捕らえた一行は、彼女が懸賞金1千万ユニの指名手配犯だと知った。
+今回の事故について、なにか知っているようだが……","With Minamoto Chiyo's help, the party captured Ruby. Only then did they learn she was wanted for a bounty of ten million Uni.
+She seemed to know something about the accident..."
+"ルビーナの情報から、この飛空船墜落事件が見た目ほど単純ではないと気づいた一行。
+再び残骸へと向かい、手がかりを集めて事件の裏にある真相を解き明かそうとするが……","What Ruby told the group made them realize there was more to the crash than met the eye.
+They returned to the wreck to gather clues and find out what had really happened..."
+"邪魔なロージアの兵士を打ち倒した一行。
+駆けつけた増援をまえに、ひとまず撤退して作戦を立て直すことにした……","The group defeated the Rosia soldiers in their way.
+When reinforcements arrived, they withdrew to regroup..."
+"領主邸に戻った一行は、これまでに集めた手がかりをもとに推理を巡らせた。
+謎に包まれていた真相が、次第に明らかになっていく――
+どうやらすべては、ロージア帝国の陰謀だったようだ……","Back at Fleece Lord's Manor, the group pieced together the clues.
+The truth slowly came into focus:
+it appeared to be a plot by the Rosia Empire..."
+"一行がハーベストホールへ向かうと、入口でちょうどなかから出てきたモーレンとシャルに出くわした。
+シンフォーリアはどうやら、かなり前から彼らと関わりがあったようで……","The group reached the Hall of Plenty just as Morwyn and Shalle were coming out.
+It seemed Symphoria had known them for a long time..."
+"行く手に、奇妙な石碑があった。表面には辰王朝の文字が落書きされている。
+詳しく調べていると檻が落ちてきて、一行は閉じ込められてしまった。","The group found a strange stone monument with Chen Dynasty writing scrawled across it.
+As they took a closer look, a cage dropped and trapped them."
+"メイメイハウスでシャルと偶然出会い、彼女が朝から店で食事をしていることに気づいた。
+店主のフェデリカによれば、シャルはアヴァリアンへ帰るまえに、フリスの美食を味わい尽くしたいのだという。
+ランチ用の食材が尽きると、シャルは恥ずかしそうに店を飛び出し、星臨者はそのあとを追った。","The Starborn ran into Shalle at Mei Mei House and learned she'd been eating there since morning.
+The owner, Federica, explained that Shalle wanted to try all the food Fleece had to offer before returning to Averian.
+When the restaurant ran out of lunch ingredients, an embarrassed Shalle hurried out, and the Starborn followed her."
+"シャルは、騎士団ではだれかを助けているうちに、食堂で食べ損ねることがよくあると打ち明けた。
+星臨者はいっそ彼女に料理を覚えるよう提案した。
+一度も料理をしたことのないシャルは、調理器具を壊さないかと心配したが、最後には勇気を出して挑戦してみることにした。","Shalle admitted that back with the knights, she often missed meals at the mess hall because she was busy helping others.
+The Starborn suggested she learn to cook.
+Shalle had never cooked before and worried about breaking the utensils, but she worked up the courage to try."
+"『農園』に戻り、もっとも簡単な潤いトマトのオムレツから教えることにした。
+リリカも手伝いに駆けつけ、とびきり新鮮な食材の用意を引き受けてくれた。
+こうして、一品目の潤いトマトのオムレツから料理の特訓がはじまった。","Back at the Farm, the Starborn decided to start with the simplest dish: a Juicy Tomato Omelet.
+Lilica came to help and supplied especially fresh ingredients.
+Their cooking lesson began with the omelet."
+"星臨者の腕前を、シャルは絶賛した。
+リリカがつきっきりで指導するなか、シャルはあたふたしながらも炒め、材料を加え、味付けをして、ついにはじめての潤いトマトのオムレツを完成させた。","Shalle praised the Starborn's cooking.
+With Lilica guiding her every step of the way, Shalle hurried to stir, add the ingredients, and season the dish. At last, she finished her first Juicy Tomato Omelet."
+"シャルはできあがった潤いトマトのオムレツを星臨者に差し出し、味見してもらった。
+ひと口食べてみると、味付けは薄く、火の通りもすこし甘かったが、手順に間違いはなかった。
+星臨者は、適切なレシピに沿って真面目に練習すれば、きっと料理を作れるようになるはずだと励ました。","Shalle offered the Starborn a taste of her Juicy Tomato Omelet.
+It was lightly seasoned and slightly undercooked, but she'd followed the steps correctly.
+The Starborn assured her that with a good recipe and practice, she'd be able to cook."
+"星臨者はシャルの飲み込みのはやさを褒めた。
+そろそろ本格的にフリスの料理の道を学ぶときだ。
+リリカはすでにノートを用意し、シャルもしっかりついていこうと決心していた。
+あとは、星臨者の計画を待つばかりだった。","The Starborn praised Shalle for learning quickly.
+It was time to study Fleece cooking in earnest.
+Lilica had a notebook ready, and Shalle was determined to keep up.
+They waited to hear the Starborn's plan."
+"ふたりは街で合流し、今日の予定を立てた。
+まずはメイメイハウスで名物料理を教わり、つぎにシャインキャンディショップでペペアメの秘伝のレシピを尋ねる。
+最後に農場で郷土料理の作り方を聞くことにした。","The two met in town and planned their day.
+They would learn a specialty at Mei Mei House, ask for the secret Pepe Candy recipe at Shine's Candy Shop,
+and finally ask about local dishes at the Farm."
+"リリカの手紙ですでにふたりの用件を知っていたフェデリカは、快く引き受けた。
+シャルがよく食べる濃厚トマトパスタから教えることにし、注釈がびっしり書き込まれた詳しいレシピを取り出す。
+そして、食べてくれる客に喜んでもらうためなら、これくらいの手間をかけるのは当然だとシャルに伝えた。","Federica already knew why they'd come from Lilica's letter and was happy to help.
+She pulled out a heavily annotated recipe for Rich Tomato Pasta, Shalle's usual order,
+and told her the effort was worth it to make her customers happy."
+"シャインはシャルに伝えた。
+ペペアメに秘訣などなく、しょせんはペペと砂糖のふたつの味にすぎない。本当の秘訣とは、あらゆるおいしいものを味わい尽くすことだ、と。
+そして店の試食セットを全種類まとめて贈ると、すべてのペペアメを食べ尽くしてこそ、ペペアメのおいしさを理解できるのだと語った。","Shine told Shalle
+that Pepe Candy was simply Pepe and sugar. The real secret was to taste every good thing she could get her hands on.
+He gave her a sampler of every candy in the shop and said that once she'd tried them all, she'd understand what made Pepe Candy so delicious."
+"農場に着いたふたりは、小さな女の子マッシマに出会った。
+マッシマはマウロおじいさんの作るペペのパスタが一番おいしいと言う。
+あいにくおじいさんは留守だったが、マッシマはおじいさんが残していったレシピノートを取りに行ってくれた。","At the Farm, the two met a little girl named Massima.
+She said Grandpa Mauro made the best Pepe pasta.
+He was away, but he'd left his recipe notebook, so Massima went to fetch it."
+"マッシマはマウロおじいさんのノートを持ってきてシャルに渡した。
+彼女はシャルの耳元でこっそりお願いを囁き、シャルならきっとできると告げた。
+シャルはマッシマと約束を交わした。","Massima gave Shalle Grandpa Mauro's notebook.
+She whispered a favor in her ear and told her she was sure Shalle could do it.
+Shalle and Massima made a promise."
+"シャルは新しい料理を完成させたものの、なかなか口をつけられずにいた。
+勇気を出して一口味見すると、やはりなにかがおかしい。","Shalle finished her new dish but hesitated to taste it.
+When she finally tried a bite, something was still off."
+"店主たちは、まだなにか秘訣を隠しているのかもしれない。
+ふたりは、あらためて時間を作り、それぞれの店へ教えを請いに行くことにした。","The two wondered if the shopkeepers had left out some secrets.
+They decided to make time to visit the shops again and ask for more advice."
+"シャルには、自分の作り方のなにが悪かったのかがわからなかった。
+星臨者は悩むより直接聞いたほうがいいと告げ、ふたりはすぐに出発するのだった。","Shalle couldn't work out what had gone wrong with her cooking.
+The Starborn suggested they go back and ask directly, so they set off at once."
+"メイメイハウスに戻ると、ちょうど美食評論家のレックスが脅しをかけているところに出くわした。
+金を払って帝国最大の美食月刊誌に掲載されるか、さもなくば彼に酷評を書かれるか。
+フェデリカはきっぱりと拒絶し、シャルもその卑劣な行いを真っ向から非難した。","Back at Mei Mei House, the pair found the food critic Rex threatening Federica.
+She could pay to be featured in the empire's biggest monthly food magazine or face a scathing review.
+Federica refused outright, and Shalle condemned Rex's behavior to his face."
+"ふたりはレックスに追いつき、評論など名ばかりで、ただの恐喝にすぎないと突きつけた。
+だがレックスは意に介する様子もなく、捨て台詞を吐いて立ち去った。
+この一件には裏がありそうだ。シャルと相談し、ほかにも恐喝を受けた者がいないか聞いて回ることにした。","They caught up to Rex and called his food criticism what it was: extortion.
+Rex brushed them off, threw out a parting remark, and left.
+Sensing there was more to it, Shalle and the Starborn decided to ask around for other victims."
+"シャインもレックスに恐喝されていた。
+しかも、材料が粗悪で不衛生だというデマを流すとまで脅されていたという。
+シャインの怒りは収まらず、シャルも憤慨していた。
+星臨者とシャルはレックスに立ち向かおうと決意する。","Rex had threatened Shine too.
+He had said he'd spread lies about the candy shop using poor-quality ingredients and being unsanitary.
+Shine was still furious, and Shalle was just as angry.
+The Starborn and Shalle resolved to stand up to Rex."
+"ふたりは、レックスが原稿を送るまえに彼を止めることにした。
+取引相手がロージア帝国の出版社だと聞き出すと、シャルとともにゴヤード商会へ向かい、その行方を追った。
+星臨者はハーベストバレーでレックスの行く手を阻んだ。企みがばれたと知ったレックスは、雇っていた赤蠍団を呼び出し、痛い目を見せてやると言い放つ。","The two decided to stop Rex before he sent off his article.
+When they learned he was dealing with a publisher in the Rosia Empire, they went to the Goyard Trading Company to track him down.
+The Starborn cut Rex off in Harvest Valley. Realizing they'd uncovered his scheme, Rex called in the Red Scorpion members he'd hired and threatened to make the pair pay."
+"赤蠍団を撃破すると、レックスは今度は手下ですら手に負えない大型キボを放った。
+シャルは危険を顧みず星臨者を庇うように前に立ち、最後には全員伏せるよう一喝し、おとなしく捕まるよう命じたのだった。","After the gang was defeated, Rex let loose a large Kibo that even his own men couldn't control.
+Shalle stepped in front of the Starborn without regard for her own safety. Finally, she ordered everyone to get down and surrender."
+"ナナチャはフリスの市場を守ってくれたことに感謝し、領主にも注意を促すと述べた。
+そして、必要なことがあれば遠慮なく言ってほしいと申し出た。
+星臨者はその言葉に甘えて、ナナチャに希望を伝えた。","Nanacha thanked the pair for protecting Fleece's market and said she'd bring the matter to Lady Helwen's attention.
+When she offered to help in return,
+the Starborn took the opportunity to ask a favor."
+"シャルの料理の腕前を試すときがついにやってきた。
+シャルはメイメイハウスの入口で、躊躇っているようだった……","It was finally time to put Shalle's cooking to the test.
+She hesitated at the entrance to Mei Mei House..."
+"メイメイハウスがシャルのために貸し切られ、「シャルの手料理をみんなに味わってもらう」という約束を果たすべく、一行は料理の手伝いに集まった。
+みんなのアドバイスを受けながら、シャルは次々と料理を出し、称賛を浴びた。
+星臨者はその味からシャルの料理の腕の上達を感じた。
+そして、この料理が格別においしいのは、食べてくれる者を喜ばせたいという思いが込められているからだと、彼女に伝えるのだった。","Mei Mei House was reserved for Shalle, and everyone gathered to help her keep the promise that everyone would get to try her cooking.
+With their advice, she served dish after dish to plenty of praise.
+The Starborn tasted how far she'd come
+and told her what made the meal so good: she'd cooked to make the people eating it happy."
+"星臨者はエヴァーガーデンへ向かい、療養中のアビィを見舞った。
+メーツァは、アズドラーンの血脈のおかげでアビィの回復ははやいものの、寂しがっているのでだれかがそばにいる必要があると説明した。
+そして星臨者に、アビィと一緒に3つのリハビリ訓練――たくさん運動し、よく食べよく飲み、ぐっすり眠ること――をやり遂げてほしいと頼むのだった。","The Starborn visited Abby at the Garden of Evergreen.
+Metsa explained that Abby's Drazure blood helped her heal quickly, but she was lonely and needed company.
+Metsa asked the Starborn to help with three parts of her recovery: plenty of exercise, plenty to eat and drink, and a good night's sleep."
+"星臨者が見つけたとき、アビィはキラキラのキボを追いかけていた。
+たくさん運動してはやく回復できるよう、星臨者はまず彼女とかくれんぼをして遊ぶことにした。","When the Starborn found Abby, she was chasing after a shiny Kibo.
+They decided to start with hide-and-seek to help her get enough exercise to recover."
+"アビィは星臨者をかくれんぼにぴったりな森へ連れていき、自分はかくれんぼが得意だと自信満々に言った。
+そして数を数え、隠れた星臨者を見つけようと意気込んだ。","Abby led the Starborn to a forest perfect for hide-and-seek. She declared she was great at the game
+and started counting, ready to find the Starborn."
+"星臨者はすぐに、隠れていたアビィを見つけた。
+おしゃべりをしていると、アビィは近くのキャバードに気を取られた。
+友達になるために、葉をかじるのを我慢したが、それでもキャバードを驚かせて逃げられてしまった。","The Starborn quickly found Abby in her hiding place.
+As they talked, a nearby Cabbird caught her attention.
+She wanted to make friends and resisted the urge to nibble its leaves, but she still startled it and it ran off."
+"星臨者はラルにアビィのリハビリ訓練の教官を依頼した。
+アビィはラルのフィンヴォルフのことも教官だと思い込んでいた。
+訓練中、アビィは外見に似合わぬ驚異的な力を発揮した。","The Starborn asked Ral to coach Abby through her recovery exercises.
+Abby took Ral's Luporime for another instructor.
+During training, she proved far stronger than she looked."
+"フィンヴォルフに追いついたアビィは、一緒に遊んだり撫でたりしようとした。
+しかし、竜人の威圧感のせいでフィンヴォルフはすっかり怯え、固まってしまう。
+アビィは落ち込み、あのモフモフの大きなやつは臆病者だと思うのだった。","Abby caught up with the Luporime and tried to play with it and pet it,
+but her imposing Dragonkin presence made it freeze in fear.
+Disappointed, Abby decided the big fluffy thing was a scaredy-cat."
+"アビィは引き続きラルに挑もうとした。
+しかし、ラルは彼女の「全力を出す」という言葉に驚き、すぐさま訓練は完了したと宣言した。
+運動しておなかを空かせたアビィを連れて、星臨者は食事に向かった。","Abby wanted another go at Ral,
+but when she said she'd use her full strength, he hurriedly declared the training over.
+Having worked up an appetite, Abby went to eat with the Starborn."
+"星臨者とアビィはルマたちから手厚いもてなしを受けた。
+チルルが贈った魚の木彫りを、アビィは食べものと勘違いしてひと口で飲み込んでしまう。
+ルルカが持ってきた『特製薬膳料理』も、アビィは訓練の一環だと受け止めた。","Luma and the others welcomed the Starborn and Abby.
+Chilul gave Abby a wooden carving of a fish, which she mistook for food and swallowed in one bite.
+When Luruka brought out her ""special medicinal dish,"" Abby took it as another part of her training."
+"みんなで食事をしていると、アビィは食べものを分け合おうとし、テララに励まされて独特な分け方を提案した。
+『特製薬膳料理』はテララに譲り、炙り肉は自分が食べるというのだ。
+一同の驚いた表情を見て、アビィは自分がみんなの分まで食べてしまったことに気づいた。自責の念に駆られた彼女は、もっとおいしいものを探してみんなにおすそ分けすることにした。","Over dinner, Abby offered to share her food. Encouraged by Terara, she proposed a split of her own:
+Terara could have the ""special medicinal dish,"" and Abby would eat the roast meat.
+From everyone's astonished faces, Abby realized she'd eaten their share too. Feeling guilty, she set off to find something even tastier to share."
+"星臨者はアビィにさまざまな果実や鉱物の見分け方を教え、変なものをむやみに食べないよう注意した。
+アビィは鉱石をひと口かじり、この『サクサクのデザート』をとても気に入った。","The Starborn taught Abby to tell different fruits and minerals apart and warned her against eating strange things.
+Abby took a bite of ore and took quite a liking to the ""crunchy dessert."""
+"アビィはキラキラの鉱石を見つけ、故郷ロースランサの鉱石や、ひとりで遊んでいたころのことを思い出した。
+星臨者は彼女を慰めると、シャルル村へと連れて帰るのだった。","Abby found a shiny piece of ore that reminded her of Lors Lains and the days when she played alone there.
+The Starborn comforted her and took her back to Charlulu Village."
+アビィとともに、ルマから肉の煮込みの作り方を教わった星臨者は、アビィが喜びそうな肉たっぷりのシンゲツイモの煮込みを作って、みんなを食事に招待することにした。,"Abby and the Starborn learned how to make stew from Luma. The Starborn made ""Extra-Meaty New Moon Potato Stew, House Special,"" a dish Abby was likely to love, and decided to invite everyone to eat."
+"アビィは勇気を振り絞ってルルカの栄養スープを飲み干し、『よく食べてよく飲む』訓練を完了した。
+アビィはみんなと一緒に過ごすひとときをとても大切に思っていたが、押し寄せる眠気にはあらがえなかった。","Abby worked up the courage to finish Luruka's nutritious soup, completing her task to ""eat and drink well.""
+She treasured the time she spent with everyone, but she couldn't keep her eyes open much longer."
+"眠りにつく直前、アビィは『キラキラ冒険記』の物語を思い出した――
+ほかと違う小さな竜が、自分を怖がらない友達を探す物語だ。物語の小さな竜が答えを見つけられるのか、アビィにはわからなかった。
+しかし星臨者は、だれもが自分の答えを見つけられるとアビィに伝えた。
+その言葉に、アビィは安心して眠りについた。","Before falling asleep, Abby remembered ""The Shiny Adventure,""
+the story of a little dragon who was different and wanted friends who wouldn't be afraid. Abby wondered if the dragon would ever find an answer.
+The Starborn told her that everyone could find their own answer,
+and she drifted off, reassured."
+"夢のなかの森で、イタズラなキボが星臨者を探すアビィの行く手を阻んだ。
+アビィはそれをかくれんぼの邪魔をする悪い子だと思い、打ち倒した。","In the dream forest, a mischievous Kibo blocked Abby's path as she searched for the Starborn.
+Thinking it was a meanie trying to ruin hide-and-seek, she defeated it."
+"アビィはルマとチルルに星臨者の行方を尋ねたが、ふたりは星臨者を見ていなかった。
+夢のなかのルマとチルルが、アビィがみんなの料理まで食べてしまったことや、魚の木彫りをひと口で飲み込んでしまったことを何気ない笑い話にすると、アビィは自責の念に駆られてしまった。
+耳元には、悪い子だと責め立てる声がかすかに響いていた。","Abby asked Luma and Chilul where the Starborn was, but neither had seen them.
+When the dream versions of Luma and Chilul laughed about Abby eating everyone's dinner and swallowing the wooden fish, she felt awful.
+A faint voice whispered in her ear that she was a bad kid."
+"アビィはラルとフィンヴォルフに星臨者の行方を尋ねたが、フィンヴォルフは相変わらず彼女を怖がっていた。
+声が囁いた。みんなアビィを怖がっているのだと。
+アビィは、自分は本当に悪い子なのではないかと疑いはじめた。","Abby asked Ral and the Luporime where the Starborn was, but the Luporime was still afraid of her.
+The voice whispered that everyone was scared of her.
+Abby began to wonder if she really was a bad kid."
+"アビィはテララとルルカに星臨者の行方を尋ねた。
+しかし、星臨者はシャルル村を去り、彼女のもとから離れていくと、再び声が囁いた。
+星臨者がいなくなるのを恐れたアビィは「言うことを聞くから」と必死に訴える。","Abby asked Terara and Luruka where the Starborn was.
+The voice whispered again that the Starborn was leaving Charlulu Village and leaving her behind.
+Afraid of losing the Starborn, Abby desperately promised to do as she was told."
+"夢のなかで、アビィはいくつもの過去を思い出していた。
+エルフやアズドラーンと一緒に凶獣を討伐したかったのに、これは子どもの遊びではないと諭されたこともあった。
+囁き声は、アビィが役に立たない子どもだと非難する。","In her dream, Abby revisited moments from her past.
+She remembered wanting to fight fiendbeasts alongside the Elves and the Drazure, only to be told it was no game for children.
+The whispering voice called her a useless child."
+"アビィはシンフォーリアと一緒にルダリスに立ち向かおうとした。
+しかし、ルミィが言うことを聞いておとなしく傷を治すよう諭した。
+大きな危機を前に、アビィは役に立てない自分を責めた。囁き声は、アビィの弱さを非難した。","Abby had wanted to face Rudalis alongside Symphoria,
+but Lumi told her to listen and rest until her wounds healed.
+Abby blamed herself for being unable to help in the crisis, and the voice called her weak."
+"アビィはメーツァに恩返しをしたいと思った。
+しかし、メーツァは留守番をしてしっかり休むよう言い残した。
+アビィはますます自分のことを疑うようになり、自分を役に立たない嫌われ者だと思い込んでしまった。
+そんなアビィに、よく知る声が告げた――「わたしはあなた」。
+夢のなかのアビィはその心の隙に付け入り、彼女を夢の森の奥深くへと導いて、「いい子」になるよう誘う。","Abby wanted to repay Metsa's kindness,
+but Metsa told her to stay behind and get plenty of rest.
+Abby doubted herself more and more, convinced that she was useless and nobody liked her.
+Then the familiar voice said, ""I am you.""
+Abby's dream double took advantage of her doubts, lured her deeper into the forest, and invited her to become a ""good girl."""
+"アビィは夢の果てで『夢のなかのアビィ』に出会った。
+アビィが惑わされ、意識が夢の奥深くへと沈みかけたそのとき、星臨者の呼びかけがまばゆい光となって夢を照らし、彼女を目覚めさせた。
+かくれんぼをしたときのことを思い出したアビィは、星臨者ならきっと自分を見つけてくれると信じていた。","At the far end of the dream, Abby met her dream double.
+Just as Abby was losing herself and sinking deeper into the dream, the Starborn's call lit it up and woke her.
+Remembering their game of hide-and-seek, she trusted that the Starborn would find her."
+"悪夢から目を覚ましたアビィは、自分が悪い子なのではないかと不安がっていた。
+星臨者は、アビィはいい子にならなくていい、自分らしくいればそれで十分だと伝えた。
+自分らしくいるときのアビィの笑顔が、一番キラキラしているのだから。
+こうして、最後のリハビリ訓練『いい夢を見る』も完了したのだった。","After waking from the nightmare, Abby worried she might be a bad girl.
+The Starborn told her that being herself was enough:
+her smile shone brightest when she was simply Abby.
+And with that, she completed the last part of her recovery: ""have a good dream."""
+"アビィはメーツァに、回復したというよい知らせを伝えた。
+リハビリを通して、さまざまな友達との接し方を学び、ほかとは違う自分の一面も受け入れた。
+そして、夢のなかで自分の『ピカピカ』を見つけたと、誇らしげに語るのだった。","Abby told Metsa she'd recovered.
+She had learned how to get along with different friends and accept the things that made her different too.
+She proudly said she'd found her own ""shiny"" in the dream."
+"アビィは星臨者をカルマーナ湖畔へ連れていく。
+そして、ずっと一緒にいられるようにと願いを込めて、ピカピカ光るプレゼントを贈った。","Abby took the Starborn to the shore of Lake Kalamana
+and gave them a shiny present, hoping they'd always stay by her side."
+"遊び疲れたアビィは星臨者のそばで眠りに落ちる。
+寝言を呟くアビィに、星臨者はかくれんぼのときは必ずアビィを見つけ出し、もう二度とひとりぼっちにはしないと約束した。","Tired from playing, Abby fell asleep beside the Starborn
+and began to talk in her sleep. The Starborn promised to always find her in hide-and-seek and never leave her alone again."
+"星臨者は冒険者ギルドで、見覚えのあるしっぽを生やした女性を見かけた。
+その女性はどう見ても小玉が化けた姿だった。ただ依頼を出すだけなのに、なぜわざわざほかのだれかの姿に変装する必要があるのだろうか？
+好奇心から、星臨者は思わず、立ち去る小玉のあとを追うのだった。","At the Adventurer Guild, the Starborn spotted a woman with a familiar tail.
+It was clearly Xiaoyu in disguise. Curious why she'd take someone else's form just to post a request,
+the Starborn followed her out."
+"星臨者は街の外で小玉を見つけた。問い詰めると、小玉は依頼を出した目的を打ち明けた――
+それは、彼女の旧友と、ある関所にまつわる過去の出来事に関わるものだった。","The Starborn found Xiaoyu outside the city and asked her what she was doing. She explained that her request
+concerned an old friend and something that had happened at a mountain pass long ago."
+"小玉がまだ幼い狐だったころ、『灶娘』という旧友がいた。
+灶娘の話によると、彼女は五十朔前、『居峡関』という関所で想い人とともに防衛にあたっていたという。
+しかし、その想い人のことを口にするたび、灶娘は悲しげな表情を浮かべるのだった。","When Xiaoyu was a young fox, she had a friend named ""Zaoniang.""
+Zaoniang had defended ""Juxia Pass"" alongside her beloved fifty cycles earlier.
+But every time she spoke of that person, she looked sad."
+"「……最初からこの縁を結ばなければよかったのに」
+灶娘の嘆きを聞いた小玉は、居峡関を見つけ出し、その悲しみの源を突き止めようと決心した。
+星臨者も同行し、ともに居峡関の秘密を探ることにしたのだった。","""...I wish I'd never tied that bond in the first place.""
+Hearing Zaoniang's lament, Xiaoyu decided to find Juxia Pass and learn what had caused her grief.
+The Starborn joined her to uncover the pass's secrets."
+"居峡関はかつて、凶獣に対抗する辰王朝の陣地を支えた、後方支援の要地だった。
+居峡関について知るため、星臨者と小玉はフリスの南方にある壬陽関を訪れ、情報を集めるのだった。","Juxia Pass had once been a vital supply point for the Chen Dynasty's defense against the fiendbeasts.
+To learn more about it, the Starborn and Xiaoyu went to Renyang Pass, south of Fleece."
+"壬陽関の守備兵の話では、居峡関はとうの昔に凶獣の攻撃で完全に破壊され、地下に沈んでしまったという。
+それでも、そこへ入る道を知る年寄りがいるらしい。
+居峡関が危機に陥ったときの生存者であるその老いた庭師は、いまはフリスに住んでいるそうだ。","The Renyang Pass guards said fiendbeasts had destroyed Juxia Pass long ago and it had sunk underground.
+But there was still an old man who knew a way inside.
+The elderly gardener had survived the fall of Juxia Pass and now lived in Fleece."
+"星臨者と小玉は、フリスで老庭師を見つけた。
+ポールというその老人は、かつて居峡関で危険に遭い、相棒のキボに助けられて生還したという。
+ふたりの決意を見て、彼は関所へ入る道を教えてくれた。","The Starborn and Xiaoyu found the elderly gardener, Paul, in Fleece.
+He'd survived a disaster at Juxia Pass thanks to his Kibo companion.
+Seeing how determined they were, he showed them how to enter the pass."
+"かつての居峡関は、いまや一面の廃墟だった。
+縁の糸もほとんど見えないが、ふたりは最後まで調べ、できる限りのことをしようと決めた。","Juxia Pass lay in ruins.
+There was scarcely a thread of fate to be seen, but the two decided to search the whole place and do what they could."
+"星臨者は、灶娘の錦箱と同じ模様の古い箱を見つけた。
+小玉はそれに悪縁が纏わりついていることに気づいた。
+星臨者に励まされた小玉は、法術を使って迷界の幻境を生み出し、悪縁の因果を探ろうと決意した。
+しかし幻境は突如として広がり、ふたりをそのなかへと巻き込んでしまうのだった。","The Starborn found an old box with the same pattern as Zaoniang's brocade box.
+Xiaoyu sensed ill fate clinging to it.
+Encouraged by the Starborn, she used her magic to conjure a vision of the Lost Realm and trace the ill fate to its source.
+But the vision suddenly spread and swallowed them both."
+"迷界の幻境のなかで、星臨者はなんと過去の居峡関へと戻ってしまった。
+そこで小玉とははぐれたものの、ひとりの屈強な兵士に着任の報告に来た新兵だと勘違いされ、要塞のなかへと案内されるのだった。","The Lost Realm took the Starborn back to Juxia Pass as it had been in the past.
+Separated from Xiaoyu, the Starborn was mistaken for a new recruit reporting for duty and led into the fort by a burly soldier."
+"屈強な兵士はみずから『大教官』と名乗る、新兵たちの指導役だった。
+訓示のあと、教官は新兵たちに訓練を開始させた。","The burly soldier introduced himself as the ""Grand Instructor,"" the officer in charge of the recruits.
+After briefing them, he sent them off to train."
+"訓練を終え、星臨者は大教官に認められた。
+居峡関の駐屯兵には、最も強い者を巨侠……『大英雄』と呼ぶ伝統がある。
+いまや星臨者こそが、新たな『大英雄』の有力候補になっていた。","After training, the Starborn earned the Grand Instructor's approval.
+The troops at Juxia Pass traditionally called their strongest fighter the ""Great Hero,""
+and the Starborn was now a strong contender for the title."
+"星臨者と小玉は無事に合流した。
+小玉は説話集で得た知識から、灶娘が悲しんでいるのは想い人に真心を裏切られたからだと推測した。
+灶娘を助けるため、小玉はなんとかしてこの縁をかき乱そうと決心した。","The Starborn and Xiaoyu found each other again.
+Drawing on the stories she'd read, Xiaoyu guessed that Zaoniang's beloved had betrayed her.
+To help Zaoniang, she decided to find a way to disrupt their bond."
+"居峡関で、星臨者は郭小宝という名の新兵と知り合った。
+郭小宝は素朴で善良だが、すこし食いしん坊だった。
+郭小宝の提案で、ふたりは腹の足しになる食べものを探しに、炊事場へ向かうことにした。","At Juxia Pass, the Starborn met a recruit named Guo Xiaobao.
+He was honest and kind, with a weakness for food.
+At his suggestion, the two headed to the kitchen to find a bite to eat."
+"厨房で、ふたりはいい香りのする箱入りのお菓子を見つけた……
+星臨者は、これが小玉の言っていたお菓子だと気づいた。","In the kitchen, they found a box of sweets that smelled delicious.
+The Starborn realized these were the ones Xiaoyu had mentioned."
+"桃花餅を盗もうとしていた郭小宝は、駆けつけた灶娘に現場を押さえられてしまった。
+同じころ、小玉も急いで炊事場へやってきた。
+ふたりの出会いを阻止しようと、小玉はとっさに手を打ったが……どうやら逆効果だったようだ。","Zaoniang caught Guo Xiaobao trying to steal the peach blossom cakes.
+Xiaoyu rushed to the kitchen
+and improvised a way to keep the two from meeting, but it seemed to have the opposite effect."
+"この騒動はふたりの縁を断つどころか、かえってふたりを引き合わせてしまった。
+だが……灶娘が将来想いを寄せる相手は十中八九、この『郭小宝』という新兵だとわかった以上、まだチャンスはある。","Instead of breaking their bond, the incident brought them together.
+Still, now that Xiaoyu and the Starborn knew the recruit ""Guo Xiaobao"" was almost certainly the man Zaoniang would fall for, they had another chance."
+"夜の天幕で、星臨者は再び郭小宝と会った。
+どう見ても、心優しく素朴な青年だ。こんな者が、なにをして未来の灶娘を悲しませたのだろう？","The Starborn met Guo Xiaobao again in the tent that night.
+He seemed like a kind, straightforward young man. What could he have done to cause Zaoniang so much grief later?"
+"深夜、星臨者は小玉に起こされた……
+彼女は、郭小宝がこっそり外出し、桃の木の話をしていたことに気づいたのだ。
+郭小宝が灶娘に告白するつもりではないかと疑った小玉は、星臨者を引っ張って急いで阻止に向かうのだった。","Xiaoyu woke the Starborn late at night.
+She'd noticed Guo Xiaobao sneaking out and heard him mention a peach tree.
+Suspecting he was about to confess his love to Zaoniang, she dragged the Starborn along to stop him."
+"灶娘の桃花餅の埋め合わせをしようと、郭小宝は夜中に桃の木へ体当たりして桃の花を採っていた。
+そこで思いがけず、傷ついたキボの小桃を見つけるのだった。","To make up for Zaoniang's peach blossom cakes, Guo Xiaobao rammed a peach tree late at night to gather blossoms.
+To his surprise, he found Xiaotao, an injured Kibo."
+"厨房に足を踏み入れた途端、小宝は派手に転んでしまった。
+桃の花びらが宙に舞い、努力は水の泡になったかに見えたが、この醜態が、ふたりの心を通わせるきっかけとなった。
+そばでこっそり様子をうかがっていた小玉はなにかを察したように、寂しげに厨房をあとにする。","The moment Xiaobao stepped into the kitchen, he took a spectacular tumble.
+Peach petals flew everywhere and all his effort seemed wasted, but the mishap brought the two closer.
+Xiaoyu had been watching quietly nearby. She seemed to realize something and left the kitchen looking sad."
+"郭小宝と灶娘は深い縁で結ばれた、天が定めたお似合いのふたり。
+そんなふたりの良縁を悪縁に変えてしまうきっかけは……ひとつしかあり得ない。
+しかし、それは小玉にとって、もっとも受け入れたくない真実でもあった。","Guo Xiaobao and Zaoniang shared a deep bond and had always been a match made in heaven.
+Only one thing could have turned their good bond into ill fate,
+and it was the truth Xiaoyu least wanted to accept."
+"目を覚ますと、なんとすでに大雪が降りしきっていた。
+小玉の姿はどこにもなく、星臨者はやむなく衛兵の案内に従い、点将台へ訓練に向かった。","The Starborn woke to find heavy snow falling.
+With Xiaoyu nowhere in sight, they followed a guard's directions to the training ground."
+"一夜のうちに、迷界の幻境ではすでに半朔が過ぎたようだ。
+星臨者は教官の指示で、新兵たちの訓練を取り仕切った。","In the Lost Realm, half a cycle seemed to have passed in a single night.
+At the instructor's orders, the Starborn took charge of the recruits' training."
+"半朔が過ぎ、新兵たちはいくらか成長したものの、依然として『大英雄』たる星臨者の敵ではなかった。
+訓練が終わると、教官は前線からの急な軍令で呼び出されていった。
+どうやら、戦はすでに目前に迫っているようだ……","The recruits had improved over half a cycle, but they were still no match for the Starborn, their ""Great Hero.""
+When training ended, urgent orders from the front called the instructor away.
+The fighting seemed about to begin..."
+"講武台で、星臨者は兵士に化けた小玉と合流した。
+彼女はもう立ち直っているようだ。
+いまは、小宝と灶娘の様子をたしかめなければならない。","At the drill platform, the Starborn met up with Xiaoyu, who was disguised as a soldier
+and seemed to have recovered from her earlier dejection.
+Now they needed to find out how Xiaobao and Zaoniang were doing."
+"半朔の間に、灶娘はすでに小宝へ密かに想いを寄せていた。
+彼女の話によれば、小宝は巡回兵として偵察任務に就き、すでに砦を出発したという。
+悪縁の気配が次第に強まるのを感じる。一刻もはやく郭小宝を見つけ出さなければならない。","In half a cycle, Zaoniang had already fallen for Xiaobao in secret.
+She told the pair he'd left the fort on a scouting mission.
+Sensing the ill fate growing stronger, they knew they had to find Guo Xiaobao quickly."
+"郭小宝は無事だったが、ともに偵察していた戦友たちは凶獣の魔の手から逃れられなかった。
+それでも、郭小宝は愛する者を守るため、勇気を振り絞った。
+小玉は、もう郭小宝と灶娘の恋には干渉せず、全身全霊でこの縁を守っていくと心に決めるのだった。","Guo Xiaobao was safe, but his fellow scouts couldn't escape the fiendbeasts.
+Even so, he found the courage to protect the person he loved.
+Xiaoyu resolved to stop interfering in Guo Xiaobao and Zaoniang's romance and do everything she could to protect their bond."
+"壬陽関の兵士の話では、居峡関は凶獣の襲撃で滅びたという。
+それが、この迷界の終着点なのだろう。
+星臨者に励まされ、小玉は悪縁の結末と向き合うことにした。","The Renyang Pass soldiers had said Juxia Pass fell to a fiendbeast attack.
+That was probably where the Lost Realm ended.
+Encouraged by the Starborn, Xiaoyu decided to face the outcome of the ill fate."
+"眠りから覚めると、やはり景色は変わっていた。
+居峡関はすでに凶獣に破られ、兵士たちは命を懸けて抗っていた。","When the Starborn woke again, the scene had changed.
+Fiendbeasts had already breached Juxia Pass, and the soldiers were fighting for their lives."
+"襲撃された兵士を助けた星臨者と小玉は、小宝が補給隊を護衛して運糧道へ向かったと教官から知らされた。
+事態は一刻を争う。急いで郭小宝と灶娘を見つけなければ。","After the Starborn and Xiaoyu rescued the soldiers under attack, the instructor told them Xiaobao had escorted a supply convoy to the supply road.
+Time was running out. They hurried to find Guo Xiaobao and Zaoniang."
+"凶獣の包囲を突破したふたりだったが、一歩遅かった。
+郭小宝は灶娘を守り、凶獣に殺されてしまった。あとすこしはやければ……","The two broke through the ring of fiendbeasts, but they were a moment too late.
+Guo Xiaobao had died protecting Zaoniang. If only they'd been a little earlier..."
+"みずからの誓いを守るため、小玉は術で迷界の幻境を逆転させることにした。
+だが、強烈な悪縁の気が小玉をも巻き込んでしまった。
+霧のなか、星臨者は手から生じた縁の糸を頼りに見事小玉を見つけ出し、荒れ狂う悪縁の渦から彼女を引っ張り出した。","Determined to keep her promise, Xiaoyu used her magic to turn back the events in the Lost Realm.
+But the force of the ill fate swept her up too.
+In the fog, the Starborn followed a thread of fate that sprang from their hand, found Xiaoyu, and pulled her free of the raging vortex."
+"瘴気の渦のなか、星臨者と小玉は凶獣との戦闘を開始し、居峡関の兵士たちも次第に加わっていった。
+この感覚は迷界の幻境というより、まるで……","In the swirling miasma, the Starborn and Xiaoyu began fighting the fiendbeasts, and the Juxia Pass soldiers joined in.
+This felt less like a vision in the Lost Realm and more like..."
+"一行は力を合わせて凶獣を撃退したが、郭小宝はやはり地震で崖から転落してしまった。
+この縁の悲しい結末は、やはり変わることはなかった。","Together they drove off the fiendbeasts, but an earthquake still sent Guo Xiaobao over the cliff.
+The bond had met the same sad end."
+"過去を変えることには成功したものの……
+郭小宝はやはり灶娘を守るために深い谷へと転落してしまった。
+灶娘の激しい悲しみによって、その意識から生まれた迷界の幻境も崩れ去った。
+気づけば、ふたりは現実世界へ戻っていたのだった。","They managed to change the past, but
+Guo Xiaobao still fell into the ravine while protecting Zaoniang.
+Her grief shattered the Lost Realm born from her memories.
+Before they knew it, the pair were back in the real world."
+"運命を変えることはできなかったが、錦箱は見つかった。
+そのとき、ふと小玉は気づいた……
+錦箱にあった悪縁が消えている……","They hadn't been able to change fate, but they had found the brocade box.
+Then Xiaoyu suddenly noticed something:
+the ill fate clinging to it was gone..."
+"庭師ポールのもとへ戻ったふたりは、見覚えのあるキボを見た。
+もしかして、彼が郭小宝なのだろうか？","When the two returned to Gardener Paul, they saw the Kibo they recognized.
+Could Paul be Guo Xiaobao?"
+"ポールは『郭小宝』という名前を覚えていなかった。
+五十朔前から、記憶を失っていたのだ。
+思い出せるのは、崖から転落して瀕死の重傷を負った自分と助けてくれたキボ、そして薄暗い洞窟のなかで支えとなった、お菓子の欠片だけだった。","Paul didn't remember the name ""Guo Xiaobao"".
+He'd lost his memory fifty cycles ago.
+He remembered falling from a cliff and barely surviving, the Kibo that had rescued him, and the pieces of cake that kept him going in a dark cave."
+"星臨者と小玉の助けを得て、郭小宝はようやく灶娘と再び心を通わせた。
+ふたりは強く抱き合った。
+まるで五十朔前のあの錦朔に戻ったかのようだった。","With the Starborn and Xiaoyu's help, Guo Xiaobao finally reconnected with Zaoniang.
+They held each other tight,
+as if they were back in that Bloom Cycle fifty cycles ago."
+"遠回りをし、別れと再会を経て、ふたりは再び結ばれた。
+だが、すでに五十朔ものときが流れている。これは、本当に良縁と呼べるのだろうか？
+小玉の問いに、星臨者は自分なりの答えを返した。","After taking the long way around, parting, and finding each other again, the two were reunited.
+But fifty cycles had passed. Could theirs still be called a fortunate bond?
+The Starborn gave Xiaoyu an answer of their own."
+"迷界の幻境での冒険はあまりにもリアルで、まるでふたりが本当に過去を変えたかのようだった……
+だが、いまはそんなことを考えている場合ではない。
+小宝と灶娘の縁結びが成功したのだから、そろそろ潮時だろう。","The adventure in the Lost Realm had felt so real that it seemed they'd actually changed the past.
+That could wait.
+Xiaobao and Zaoniang were together again, and it was time to leave them to it."
+"望郷沢の美しい景色のなか、小玉は星臨者にフリスに来るまえの過去を語った。
+錦箱の悪縁を前にすっかり尻込みしていた小玉に、勇気を与えたのは星臨者の激励だった。
+小玉にとって、絵本のなかにしかいなかったはずの侠客の姿が、すこしずつたしかな形を持ちはじめていた。","Amid the scenery of Homesick Marsh, Xiaoyu told the Starborn about her life before Fleece.
+She'd lost her nerve when she sensed the ill fate in the brocade box, but the Starborn had given her the courage to face it.
+The kind of wandering hero Xiaoyu had only ever seen in picture books was beginning to take shape before her."
+"シャインキャンディショップへ買い出しにやってきた。
+リストを見たシャインは「あのちっちゃい子が、よくもそんなに食べるもんだ」と口走る……
+ん？どうして、キャンディがルミィの頼みだと知っているのだろう？","When the Starborn took the shopping list to Shine's Candy Shop,
+Shine blurted out, ""How can that little one eat so much?""
+How did he know the candy was for Lumi?"
+"リュドミラの店へ本を買いに行ったが、欲しかった本はどれも品切れだと言われてしまった。
+結局、リュドミラが強く勧める『因縁と言の葉』を買うしかなかった。
+うーん……なんだか妙な感じがする。","The Starborn went to Lyudmila's shop for books, but everything on the list was apparently sold out.
+They ended up buying the book she insisted on recommending, ""Fate and Words.""
+Something felt odd."
+"江離の店に虫除けの香料を買いにきたが、江離は買い出しメモの内容をとうに知っていたらしい。
+そして慌てた様子で……走り去ってしまった？なんだか怪しい、追いかけて様子を探ってみよう。","The Starborn went to Jiang Li's shop for insect repellent, but Jiang Li already seemed to know what was on the shopping list.
+Then Jiang Li hurried off, looking flustered. The Starborn decided to follow and find out what was going on."
+"小玉とともに迷跡の森まで追っていくと、『行商』と赤蠍団が荷物を引き渡している現場に遭遇した。
+檻のなかにいたのは、鏡花州から密輸されたキボの小桃と桃海月だった。企みが露見し、赤蠍団が襲いかかってきた。","Xiaoyu and the Starborn followed the trail to the Forest of Lost Trails, where they caught the ""Peddler"" handing over cargo to the Red Scorpions.
+Inside the cages were Xiaotao and Jellypeach, Kibo smuggled from Jinghua Cape. With their scheme exposed, the Red Scorpions attacked."
+"塗山小玉と手がかりを交換し、もっとも怪しい行商を指摘した。
+小玉の『縁』が反応を示し、ふたりはその者のあとを追うことにした。","The Starborn and Tushan Xiaoyu compared clues and singled out the most suspicious peddler.
+Xiaoyu's sense of ""fate"" reacted, so the two decided to follow the peddler."
+"小玉と協力して赤蠍団を撃退した。
+小玉は自分には悪意の『縁』が見えるのだと説明し、キボの保護について相談しようと、夜に望郷沢で会う約束をした。","The Starborn and Xiaoyu drove off the Red Scorpion members.
+Xiaoyu explained that she could see threads of ""fate"" born of ill intent, and they agreed to meet that night at Homesick Marsh to discuss how to look after the rescued Kibo."
+"夜の望郷沢で、小玉はここが一番鏡花州に似ているのだと語った。
+救出されたキボたちが次々と集まってくると、小玉は彼らとともに舞い踊るのだった。","That night at Homesick Marsh, Xiaoyu told the Starborn this was the place most like Jinghua Cape.
+The rescued Kibo came one by one, and Xiaoyu danced with them."
+"キボが救出されて晴れやかな気分の小玉は、すべてを善き縁のおかげだと考えていた。
+だがそのとき、星臨者はふと気づいた……なにか大切なものを忘れていないだろうか！？","Xiaoyu was relieved that the Kibo were safe and credited the good bonds that had brought them all together.
+Just then, the Starborn realized they might have forgotten something important."
+"畑は大豊作だよ！
+野菜肉団子に使う<color=#fed196>潤いトマトにシンゲツイモ、
+それにレッチルフ</color>の準備もできてる！","We had a bumper harvest!
+The <color=#fed196>Juicy Tomatoes, New Moon Potatoes,
+and Retchilf</color> for the vegetable meatballs are all ready!"
+"気をつけてください！
+攻撃は一度きりではありません。","Be careful!
+There will be more attacks."
+"……チルルさんに聞いてみるのは
+どうですか？もしかしたら木彫りに
+答えがあるかもしれません！","Um... Why don't we try
+Chilul-san? Perhaps those wood carvings
+hold the answer we're looking for!"
+ええ、私たちも行きましょう。,"Yes, let's go too."
+"伝説によれば、星が墜ちるとき、それはゆっくりと崩れ、細かな砂へと砕け散るという。
+その輝きは消えず、ひとところに集まれば、果てしなく続くまばゆい青い海となる――
+その光景はきっと、目のまえに広がるものと寸分違わないのだろう。","Legend has it that falling stars slowly crumble into fine sand without losing their light.
+The grains gather into an endless, shining blue sea.
+I couldn't imagine it looking any different from the one before me."
+"言うまでもなく、翼がなければ向こう側へたどり着くのは難しい。
+むやみに試せば1層に落ちるだけで、よい選択とは言えない。","I'd have needed wings to get across.
+Trying to jump without them would only send me back down to the first floor."
+"破損した巨大な岩の刃から内部のエネルギーコアが露出している。
+濃厚なカルマが外へ漏れ出し、視線はどうしてもそこへ引き寄せられる。カルマの流れに沿って上を見上げると、
+その刃は濃い霧に腰のあたりで断ち切られている。柄はさらに上の層にあるのかもしれない。","The huge stone blade was damaged, and its exposed core leaked concentrated Karma.
+I couldn't take my eyes off it. I looked up along the flow,
+but lost sight of the blade halfway up in the thick mist. Perhaps the hilt was on a higher floor."
+"竜王時代の器具。硬貨を入れるためのものかもしれないし、
+甘い飲みものを入れるためのものかもしれない。あるいはキボ小屋の可能性も否定できない。","An object from the Dragon King's era. I thought it might hold coins,
+or a sweet drink. Then again, it could be a Kibo shelter."
+"壁一面に並ぶ孵化器には、それぞれ用途があるようだ。
+だが上層は高すぎて、機械の助けなしにタマゴを入れるのは難しい……
+まさか、直接投げ入れていたのだろうか？","The incubators lining the wall each seemed to have a different purpose.
+The top row was so high that it would take machinery to put eggs in...
+Or had they simply tossed them up there?"
+"別の形をした竜人の塑像。輪郭は簡素で、形は丸みを帯びている。
+それでも、その高さは人間の背丈をはるかに超えている。","I found another Dragonkin sculpture, shaped differently. It was simple and rounded,
+but still stood far taller than a human."
+"カルマーナの畔に群生する水晶の塊と同じ形をしている。
+エネルギーは清らかで、星脈エネルギーが十分な場所でしか、このような結晶は生まれない。
+まだスーニヤには侵蝕されていないようだ。","It looked like the crystal clusters I'd seen at Kalamana Shore.
+I sensed pure energy. Crystals like this only formed where Star Vessel energy was abundant,
+and Sunya didn't seem to have touched this one yet."
+"チクショウ、やっぱりあのバカのしわざか！
+だがよ、子分の尻拭いをするのは親分の務め。
+ペペアメが食えなくなったってやるしかねぇ！","Damn it, so it really was that idiot's doing!
+But cleaning up after your underlings is the boss's job...
+Even if it means no more Pepe Candy for me, I've gotta do this!"
+見失っちゃったなぁ……,I lost sight of it...
+"鷹神さまから授かった鋭い羽根の槍を掲げ、空駆けるハンターの頂点！
+それが<ruby=ホークガル>鷹主</ruby>！","The greatest hunter in the skies, armed with the sharp feather spear bestowed by the Hawk God!
+That's the Hawkguard!"
+"近くで見ると、一枚一枚が明るい輝きを放ってて、すごく綺麗だ……
+普段からしっかり手入れしてるんだね。|近くで見ると、一枚一枚が明るい輝きを放ってて、すごく綺麗……
+普段からしっかり手入れしてるんだね。","They each glimmer in the light up close. They're beautiful...
+You take good care of them, don't you?|They each glimmer in the light up close. They're beautiful...
+You take good care of them, don't you?"
+"おぬしが見たのは百朔前、この谷に降り注いだ災厄……
+カルマーナの力で封印された災獣の姿じゃろう……","A hundred cycles ago, a calamity descended on this valley...
+You likely saw the calamity beast that the power of the Kalamana sealed away..."
+"おいおい、それは『<ruby=ドゥームクラス>禍位</ruby>』の凶獣だぞ！
+ほんと、この谷はなにが飛び出してくるかわからないのだ……","Whoa, that's a ""Doom Class"" fiendbeast!
+You never know what's going to come out of this valley..."
+おそらくルルカが見た悪夢は、百朔前にシャルルが経験した災厄そのものじゃろう。,I suspect Luruka's nightmare was the very calamity Charlulu lived through a hundred cycles ago.
+"ここのカルマはほかの場所に比べて安定しているわ……
+あの方の力が、いまもここを守っているのでしょうね。","The Karma here is steadier than elsewhere...
+The Hawk God's power must still be protecting this place."
+"あの子に償わなければ……
+私も同じ気持ちよ。","I feel I owe her a debt...
+I feel the same way you do."
+アタシもやる！,I'm doing it too!
+いまのアタシじゃ、最強のハンターなんて名乗れない。,"Right now, I can't call myself the strongest hunter."
+そうだったのか……それは怖くても当たりまえだよな。,So that's what happened... Of course you're scared.
+『勝負師』……『狂詩曲』……我らの目的を忘れるな。,"""The Gambler""... ""Rhapsody""... Remember what we're here to do."
+"ふん、オレは金は取るが命は取らねぇ。
+積荷を置いていけば、命は助けてやる。","Hmph. I take coin. I don't take lives.
+Leave the cargo and you can walk away."
+ねほ……,H...lo...
+"黄金と麦穂はフリスのふたつの特色『貿易と農業』を表してるんだよね。
+それなら、セレーシャはフリスの象徴と言っても過言じゃないよね。","Gold and wheat stand for what makes Fleece special: ""trade and agriculture.""
+So you could say Krisha is the symbol of Fleece."
+"おかしいな……どうして逃げないの？
+まえに来た人はわたしの声を聞くなり消えたのに。","That's strange... why aren't you running?
+The last visitors fled the moment they heard me."
+"やはりピーチィの羽根ですね！この炎のような色合い……
+私のタペストリーにぴったりです！","Ah, Peachy feathers! That fiery color...
+They're perfect for my tapestry!"
+ハルシヨンたちの家を取り返せて、本当によかったね！,I'm so glad we got the Lepidelic's home back!
+"あ、そうだ、ウォルフを見なかった？ラル隊長の飼ってるフィンヴォルフで、キバのネックレスをつけてるんだ。
+実は、あいつと一緒にパトロールするはずだったんだけど、どこにもいなくて……","Oh, right! Have you seen Wolf? Captain Ral's Luporime, with the fang necklace.
+We were supposed to patrol together, but I can't find Wolf anywhere..."
+ブオー！,Oink!
+ブオー！！,Oiiink!!
+ん？なんか、キボが寝てるけど……,Hm? Looks like there's a Kibo asleep over there...
+えっ！？リーフォになにかされたの？,Did Leafox      upset Chil?
+え？メロウミーが僕のことを紹介したの？|え？メロウミーが私のことを紹介したの？,Huh? Did Melomey tell you about me?|Huh? Did Melomey tell you about me?
+"規則では領地内への部外者の立ち入りは禁じられている。
+だが、ふたりはスカイホークに認められた。
+よって、我々が止めることはない。","Outsiders are normally forbidden to enter our territory.
+But the Skyhawk have accepted you two.
+We will not turn you away."
+"……まえ、聞いたことがあるの。
+羽根を抜いて相手にふっと吹きかけるのが、翼人の侮辱の仕方、とか……
+古い羽根をみんながぶるぶる落とす『換羽大祭り』っていうのが朔に一度ある、とか……","...I've heard a few things before.
+That Wingfolk insult people by plucking out a feather and blowing it at them...
+And that once a cycle you hold a ""Grand Molting Festival"" where everyone shakes off old feathers..."
+（それは……ほんとなんだけどね……）,(But that one... really is true...)
+"で、今日は宝物庫に行ったら……クワがどこにもいないんだよ！
+なにが起きてるのかまだ全然調べてないのに。","Then today I went to the vault... and the hoe was nowhere to be found!
+I hadn't even had a chance to find out what was going on."
+"でも、いま考えると……オイラが厳しすぎたのかもね。
+あの子がストレスをためて、夢遊病みたいに出歩くようになったのは……","But now I wonder... Maybe I was too hard on it.
+Maybe it got so stressed that it started wandering off in its sleep..."
+"でも、今日はオイラ、畑を耕すのを終わらせないといけないんだ。
+はやく『恩恵石』を使って、つぎの収穫に間に合わせたくて。","But I have to finish tilling the fields today.
+I need to use the ""Blessing Stone"" soon, in time for the next harvest."
+だから悪いけど、ボスと妖精さんにクワを探してきてもらいたくて……,"So, sorry to ask, but could you and the fairy find the hoe for me, Boss...?"
+いいよ。クワ探しは僕たちに任せて。だけど……『恩恵石』……ってなに？|いいよ。クワ探しは私たちに任せて。だけど……『恩恵石』……ってなに？,"Leave the hoe to us. But... what's a ""Blessing Stone""?|Leave the hoe to us. But... what's a ""Blessing Stone""?"
+もったいぶってるな……なんだか意味深なのだ……,"Keeping us in suspense, eh...? That sounds suspiciously mysterious..."
+"まあいい。日々せっせと畑仕事をしていることに免じてルミィさまが一肌脱ぐのだ。
+さあ行くぞ、星臨者。夢遊病のクワを探しに行こう！","Fine. Since you work so hard in the fields every day, Lumi-sama will lend a hand.
+Come on, Starborn. Let's find this sleepwalking hoe."
+"いいか、テララにかまってる暇はないのだ。
+星臨者にはこれから、超絶に重要で緊急の――『夢遊病のクワを追いかける』という任務がある！","Listen, we don't have time for you, Terara.
+The Starborn has an extremely important, urgent mission—""Tracking the Sleepwalking Hoe""!"
+"そうか、キミたちは畑仕事のことをなにも知らないんだったな。
+星臨者！最初から説明してやるのだ。","Oh, right. You two don't know anything about farming.
+Starborn! Explain it to them from the beginning."
+"ここ二日くらい、村の近くに、でかい穴がいくつもできててさ。
+掘り返したあと、また埋められてるんだよな。きっと……だれかが宝探しでもしてんだろうなぁ。","Some big holes have appeared near the village these past two days.
+Someone keeps digging them and filling them in again. I reckon... they're looking for treasure."
+"キボのフンなんて掘るかぁ？
+それにさ、掘り当てたものがキボのフンとは限らないだろ？","Who'd dig for Kibo droppings?
+Whatever they're finding, it doesn't have to be that, does it?"
+どうしてみんなここにいるの？わ、わたし、なにかしちゃった！？,Why are you all here? D-did I do something wrong!?
+"落ち着いて、カタル。
+どうしてこんな村の外れで寝てたの？","Easy, Katalua.
+Why were you sleeping out here on the outskirts of the village?"
+"ほんとにごめんなさい……
+最近、昼は戦闘の訓練をして、夜は畑仕事の練習をしてたから、そのせいかも……","I'm so sorry...
+I've been training for combat by day and practicing farming at night. Maybe that's why..."
+なるほどな。なかなか感心なのだ。,I see. Good for you!
+やっぱり、みんなに迷惑をかけちゃってたんだね！ほんとに、ごめんなさい……,So I really have been causing everyone trouble! I'm so sorry...
+"聞こうと思ったけど……リリカさんって毎日畑の世話ですごく忙しそうで、
+いつ、声をかければ邪魔にならないか、悩んで……その……","I meant to... But Lilica-san always looked so busy tending the fields,
+I kept wondering when I could ask without getting in the way... Um..."
+えっ？星臨者さんが？ほ、ほんとに？,"Huh? You, Starborn? R-really?"
+ちょうどだれかに穴掘りを手伝って欲しかったんだ。|ちょうどだれかに穴掘りを手伝って欲しかったの。,I was just     looking for a  digging buddy.|I was just     looking for a  digging buddy.
+あ、ありがとう……よろしくね、星臨者さん！,"Th-thank you... I'd love to learn from you, Starborn!"
+"畑のそばで見つけたの。
+リリカさんにちょっと借りていいか聞きに行ったんだけど……すごく忙しそうで……","I found it by the field.
+I went to ask Lilica-san if I could borrow it... But things looked so busy..."
+"リリカさん、ほんとにごめんね……！
+あなたのクワを持っていったの、わたしなの……全部わたしが勝手な行動をしたせいだったの！","Lilica-san, I'm so sorry...!
+I took your hoe... This is all my fault for acting without asking!"
+"畑仕事を覚えたいからって、道端にあった古いクワを勝手に持っていって、
+毎晩こっそり練習して……ほんとにごめんなさい！","I wanted to learn farming, so I took the old hoe by the road without asking
+and practiced secretly every night... I'm really sorry!"
+……決めたよ。オイラ、カタルさんに畑仕事の究極奥義、『恩恵石』の使い方を伝授する！,"...I've made up my mind. I'm gonna teach Katalua-san the ultimate secret of farming: how to use the ""Blessing Stone""!"
+"ねえ、テララさん。ウルに『恩恵石』の保存瓶の匂いを嗅がせてもいい？
+そうすれば、石を探しやすくなるだろうから。","Terara-san, can Ur sniff the jar I keep ""Blessing Stones"" in?
+That should make finding them easier."
+ウル……ほんとにいい子だね。,Ur... You're so good.
+"ちなみに、この最後の試練において、
+先代<ruby=ホークガル>鷹主</ruby>が打ち立てた記録を破った者はだれひとりおらん。","As for this final trial,
+no one has ever broken the last Hawkguard's record."
+ボアラーガの牙,Boaraga Tusk
+見た目は普通のエイプルとよく似ているが、長きにわたり崖を吹き抜ける強風にさらされてきたため、果皮はひときわ丈夫で、果肉も通常のエイプルより引き締まっている。,"It looks like an ordinary Aple, but long exposure to the fierce winds sweeping the cliffs has given it tougher skin and firmer flesh."
+ドゥルの羽根,Dur's Feather
+ドゥルの羽根。,A feather from a Dur.
+スカイホークの羽根,Skyhawk Feather
+翼人の抜け落ちた羽根と木綿で編まれたお守り。,A charm woven from fallen Wingfolk feathers and cotton.
+ドゥルの羽根に似た色の木材。,Wood the color of Dur's feathers.
+"星臨者は進化教団の存在を村長に伝える。
+村長は翼人と手を結べば強敵を撃退できる望みがあると考えた。
+同盟の鍵は、星臨者が畑仕事の収穫で作った料理にあるのかもしれない……","When the Starborn told the Village Chief about the Evolutionary Order,
+he saw a chance of driving off the enemy by joining forces with the Wingfolk.
+The key to an alliance might be a dish the Starborn makes with crops from the Farm..."
+フェデリカはどんなアドバイスをくれるのだろうか？,What advice will Federica have?
+シャインなら、甘みに関するコツをたくさん知っていることだろう。,Shine probably knows plenty about making things sweet.
+ボアラーガの牙をウォルフに渡す,Give Wolf the Boaraga Tusk
+ボアラーガの牙をウォルフに渡す。,Give Wolf the Boaraga Tusk
+"·キボのタマゴを孵化させると、対応するキボを獲得できます。
+·キボのタマゴごとに孵化結果の範囲が異なる場合があります。詳細画面の表示をご確認ください。
+·説明に「一定回数以内の孵化で、必ず指定のキボを獲得できる」と記載があるタマゴには、獲得保証があります。そのタマゴで獲得保証対象のキボを獲得すると、獲得保証の進捗はリセットされます。","·Hatch a Kibo Egg to obtain its Kibo.
+·Possible hatch results vary by egg. Check its details for more information.
+·Eggs whose descriptions state ""Guaranteed to yield a specified Kibo within a certain number of hatches"" have a hatch guarantee. Obtaining the guaranteed Kibo from that egg resets its guarantee progress."
+採集中……,Gathering...
+畑仕事中……,Farming...
+返技修行施設のレベルアップ,Upgrade the Counterstrike Training Facility
