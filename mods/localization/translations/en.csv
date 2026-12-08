@@ -50530,7 +50530,7 @@ Note: Cannot hatch a Shiny Kibo."
 孵化すると必ずエレキリーを獲得できる。,Guaranteed to hatch into Electrily.
 雷属性のキボが孵化するタマゴ。孵化すると必ずエレキリーを獲得できる。,An egg that hatches into a Lightning Kibo. Guaranteed to hatch into Electrily.
 曙光のタマゴ,Daybreak Egg
-青華の幼狐、ドラフィ、ラズリン、スノボウ、グリファ、エレキリーが孵化するタマゴ。,"Eggs hatching with the Jadefox, Draphy, Lazulin, Snowbow, Griffa, and Electrily."
+青華の幼狐、ドラフィ、ラズリン、スノボウ、グリファ、エレキリーが孵化するタマゴ。,"An egg that hatches into Jadefox, Draphy, Lazulin, Snowbow, Griffa or Electrily."
 "謎めいたキボのタマゴ。強力な元素属性のキボが孵化する。
 星脈に誕生した清らかな命には未知の自然の力が秘められており、ふさわしい相棒とスターリンクするときを待っている。","A mysterious Kibo Egg that hatches into a powerful elemental Kibo.
 Born from the Star Vessel, this pure life holds an unknown power of nature and waits to Star-Link with a worthy partner."
@@ -129318,12 +129318,12 @@ Used to draw patterns on your hand. Said to bring blessings."
 準備は整ったね。さあ、勇気を出して出征に臨もう！,You're ready. Take a deep breath and head out on the expedition!
 宝の地図はここを示してるね。ボタンを押してみて。『行動力』を使って、狩りに向かおう！,"The treasure map points right here. Tap the button to spend ""Energy"" and head out on the hunt!"
 ショップに<color={highlight}>新商品</color>が入荷したよ。初出征の勝利を祝って、見に行こう！,The shop has <color={highlight}>new items</color>. Let's take a look to celebrate Chiyo's first expedition victory!
-胆力・普通,Dauntless ​I
-胆力・優良,Dauntless ​II
-胆力・卓越,Dauntless ​III
-不撓・普通,Indomitable ​I
-不撓・優良,Indomitable ​II
-不撓・卓越,Indomitable ​III
+胆力・普通,Nerve ​I
+胆力・優良,Nerve ​II
+胆力・卓越,Nerve ​III
+不撓・普通,Unbending ​I
+不撓・優良,Unbending ​II
+不撓・卓越,Unbending ​III
 星脈から生まれた純粋な生命は、水属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Water and waits to Star-Link with a worthy partner."
 星脈から生まれた純粋な生命は、氷属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Ice and waits to Star-Link with a worthy partner."
 星脈から生まれた純粋な生命は、風属性の加護を受け、ふさわしい相棒とスターリンクするときを待っている。,"Born from the Star Vessel, this pure life bears the blessing of Wind and waits to Star-Link with a worthy partner."
@@ -131022,41 +131022,41 @@ The key to an alliance might be a dish the Starborn makes with crops from the Fa
 採集中……,Gathering...
 畑仕事中……,Farming...
 返技修行施設のレベルアップ,Upgrade the Counterstrike Training Facility
-観測開催予告,Upcoming Pulls
+観測開催予告,Pull Preview
 "こんなに強くなってなんてな！
-いますぐ勝負するぞ！","Can't believe you got this strong!
-Let's fight right now!"
+いますぐ勝負するぞ！","Since when did you get this strong?!
+Let's battle, right now!"
 "強くなられましたね。
-わたしも全力でお相手します！","You have grown strong.
-I will face you with everything I have!"
+わたしも全力でお相手します！","You've grown stronger.
+I'll face you with everything I have!"
 "ふん！結構やるみたいね。 
-アタシが相手になってあげる！","Hmph! Looks like you're pretty good.
-I'll take you on myself!"
+アタシが相手になってあげる！","Hmph! Looks like you're not half bad.
+Fine, I'll take you on!"
 "ほう、腕を上げたようじゃな？ 
-わしも手加減はせんぞ。","Oho, you've sharpened your skills, eh?
-I won't be holding back either."
+わしも手加減はせんぞ。","Oho, you've honed your skills, have you?
+I won't be going easy on you."
 "ずいぶん強くなったようだ。
 鷹神の御前で、相手になろう！","You've grown much stronger.
-Before the Hawk God, I will face you!"
+Before the Hawk God, I accept your challenge!"
 "お噂は聞いていますよ！
 さあ、僕と勝負してください！","I've heard all about you!
-Now, please have a match with me!"
+Now, please battle me!"
 "はじめましょう！
-私たちも、手加減はしません！","Let us begin!
-We will not hold back either!"
-簡単にあしらえると思われませんよう。さあ、参りましょう。,"Please do not think I will be easy to brush aside. Now, let us begin."
+私たちも、手加減はしません！","Let's begin!
+We won't hold back either!"
+簡単にあしらえると思われませんよう。さあ、参りましょう。,"Don't think you can brush me aside so easily. Now, shall we begin?"
 "つぎはわたしが相手だよ！
 遠慮しないで、本気できてね！","I'm your next opponent!
-Don't hold back. Come at me for real!"
+Don't hold back. Give it everything you've got!"
 "フリスのグランドマスター
 メイプルがお相手するにゃ！","Maple, Grandmaster of Fleece,
-will take you on, meow!"
+will be your opponent!"
 "ようやく来たね、挑戦者。
-準備はできたかな？","There you are, challenger.
+準備はできたかな？","So you've finally come, challenger.
 Are you ready?"
 "いくぞ！
 その腕前、試させてもらう！","Here I come!
-Let's put your skills to the test!"
+Let's see what you can do!"
 "ここまで来るとは……
 お主の力、見せてもらおう!","To think you'd make it this far...
 Show me your strength!"
