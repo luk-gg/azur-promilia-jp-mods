@@ -2610,7 +2610,7 @@ TINY HERO,TINY HERO
 防御力低下,DEF ​Down
 闇属性耐性が低下する。,Dark ​RES ​Down
 水属性ダメージアップ,Water DMG Up
-木属性の被ダメージが増加する。,Increases ​Wood ​DMG ​taken.
+木属性の被ダメージが増加する。,Increases Wood DMG taken.
 自身にHP上限の10%分のシールドを付与する。,Grants ​self ​a ​shield ​equal ​to ​10% ​of ​Max ​HP.
 移動速度が低下する。,Movement ​Speed ​decreases.
 はぁ。,Sigh.
@@ -2862,7 +2862,7 @@ HPシールド,HP ​Shield
 地属性ダメージアップ,Earth DMG Up
 木属性耐性が低下する。,Wood ​RES ​Down
 浄化,Cleanse
-風属性の被ダメージが増加する。,Increases ​Wind ​DMG ​taken.
+風属性の被ダメージが増加する。,Increases Wind DMG taken.
 勇気を出す,Take ​Heart
 翠緑の祈り,Verdant ​Prayer
 絶地,Last ​Resort
@@ -3409,7 +3409,7 @@ EX強度が{0}上昇する。装着者がEXダメージを与えた時、自身�
 チャージ攻撃の会心率アップ,Charged Attack CRIT Rate Up
 全属性ダメージ増幅上昇,All ​Elemental ​DMG ​Amp ​Up
 凍結,Freeze
-地属性の被ダメージが増加する。,Increases ​Earth ​DMG ​taken.
+地属性の被ダメージが増加する。,Increases Earth DMG taken.
 水属性耐性ダウン,Water RES Down
 氷属性の被ダメージが増加する。,Increases ​Ice ​DMG ​taken.
 氷属性耐性上昇,Ice ​RES ​Up
@@ -8965,7 +8965,7 @@ HP<color=#B07373>%s</color>アップ,HP Up: <color=#B07373>%s</color>
 輝光斬り,Radiant ​Slash
 全属性ダメージの増加量上昇,All ​Elemental ​DMG ​Bonus ​Up
 シャドウスラッシュ,Shadow ​Slash
-水属性の被ダメージが増加する。,Increases ​Water ​DMG ​taken.
+水属性の被ダメージが増加する。,Increases Water DMG taken.
 1秒ごとに火属性ダメージを受ける。,Takes ​Fire ​DMG ​every ​1s.
 木属性耐性ダウン,Wood RES Down
 沼地-移動スキル禁止,Swamp: ​Movement ​Skills ​Disabled
@@ -37335,7 +37335,7 @@ Mitty's ​Star ​Echo ​Skill ​damage ​multiplier ​increases ​by ​8
 ミィティの星閃スキルがエネミーに命中した後、そのエネミーが受ける雷属性ダメージが15%増加する（効果時間：24秒）。,"After ​Mitty's ​Star ​Sen ​skill ​hits ​an ​enemy, ​the ​enemy's ​lightning ​attribute ​damage ​is ​increased ​by ​15% ​(Effect ​duration: ​24 ​seconds)."
 ひとっ飛びで、宙へ,Leap into the Sky
 幼くも負けず嫌い,Young ​and ​Fiercely ​Competitive
-アタシは先代の<ruby=ホークガル>鷹主</ruby>の娘……哀れむような目で見るのはやめて！,I'm ​the ​former ​Hawkguard's ​daughter... ​Quit ​looking ​at ​me ​like ​you ​pity ​me!
+アタシは先代の<ruby=ホークガル>鷹主</ruby>の娘……哀れむような目で見るのはやめて！,I'm the former Hawkguard's daughter... Quit looking at me like you pity me!
 うぅ……ア、アタシ、泣いてなんかない……,Ugh... ​I-I'm ​not ​crying...
 ミィティが星極スキルを発動した後、次のチャージ攻撃のチャージ時間が大幅に短縮される。そのチャージ攻撃を発動した後、チーム全体のEX強度が15%上昇する（効果時間：24秒）。,"After ​Mitty ​activates ​the ​Star ​Apex ​Ultimate, ​the ​charge ​time ​for ​the ​next ​charge ​attack ​is ​significantly ​reduced. ​After ​activating ​this ​charge ​attack, ​the ​team's ​overall ​EX ​strength ​increases ​by ​15% ​(Effect ​duration: ​24 ​seconds)."
 反転して急降下,Turn ​and ​Dive
@@ -131803,8 +131803,8 @@ DEF ​Penetration ​+4%."
 新しい髪ひも,New ​Hair ​Tie
 第六歩：ともに歩む,Step ​6: ​Side ​by ​Side
 "源千代が星極スキルを発動して「業火」を全部消費した後、すぐに「業火」を6スタック獲得する。星極スキルの発動後に攻撃ボタンを押すと、通常攻撃は3段目から始まる。
-源千代の通常攻撃の3段目、4段目、5段目のダメージ倍率が100%上昇する。","After ​Minamoto ​Chiyo ​consumes ​all ​her ​""Hellfire"" ​stacks ​with ​her ​Star ​Apex ​Ultimate, ​she ​immediately ​gains ​6 ​stacks ​of ​""Hellfire"". ​Press ​Attack ​after ​using ​her ​Star ​Apex ​Ultimate ​to ​start ​her ​Normal ​Attack ​from ​the ​3rd ​hit.
-Increases ​the ​DMG ​multipliers ​of ​the ​3rd, ​4th, ​and ​5th ​hits ​of ​Minamoto ​Chiyo's ​Normal ​Attack ​by ​100%."
+源千代の通常攻撃の3段目、4段目、5段目のダメージ倍率が100%上昇する。","After Minamoto Chiyo consumes all her ""Hellfire"" stacks with her Star Apex Ultimate, she immediately gains 6 stacks of ""Hellfire"". Press Attack after using her Star Apex Ultimate to start her Normal Attack from the 3rd hit.
+Increases the DMG multipliers of the 3rd, 4th, and 5th hits of Minamoto Chiyo's Normal Attack by 100%."
 訓練後のひと休み,A ​Breather ​After ​Training
 日々の修行を怠ることはできません……参ります。,I mustn't neglect my daily training... Here I go.
 せい！,Hya!
@@ -137847,3 +137847,62 @@ and was knocked out cold...</i>"
 またしても、以前遭遇した3匹のメイルジャークからなる命奪う三頭鮫だ。前回の件以来、千代を逃がしたことをずっと根に持っていたようだ。,"It was the Deadly Shark Trio of 3 Maelsharks she'd run into before, again. It seemed they'd been holding a grudge against Chiyo ever since she got away from them last time."
 宝の地図の導きに従い、千代はキラキラと黄金に輝く、まぶしいほどの光を放つ大きな箱を見つけ出した。開けるまでもなく、中身が値打ちものだとわかる。,"Following the treasure map, Chiyo found a big chest sparkling with golden light so bright it was blinding. She didn't even need to open it to know that what was inside was valuable."
 すこし遠回りはしたものの、宝の地図に記された場所で、千代は黄金に輝き、まばゆい光を放つ大きな箱を見つけた。開けるまでもなく、中身が値打ちものだとわかる。,"After a bit of a detour, Chiyo found a big chest gleaming with dazzling golden light at the spot marked on the treasure map. She didn't even need to open it to know that what was inside was valuable."
+木属性被ダメージ増加,Wood ​DMG ​Taken ​Up
+雷属性被ダメージ増加,Lightning ​DMG ​Taken ​Up
+風属性被ダメージ増加,Wind ​DMG ​Taken ​Up
+地属性被ダメージ増加,Earth ​DMG ​Taken ​Up
+水属性被ダメージ増加,Water ​DMG ​Taken ​Up
+妖刀である『禍津丸』は、宿主の精神と魂を喰らってその力を得ているが、宿主を失ったあとも戦闘を継続できる。刀身のあらゆる妖力を解放し、百鬼を集めて躯を形成すると、みずから構築した結界に相手を引きずり込んで、終わりなき死闘を繰り広げるのだ。,"The Yotō sword, the 'Magatsumaru,' gains power by consuming the spirit and soul of its host, but it can continue fighting even after losing its host. It releases all the fiendish power in its blade and gathers a host of spirits to form a body. It then drags its opponent into a barrier of its own making and fights an endless battle to the death."
+やはりやめておく……,"On second thought, I'll pass..."
+光属性被ダメージ増加,Light ​DMG ​Taken ​Up
+超低確率,Very Low Chance
+"訓練を終え、千代が刀を鞘に収めると、傍らから拍手が湧き上がった……
+<color=#bd5576>（【返技】ステータスが上がります）</color>","When Chiyo finished training and sheathed her sword, applause broke out nearby...
+<color=#bd5576>(Can raise Counterstrike.)</color>"
+"冒険者ギルドで新しいクエストが出るたびに、ルビーナは獲物に大げさで複雑な名前を付ける。ルビーナいわく、これは記憶を助けるためのいい方法らしい。
+<color=#bd5576>（【居合】ステータスが上がります。『ルビーナ』との絆値を上げることができます）</color>","Whenever the Adventurer Guild posted a new quest, Ruby gave the prey an exaggerated, complicated name. According to Ruby, it was a good way to help her remember.
+<color=#bd5576>(Can raise Quick Draw. Can increase Bond with ""Ruby"".)</color>"
+"エツィオはうっかり香料店の品物を壊してしまい、途方に暮れていた。そのとき、背後から大きな音が響き渡った――
+<color=#bd5576>（【心眼】、【返技】判定を含みます。『シロロ』との絆値を上げることができます）</color>","Ezio had accidentally broken some goods at a spice shop and was at a loss. Just then, a loud crash rang out behind him—
+<color=#bd5576>(Includes Mind's Eye and Counterstrike checks. Can increase Bond with ""Shiroro"".)</color>"
+"征服王の功績をフリスに広めるため、フェルグットは広場脇で演武会を開催した。
+<color=#bd5576>（【制敵】、【返技】ステータスが上がります。『シャル』との絆値を上げることができます）</color>","To spread word of the Conqueror King's deeds in Fleece, Fergut held a martial arts demonstration beside the plaza.
+<color=#bd5576>(Can raise Subdue Foes and Counterstrike. Can increase Bond with ""Shalle"".)</color>"
+"夜市の灯りがともり、シャルは千代を連れて屋台の前に立ち、自信満々だ。
+<color=#bd5576>（【心眼】、【返技】ステータスが上がります。『シャル』との絆値を上げることができます）</color>","The lights of the night market came on, and Shalle led Chiyo to the stalls, full of confidence.
+<color=#bd5576>(Can raise Mind's Eye and Counterstrike. Can increase Bond with ""Shalle"".)</color>"
+"シャルと特訓を重ねてきた千代だが、シャルのように軽々と大剣を振り回す怪力はいつまで経っても身につかない。千代はシャルに教えを乞うことにした。
+<color=#bd5576>（【返技】判定を含みます。『シャル』との絆値を上げることができます）</color>","Chiyo had trained hard with Shalle, but she still couldn't build up the kind of strength that let Shalle swing a greatsword around with ease. Chiyo decided to ask Shalle to teach her.
+<color=#bd5576>(Includes a Counterstrike check. Can increase Bond with ""Shalle"".)</color>"
+"千代は返し技にまだ多くの戸惑いを感じていた。それを見たシャルは、自身の返し技の心得を彼女に伝授した。危険に直面したときこそ、臨機応変に対応することが重要だと。
+<color=#bd5576>（【心眼】、【返技】ステータスが上がります。『シャル』との絆値を上げることができます）</color>","Chiyo still had plenty of doubts about counterstrikes. Seeing this, Shalle passed on her own insights into counterstrikes: when facing danger, adapting to the situation was what mattered most.
+<color=#bd5576>(Can raise Mind's Eye and Counterstrike. Can increase Bond with ""Shalle"".)</color>"
+"千代はブドウ園で狩猟中、誤ってブドウのつるを支える棚を斬り折ってしまった。
+<color=#bd5576>（【返技】、【居合】、【制敵】ステータスが上がるかもしれません）</color>","While hunting in the vineyard, Chiyo accidentally cut down the trellis that held up the grapevines.
+<color=#bd5576>(May increase Counterstrike, Quick Draw, and Subdue Foes.)</color>"
+千代は引き続き先へ進んだ。前方には開けた草地が広がっていて、人間の侵入に気づいた数体のオータミットが、千代をじっと見つめていた。あまり友好的ではなさそうだ……,"Chiyo pressed on. An open meadow spread out ahead, and several Autamits that had noticed the human intruder were staring hard at Chiyo. They didn't seem very friendly..."
+かなり遠回りをしたせいで、千代はいつの間にか帰り道がわからなくなっていた……幸い、キボの群れに案内されて森を出ることができた。どうやら、高級狩猟パスの救援サービスには値段以上の価値があるようだ……,"Chiyo had taken such a long detour that before she knew it, she'd lost her way back... Luckily, a group of Kibo led her out of the forest. It seemed the Premium Hunting Pass's rescue service was worth more than its price..."
+アタシは先代の鷹主の娘……哀れむような目で見るのはやめて！,I'm ​the ​former ​Hawkguard's ​daughter... ​Quit ​looking ​at ​me ​like ​you ​pity ​me!
+"源千代が星極スキルを発動して「業火」を全部消費した後、すぐに「業火」を6スタック獲得する。
+星極スキルがエネミーに命中した直後に続けて放つ通常攻撃は、3段目から始まる。
+源千代の通常攻撃の3段目、4段目、5段目のダメージ倍率が100%上昇する。","After ​Minamoto ​Chiyo ​consumes ​all ​her ​""Hellfire"" ​stacks ​with ​her ​Star ​Apex ​Ultimate, ​she ​immediately ​gains ​6 ​stacks ​of ​""Hellfire"".
+Right ​after ​her ​Star ​Apex ​Ultimate ​hits ​an ​enemy, ​her ​next ​Normal ​Attack ​starts ​from ​the ​3rd ​hit.
+Increases ​the ​DMG ​multipliers ​of ​the ​3rd, ​4th, ​and ​5th ​hits ​of ​Minamoto ​Chiyo's ​Normal ​Attack ​by ​100%."
+生産効率が{0}上昇する|高品質の装備を生産できる確率が上昇する,Production efficiency +{0}.|Higher chance to craft high-quality gear.
+生産効率が{0}上昇し、高品質の装備を生産できる確率が上昇する,Production efficiency +{0}. Higher chance to craft high-quality gear.
+対応する生産設備に派遣すると、高品質の装備を生産できる確率が上昇する。,"When dispatched to compatible production equipment, the chance to craft high-quality gear increases."
+高品質装備の確率上昇,High-Quality Gear Chance Up
+環境照明,Ambient Lighting
+キャラ照明,Character Lighting
+照明調整,Lighting Adjustment
+獲得可能な報酬（獲得時消費：{0}）,Available Rewards (Costs {0} to claim)
+獲得可能な報酬（初回は原初の潮消費なし）,Available Rewards (First Clear Costs No Primordial Tide)
+低品質食材優先,Prioritize Low-Quality Ingredients
+高品質食材優先,Prioritize High-Quality Ingredients
+"お困りの際は
+カスタマーサポートまで
+お問い合わせください。","If you need help,
+contact
+Customer Support."
+派遣したキボの職種評価,Dispatched Kibo's Job Rating
+このページでは、職種評価の装備品質への影響を確認できます。派遣したキボの「鍛造」の職種評価が高いほど、鍛造した装備の平均品質が高くなります。,"This page shows how Job Rating affects gear quality. The higher the dispatched Kibo's ""Smithing"" Job Rating, the higher the average quality of the gear it forges."
